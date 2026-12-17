@@ -12,8 +12,8 @@
   You're medieval monarchs. Crowns win the game: you get them by holding cities, taking other people's cities, or buying them outright.
 
   #branch[4P][#say[Hold seven crowns at the end of any round and you win.]]
-  #branch[3P][#say[Hold #gap[rulebook: 3-player crown target] crowns at the end of any round and you win.]]
-  #branch[2P][Two-player has its own adjustments; read the back page of the rulebook before setup.]
+  #branch[3P][#say[Hold eight crowns at the end of any round and you win.] A mercenary army fills the fourth seat and cannot win.]
+  #branch[2P][Two-player uses two mercenary armies and a ten-crown target. Read the rulebook's Mercenaries section before setup.]
 ]
 
 #beat[Bid, then place kingdoms][
@@ -69,6 +69,8 @@
 #section[Expand and Manoeuvre]
 
 #exception[Expanding into an occupied territory][it becomes disputed; battle resolves at end of round]
+#exception[Expanding into your own or a disputed territory][not allowed, use Manoeuvre]
+#exception[Split Expand][up to two adjacent unclaimed or enemy territories, one unit stays behind; moving into just one is fine]
 #exception[Expanding into a castle territory][only if the expanding army includes a Siege Weapon]
 #exception[Manoeuvre range][up to 2 territories through your own supply lines; stops immediately on entering a dispute]
 
@@ -92,7 +94,8 @@ General Attack: attacker rolls 3 dice with 3+ units, 2 with 2, 1 with 1. Defende
 
 #section[Purchases and bonuses]
 
-#exception[Crown cards][one purchase per player per round, even with two Spend orders; only 8 exist]
+#exception[Crown cards][one purchase per player per round, even with two Spend orders; only 8 exist; the missions on the back belong to a variant, ignore them]
+#exception[Tax value of a city][paid only to the first player to claim it, never for taking it in battle]
 #exception[Castles][captured, never destroyed; one per territory; reserve empty means no more get built]
 #exception[King Me bonus][revealer takes the First Player Marker; the last to reveal it that round keeps it and starts the next]
 #exception[Siege Assault bonus][2 dice per Siege Weapon, hits on 3+, no defence dice; land only, not from or into disputes]
