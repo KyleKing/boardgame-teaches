@@ -55,7 +55,7 @@ Tribunal is one official box with three modules: Hadria, Celestials, and Servant
 
 #patch(
   "~6",
-)[Moving a Demi from the Abyss to the Pools gives you a Favor from the 2 on display instead of a Fate card. Refill from the deck. When the deck runs out, stop refilling. When the display is empty, the reward is 1 Fate card again.]
+)[Moving a Demi from the Abyss to the Pools gives you a Favor from the 2 on display instead of a Fate card. Refill from the deck. When the deck runs out, stop refilling. When the display is empty, the reward is 1 Fate card again. #gap[whether two Abyss to Pools moves for Favors alone force a Rest: an open BGG rules thread asks this]]
 
 #patch(
   "+6a",
@@ -122,7 +122,7 @@ One player takes a Celestial role, up to 9 players total. The Celestial is an ex
 
 #patch(
   "+3a",
-)[Command (0 Fate cards, one action) moves a Servant to the next Quest region without a Servant, clockwise or counterclockwise, across the Coast to Mountains bridge. One Servant per region.]
+)[Command (0 Fate cards, one action) moves a Servant to the next Quest region without a Servant, clockwise or counterclockwise, across the Coast to Mountains bridge. One Servant per region. Servants never enter the City.]
 
 #patch(
   "~4",

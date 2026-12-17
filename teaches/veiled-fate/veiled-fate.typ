@@ -73,7 +73,7 @@
 ]
 
 #strategy[
-  Fate cards fuel both your votes and your God Powers, so every spend is a trade. ◇ One reviewer found God Powers rarely worth their cost, and found running dry the common new-player slip (S8a).
+  Fate cards fuel both your votes and your God Powers, so every spend is a trade. ◇ One reviewer found God Powers rarely worth their cost, and found running dry the common new-player slip (S8a). Ties and coin flips come up often, so expect swings (S10).
 
   Moves reveal intent. Steering a Demi you do not own hides yours, but a hidden Demi that earns nothing still loses. If exposed, bluff. Add Age votes only when the card moves a Demi you care about.
 
@@ -107,7 +107,7 @@
 
 #exception[Influence][only as your second action, after a vote]
 
-#exception[Resting][you must Rest if you take no action, or if you neither gain nor spend a Fate card, or if you run out. Out on action one: no second action. Out on action two: you still Rest.]
+#exception[Resting][you must Rest if you take no action, or if you neither gain nor spend a Fate card, or if you run out. Out on action one: no second action. Out on action two: you still Rest. Two plain moves with no Fate card gained or spent also end in a Rest (S9).]
 
 #exception[Resolving, added cards][you cannot pick yourself. A player with no cards draws one, looks, and adds it without drawing another. In 2P the cards come from the Fate deck.]
 
