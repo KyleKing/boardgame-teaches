@@ -35,7 +35,7 @@ Checked against: base game only, with Mirage played between base chapters or aft
 
 #patch(
   "+4a",
-)[Passing over the Clock Hand is "crossing" it. Some Mirage clocks ban or require crossing. #gap[which clocks, on the Mirage Rules sheet]]
+)[The Sand Bird "crosses" the Clock Hand when its movement passes over it, and cards do not cross it. Some Mirage clocks ban or require the bird crossing. #gap[which clocks, on the Mirage Rules sheet]]
 
 #patch(
   "+6a",
