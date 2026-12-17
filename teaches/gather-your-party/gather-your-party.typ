@@ -14,10 +14,12 @@
   Last player standing also wins. Set the mood now: this is a short, loud, take-that card game. You will be handed drinks, and that is the game working.
 
   Nobody has to drink anything real. The tokens are the Drink limit.
+
+  Hold back Wizard timing and Last Call until they come up in play.
 ]
 
 #beat(key: "2", [Setup, quickly])[
-  Shuffle the Last Call card in among the bottom 10 cards of the Go Drinking deck. Four Quests face up in the centre (the Bounty Board). Five Go Drinking cards each. The most recent hangover goes first. Drink tokens in a pile.
+  Take the Legend cards out for a first game. Shuffle the Last Call card in among the bottom 10 cards of the Go Drinking deck. Four Quests face up in the centre (the Bounty Board). Five Go Drinking cards each. The most recent hangover goes first. Drink tokens in a pile.
 ]
 
 #beat(key: "3", [Two action points, the keystone])[
@@ -71,7 +73,7 @@
 
   A Wizard in hand is a held answer. Draw when your hand has no Patron you want to play.
 
-  One review found three players better than two.
+  One review found three players better than two. At two players, keep only two of each Event so Patrons turn up more often.
 ]
 
 #new-sheet[Back · rules first, then the genuine exceptions]
@@ -92,7 +94,9 @@
 
 #section[Genuine exceptions, by when they fire]
 
-#exception[Draw (empty deck)][set Last Call aside, shuffle the discard, and put Last Call back among the bottom 10 cards. Same if a Wizard denies Last Call or someone holds it. What Last Call does when it surfaces: #gap[rulebook]]
+#exception[Draw (empty deck)][set Last Call aside, shuffle the discard, and put Last Call back among the bottom 10 cards. Same if a Wizard denies Last Call or someone holds it. ]
+
+#exception[Last Call (drawn, played, or discarded)][resolve it at once. Everyone takes one last turn, ending with whoever triggered it. Then reshuffle all Go Drinking cards except Reputation cards, deal five each, and reset every Drink to 0. It is a reset, not the end of the game]
 
 #exception[Claim (more Patrons than needed)][discard only the number the Quest states]
 
@@ -100,7 +104,9 @@
 
 #exception[Claim (Side Quest event active)][you must finish the Side Quest first, before other Bounty Board Quests. It adds 1 Reputation. You can hold several and finish them in any order]
 
-#exception[Claim (Bounty Board refill)][#gap[what replaces a claimed Quest]]
+#exception[Claim (Bounty Board refill)][flip a new Quest onto the Board after each claim]
+
+#exception[Quest items][an item from a Quest reward lasts all game, cannot be discarded, and you can hold several]
 
 #exception[Hmph, Not Bad (drawn)][play it at once. It is +1 Reputation permanently and no Wizard can stop it. It is not an Event, so a Minstrel cannot search for it]
 
@@ -112,10 +118,12 @@
 
 #exception[Last two players, one effect][the player who started the ability takes the Drink first]
 
-#exception[Hand size][starting hand is five, limit #gap[rulebook]]
+#exception[Hand size][starting hand is five and the rulebook prints no limit]
 
 #exception[Knocked out][discard hand, party, and Reputation cards. You do not return after Last Call]
 
 #section[Tuning]
 
 The designer suggests dropping Events to speed play, adding Patrons for longer Quests, matching the Quest deck to the Patrons in play, and one Legend per player.#houserule[Deck tuning is the designer's suggestion, not part of the standard game.]
+
+If the table dislikes knock-outs, one retailer suggests losing your highest-value Quest instead of being eliminated.#houserule[Retailer suggestion, unattributed and untested, not in the rulebook.]

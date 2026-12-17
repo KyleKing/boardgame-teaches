@@ -16,7 +16,7 @@ Retrieved 2026-12-16. Cache excerpts in `research/cache/gather-your-party/`.
 
 ## Tavern Edition versus "the original"
 
-No earlier product named Gather Your Party was found. The 2021 Kickstarter by Ryan Dawson sold the same game, subtitled "Drinking Party Game", and its Standard Edition tier is one copy of the Tavern Edition plus stretch goals [S5]. The publisher's store slug `standard-edition` points to the same product [S4]. The retail game is framed as not requiring drinking, with plastic tokens as Drink limit markers [S4]. Card counts grew from about 20 Patrons and 10 Events in the campaign spotlight to 85 cards at retail (spotlight is a third-party summary). Whether the rules text changed between campaign and retail was not established. The rulebook PDF linked from BGG was not read.
+No earlier product named Gather Your Party was found. The 2021 Kickstarter by Ryan Dawson sold the same game, subtitled "Drinking Party Game", and its Standard Edition tier is one copy of the Tavern Edition plus stretch goals [S5]. The publisher's store slug `standard-edition` points to the same product [S4]. The retail game is framed as not requiring drinking, with plastic tokens as Drink limit markers [S4]. Card counts grew from about 20 Patrons and 10 Events in the campaign spotlight to 85 cards at retail (spotlight is a third-party summary). Whether the rules text changed between campaign and retail was not established. The 2022 printed rulebook text was read through a mirror [S10].
 
 ## Expansions found
 
@@ -26,9 +26,41 @@ No earlier product named Gather Your Party was found. The 2021 Kickstarter by Ry
 
 ## Open items for a BGG or rulebook read
 
-- Hand size limit, if any
-- What Last Call does when it appears
-- What refills the Bounty Board after a claim
+- Confirm S10 against the BGG PDF
 - Full Patron class list and tier powers
 - Reward types on Quest cards
 - Any Tavern Edition versus campaign rule changes
+
+## House rules and common confusions
+
+Retrieved 2026-12-16. Reddit blocked the fetch tool (network policy page) and WebSearch found no reddit threads. Only one YouTube video exists and it is S1. Unread BGG pages are listed at the end.
+
+| Id  | URL                                                              | Type                                 | Retrieved  | Supported                                                                                                   | Trust    |
+| --- | ---------------------------------------------------------------- | ------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------- | -------- |
+| S10 | https://rulespal.com/gather-your-party-tavern-edition/rulebook   | rulebook mirror (2022 printed, text) | 2026-12-16 | Last Call effect, Bounty Board refill, no hand limit, Legends, Items, Treasures, variations, 5 to 6 players | official |
+| S11 | https://www.boardgamebliss.com/products/gather-your-party-bundle | retailer listing                     | 2026-12-16 | drop-elimination house rule                                                                                 | opinion  |
+
+Closed gaps from S10: claiming flips a new Quest onto the Bounty Board. Last Call lets every player take one last turn (ending with whoever triggered it), then reshuffles all Go Drinking cards except Reputation cards, deals five each, and resets all Drinks to 0. No hand limit is printed (only the five-card start and the Tactician refill to five). With the expansion at 5 to 6 players the Drink limit rises to five. Treasures run 1st add two cards, 2nd take two Drinks, 3rd draw an Item, 4th heal all, 5th lose the game.
+
+### House rules
+
+- Replace Drink elimination with "lose your highest value Quest" for a longer game without knock-outs (a retailer, no named author, untested) [S11], trust opinion
+- Official variations in the rulebook, not house rules: two players use two of every Event, quick play drops 4-Patron Quests and keeps one each of Bad Joke, Tavern Brawl, and Magic Chairs, "Friday Night" drops Clerics, Cleric Quests, Water Breaks, and Drink counting, and beginners remove Legends then add up to the player count [S10], trust official
+- Deck tuning by the designer (fewer Events, matching Quests to Patrons) [S7], trust designer
+
+### Common confusions
+
+- Drawing versus adding: Events fire only on the Draw action, never when a Quest reward or Patron adds a card [S3, S10]
+- Abilities fire only when a point is spent to play the Patron, so swapped, stolen, or Necromancer-returned Patrons do nothing [S3, S10]
+- Wizard scope: it stops Events and Patron abilities, never Quests, rewards, or Hmph, Not Bad. It does nothing when played into a party [S3, S10]
+- Legends: one at a time, ongoing while in the party, and they stay when you claim a Quest [S3, S10]
+- Last Call is the reset, not a game end, and a knocked-out player stays out [S3, S10]
+- Items from Quest rewards last all game, cannot be discarded, and stack [S10]
+- Whether a Legend can fill a specific class slot is still unclear (rulings only say an "Any" slot) [S3]
+- Whether parties and Quest piles stay in place at the Last Call reset is not stated ("all Go Drinking cards except Reputation") [S10]
+
+### Unread pages
+
+- https://boardgamegeek.com/thread/3444473/gather-your-party-review for confusions and house rules
+- https://boardgamegeek.com/boardgame/352223/gather-your-party-tavern-edition (forum, files, and the homebrew mention)
+- The BGG rulebook PDF, to confirm S10

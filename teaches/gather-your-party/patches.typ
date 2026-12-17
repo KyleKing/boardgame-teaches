@@ -23,7 +23,7 @@ Needs the Tavern Edition. 59 cards. It sells alone and inside the Bundle, and th
 
 #patch(
   "~1",
-)[Player count rises to 2 to 6. The goal and both meters stay the same.]
+)[Player count rises to 2 to 6. At 5 or 6 players the Drink limit rises to five. Reputation stays at four.]
 
 #patch(
   "~2",
@@ -31,7 +31,7 @@ Needs the Tavern Edition. 59 cards. It sells alone and inside the Bundle, and th
 
 #patch(
   "+3a",
-)[Treasures. Five cards, a side game outside the Patron classes. When one is drawn, played, or stolen, do it at once and put it on a pile to the side that counts Treasures revealed. They shorten games. What the pile triggers: #gap[rulebook].]
+)[Treasures. Five cards, a side game outside the Patron classes. When one is drawn, played, or stolen, do it at once and put it on a pile to the side that counts Treasures revealed. They shorten games. The pile's count sets the result. 1st: add two cards. 2nd: take two Drinks. 3rd: draw an Item. 4th: heal all your Drinks. 5th: you lose the game.]
 
 #patch(
   "+4a",
