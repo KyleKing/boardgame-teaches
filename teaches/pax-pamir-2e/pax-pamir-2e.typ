@@ -17,7 +17,7 @@
 
   #do[Each player chooses, starting with a random player]
 
-  #say[Switching sides later costs you every gift and prize you're holding. Right now you're holding none, so it's free today and brutal in twenty minutes.]
+  #say[Switching sides later costs you every gift, prize, and patriot you're holding. Right now you're holding none, so it's free today and brutal in twenty minutes.]
 ]
 
 #beat[The market: do this live, don't describe it][
@@ -43,7 +43,7 @@
 ]
 
 #beat[The map, and the rule that couples it to your cards][
-  Cylinders are tribes (yours); blocks are armies in regions and roads on borders. Ruling a region means most pieces there, and ruling gates Build (2 rupees per unit) and taxing players.
+  Cylinders are tribes (yours); blocks are armies in regions and roads on borders. Ruling a region takes a tribe there plus more ruling pieces (tribes and your coalition's armies) than any one rival, and a tie rules nothing. Ruling gates Build (2 rupees per unit), taxing players, and bribes for playing cards of that region.
 
   #say[These two are a pair, and they're how people attack you. Lose your last tribe in a region and every political card you hold from that region is discarded. Lose your last political card from a region and all your tribes there come off the board.]
 ]
@@ -72,7 +72,7 @@
 
 #section[These answer most questions]
 
-#rule[Rupees are never safe][unless you have economic stars.]
+#rule[Rupees are safe from Tax only up to your economic stars.][Anything above that is fair game.]
 
 #rule[One action per card per turn,][no matter how many icons it has.]
 
@@ -91,26 +91,25 @@
 #exception[Market can't absorb the rupees you owe][excess leaves the game]
 #exception[Event card reaches the leftmost column][discarded in cleanup, its top effect hits everyone; the bottom effect fires only if someone buys it]
 #exception[Rupees on a discarded event][stay in position and transfer to whatever card slides in]
-#exception[Two Check cards in the market at once][resolve one immediately]
+#exception[Playing a card from a region another player rules][bribe the ruler one rupee per tribe they have there (waivable). Unpaid, the play doesn't happen]
+#exception[Two Check cards in the market at once][resolve one check immediately, then discard both. If one was the fourth, it counts as the final check]
 
 #section[Card actions]
 
-#exception[Action costs][pay onto the rightmost cards of both rows, one rupee each]
-#exception[Taxing a player][only if you rule a region where they hold a court card; economic stars shield their rupees]
+#exception[Action costs][paid to the market, never the bank, on the rightmost cards of both rows]
+#exception[Taxing a player][up to the card's rank, from players with a court card in a region you rule, or from the market. Economic stars shelter that many rupees]
+#exception[Battle][can't remove your coalition's armies, roads, or tribes, but can remove their spies]
 #exception[Build][only in regions you rule]
-#exception[Ruler token][enemy coalition armies can block you from taking it]
 
 #section[Discarding]
 
-#exception[Over a limit at end of turn][discard down to it]
 #exception[Leveraged card][pay 2 rupees, or discard one card per rupee you can't pay]
 #exception[Card carrying spies][spies go home to their owners' supplies]
 
 #section[Scoring]
 
 #exception[Influence ties][add the contested places together and divide]
-#exception[Final check][doubles]
-#exception[Final tiebreak][most military stars, then most rupees]
+#exception[Final check doubles. Final tiebreak][most military stars, then most rupees]
 
 #new-sheet[Sheet 3 · player reference · print one per player]
 
@@ -127,7 +126,7 @@ Favoured-suit actions are *free*. One action per card per turn.
   [*Suit*], [*Effect*],
   [Political], [Court size = 3 + stars],
   [Intelligence], [Hand size = 2 + stars],
-  [Economic], [Rupees can't be taxed],
+  [Economic], [Shelters that many rupees from Tax],
   [Military], [Final tiebreaker],
 )
 
