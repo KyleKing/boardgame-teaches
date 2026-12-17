@@ -98,6 +98,12 @@
   Scout Ahead and Check Map let you shape what you meet. They also use the dice that Chop Wood wants.
 ]
 
+#section[Never say in the first game]
+
+- Creature and Ability card edge cases (stacked Riders, Trophies, tamed Creatures, stun timing). Read the card when it appears and rule on the spot
+- Which Summon sets the default difficulty. Pick the Summon count and move on
+- That the Unhallowed deck can run dry. Mention it only once someone uses Seal
+
 #new-sheet[Back · rules first, then the genuine exceptions]
 
 #section[These answer most questions]
@@ -114,11 +120,18 @@
 
 #rule[A camp space can be reused][as long as no die is already on it, up to its limit.]
 
+#rule[A die on a camp space must do its action if it can.][You take the coins even if the action changes nothing, such as Heal with nobody hurt. Equip and the other actions pay coins only when you perform them.#footnote[Designer rulings, quoted in the RulesPal FAQ.]]
+
+#rule[Each die is its own attack, and damage stays all round.][A Creature hurt but not killed keeps the damage until the round ends. A die is never split between two Creatures, and dice damage adds to Ability damage.#footnote[Designer rulings, quoted in the RulesPal FAQ. "Damage stays all round" is a community reading.]]
+
+#rule[One die per card per round.][Stealing or recovering that die does not let you spend another on the same card, unless the card says so.#footnote[Designer ruling, quoted in the RulesPal FAQ.]]
+
 #section[Setup and round start]
 
 #exception[Round 1][skip the first Location's firewood effect]
 #exception[Starting Fire][7, or roll a d6 for a harder game]
 #exception[Creature deck runs out][shuffle the Graveyard, Summons and Unhallowed included, into a new deck]
+#exception[Summons in round one][they are spread evenly through the deck, so you cannot meet two or three at once in round one#footnote[Designer ruling, quoted in the RulesPal FAQ.]]
 #exception[Summon revealed][it always fires. A Watch Adventurer exhausts one Ability card, then the Summon becomes the top Unhallowed card.]
 
 #section[Camp]
@@ -126,9 +139,10 @@
 #exception[Chop Wood][up to three dice, each moves the Fire 2]
 #exception[Scout Ahead][up to three dice, each later die must beat the highest die there]
 #exception[Check Map][one die, 4 or higher. Swap the top Map card with the top Unused Location. Never the Final Location]
+#exception[Scout Ahead and a Summon][you may put a Summon on the bottom of the deck. A peek never triggers it]
 #exception[Heal][one die, exactly 6]
 #exception[Equip][one die, swap a board Ability for a spare. An exhausted card stays exhausted]
-#exception[Runes][two or more matching results, each on a different rune. Seal, Vanquish, Bolster]
+#exception[Runes][two or more matching results, each on a different rune. Two matching dice cast two Runes, in the order you choose. Seal, Vanquish, Bolster]
 #exception[Rune: Seal][move a chosen Unhallowed from the Graveyard to the bottom of the Unhallowed deck]
 #exception[Rune: Bolster][each Adventurer on watch may reroll any of their dice]
 #exception[Which Camp spaces carry a coin][#gap[printed on the Camp board, not in the rulebook text]]
@@ -141,7 +155,8 @@
 
 #section[Watch]
 
-#exception[An Adventurer with all three cards exhausted][sits out the Watch. Without them the next round is likely your last]
+#exception[An Adventurer with all three cards exhausted][sits out the Watch. Without them the next round is likely your last. One ready card is enough to fight.]
+#exception[Spend a die on an exhausted card][never allowed. Only a ready card takes a die]
 #exception[Leave a Creature alive on purpose][community reading, no official ruling ◇]
 #exception[Fire reaches zero][never allowed. Exhaust a card of an Adventurer on watch to gain +2 Fire]
 #exception[Out of actions][exhaust cards equal to each survivor's damage, nearest first. Survivors go on top of the Horde in Line order]
