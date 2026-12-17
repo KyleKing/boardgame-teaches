@@ -64,7 +64,7 @@ The working principles:
 - `research/` holds the numbered research chapters behind the format:
   pedagogy, script styles, history, video teaches, interactive teaching, and
   the evaluation rubric
-- Generated PDFs land in `out/` and stay untracked
+- Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run export` copies them to iCloud Drive for Preview on the iPad
 
 Typst is the authoring format because the content types carry semantics that
 plain markdown can't hold.
@@ -73,7 +73,8 @@ booklet.
 Tooling runs through mise and hk (`hk install --mise` once per clone):
 
 ```sh
-mise run build            # compile every game to out/
+mise run build            # PDF for every game
+mise run export           # copy PDFs to iCloud Drive for Files and Preview
 mise run watch wavelength # recompile one game on save
 mise run format           # typstyle + mdformat + taplo
 mise run spell            # typos
