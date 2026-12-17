@@ -18,7 +18,7 @@
   #say[I'm the Forensic Scientist. I know the answer and I can't speak. My only voice is six markers I put on tiles.]
 
   #branch[4–5P][Roles: Scientist, one Murderer, everyone else Investigators. No Accomplice or Witness.]
-  #branch[6–12P][Add an Accomplice and a Witness if you want them. First game, add both from six players up. #gap[whether Witness requires Accomplice; one source says yes]]
+  #branch[6–12P][Add an Accomplice and a Witness if you want them. The Witness is only played with the Accomplice. First game, add both from six players up.]
   #branch[9–12P][Presentations drag. Shorten the 30 seconds if the table sags.]
 
   Say each hidden role's job out loud to the whole table, in the same words for every role, before dealing. See the briefing panel.
@@ -35,7 +35,7 @@
 
   #say[Everyone, close your eyes. Murderer, open your eyes. Point at one clue card and one means card.] #do[Nod.] #say[Murderer, close your eyes.]
   #branch[Accomplice][Accomplice opens eyes with the Murderer and sees the same pointing.]
-  #branch[Witness][#say[Witness, open your eyes.] #do[Point at the Murderer, then the Accomplice. Witness nods.] #say[Witness, close your eyes.]]
+  #branch[Witness][#say[Witness, open your eyes.] #do[Point at the Murderer and the Accomplice together. Witness nods.]#houserule[The Witness must not learn which culprit is which, so no pointing one after the other. The publisher suggests one thumbs signal for the pair (S9).] #say[Witness, close your eyes.]]
   #say[Everyone, open your eyes.]
 ]
 
@@ -86,6 +86,8 @@
 #rule[After the Murderer points,][look away from those cards and do not look at them again. Look at the tile row or a neutral spot.]
 #rule[Rules questions][get answered in a flat tone. Settle them before round one, not during evidence collection.]
 
+#rule[A wrong guess gets only "no".][Never "close", never which card was right. The Scientist answers nothing else.]
+
 #branch[Teacher is Scientist][Default. The teach and the hard seat are the same person, so models follow.]
 #branch[Hand the seat to a player][Take them aside before dealing, give them the four lines above, remove the Scientist card from the role deck, hand it over, shuffle the rest. The Scientist is public anyway, so nothing leaks.]
 
@@ -108,6 +110,7 @@ New Murderers often forget they may guess too. The aloud pass says everyone has 
 #rule[Location of Crime and Cause of Death never get replaced.][Only the other four tiles can be.]
 #rule[Everyone but the Scientist has one guess.][Murderer and Accomplice too.]
 #rule[A wrong guess costs your badge and nothing else.][You stay in the discussion.]
+#rule[The Scientist wins with the Investigators.][Never neutral. Murderer and Accomplice may guess wrong on purpose as a bluff.]
 #rule[Cards are open to everyone.][Hidden are only roles and the solution.]
 #rule[No interrupting presentations,][except to say "Let me Solve the Crime".]
 #rule[Roles stay hidden to the end.][Do not claim a role, even without showing the card.]
@@ -116,13 +119,17 @@ New Murderers often forget they may guess too. The aloud pass says everyone has 
 
 #exception[Evidence collection: questions to the Scientist][allowed, answering is optional, and a refusal to answer is fine]
 #exception[Round 3 ends][the game ends right after the last third presentation. No guesses afterward]
+#exception[Evidence collection: a replaced tile][the rules do not say whether the removed clue still counts. The table decides, and the Scientist usually removes the least useful tile]
 #exception[Everyone is out of guesses][Murderer team wins, even if the Murderer was named]
+#exception[Only the Murderer team still has guesses][strictly they play them out#houserule[Many tables end the game here and announce the Murderer team win (S9, community). Default is the printed rule.]]
 #exception[Correct solve in a Witness game][Reversal, the Murderer team secretly picks a player, the Witness picked means they win]
 
 #section[Variants and house notes]
 
 #branch[Event tiles][After round 1, shuffle Event tiles into the draw deck. Read aloud if drawn in round 2 or 3. Off by default.]
-#branch[Easier or harder][Deal 3 clue and 3 means cards each, or 5 each. #gap[confirm with a printed rulebook]]
+#branch[Easier or harder][Deal 3 clue and 3 means cards each, or 5 each.]
+#branch[Event tile drawn][It takes the place of that round's tile draw. Draw another tile only if the Event says so.]
+#branch[Claiming a role][The printed rule bars it. The publisher has said the table may choose to allow it.#houserule[Allowing role claims is a table choice per a publisher reply on BGG (S9). Default is the printed rule.]]
 #branch[4P][Fast and thin. Better as an introduction than as the table's favorite.]
 
 °: house conventions are marked in the text. Sources and trust levels are in sources.md.
