@@ -107,4 +107,4 @@ You win when Party Level is at least 30 minus the jar's reduction #gap[final dif
 
 #section[Teacher only, never say]
 
-Rules shown are from the designer's March 2026 prototype play-through. An earlier May 2025 print-and-play had difficulty 28, a 1-per-soul reduction, and obstacles by named adventurer, so check which deck is on the table. Maze ruled that Minor Illusion cannot start a sequence, but the Lich play-through says Major Illusion can, so verify. No source ties this game to Forest Shuffle (see `sources.md`). A newcomer will ask, and the answer is no.
+Rules follow the designer's March 2026 prototype. The May 2025 version had difficulty 28, 1 per soul, and obstacles by named adventurer. Check which Illusion rule your deck uses (Maze says Minor cannot start a sequence, the Lich play-through says Major can). No source ties this game to Forest Shuffle.

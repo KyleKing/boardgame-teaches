@@ -70,11 +70,9 @@
 ]
 
 #strategy[
-  Investigators: your guess is single-use, so a round-one hunch is expensive. Tiles that stay across rounds survived the Scientist's choice. ◇ inferred from the rules, no strategy source found.
+  Investigators: your guess is single-use, so a round-one hunch is expensive. Tiles that stay across rounds survived the Scientist's choice. ◇ inferred, no strategy source.
 
-  Murderer: you need both cards unnamed, not your name hidden. Steer attention to other cards and players.
-
-  Witness: if the Murderer is caught they get one guess at you, so keep your role quiet.
+  Murderer: you need both cards unnamed, not your name hidden. Steer attention to other cards and players. Witness: if the Murderer is caught they get one guess at you, so keep your role quiet.
 ]
 
 #new-sheet[Teacher prep · the Scientist seat and briefing roles without a leak]
@@ -131,5 +129,3 @@ New Murderers often forget they may guess too. The aloud pass says everyone has 
 #branch[Event tile drawn][It takes the place of that round's tile draw. Draw another tile only if the Event says so.]
 #branch[Claiming a role][The printed rule bars it. The publisher has said the table may choose to allow it.#houserule[Allowing role claims is a table choice per a publisher reply on BGG (S9). Default is the printed rule.]]
 #branch[4P][Fast and thin. Better as an introduction than as the table's favorite.]
-
-°: house conventions are marked in the text. Sources and trust levels are in sources.md.
