@@ -21,3 +21,34 @@ Raw notes live in `research/cache/forest-shuffle/<id>-*.md` (gitignored). Retrie
 | S15 | https://boardgamegeek.com/thread/3250577 , /3171134 , /3173208 , /3298993 , /3509679 , /filepage/281986/forest-shuffle-goal-cards-unofficial | bgg, unread (403)                 | only the description relayed by the requester                    | fan, unverified              |
 
 Claims relayed by the requester and not checked against a page: the Miura three-group goal-card variant, and the breakpoint argument in thread 3250577.
+
+## House rules and common confusions
+
+| id  | URL                                                                         | type                 | supported                                                      | trust                |
+| --- | --------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------- | -------------------- |
+| S16 | https://www.lookout-spiele.de/en/games/forrestshuffle.html                  | publisher FAQ        | mulligan removed, cave only via Bear and Raccoon, solo variant | official             |
+| S17 | https://en.doc.boardgamearena.com/Bugsclarification_forestshuffle           | bga-doc              | free placement gives no effect or bonus, shrubs are not trees  | fan                  |
+| S18 | https://en.boardgamearena.com/bug?id=106642                                 | bga-bug (snippet)    | sapling is not a tree species                                  | fan, quotes rulebook |
+| S19 | https://zatu.com/blogs/how-to-play/how-to-play-forest-shuffle               | review (snippet)     | free choice of first player as a casual variant                | opinion              |
+| S20 | https://forum.boardgamearena.com/viewtopic.php?p=233382                     | bga-thread (snippet) | Dormouse on a shrub scored no points, intent unclear           | fan, unconfirmed     |
+| S21 | https://www.avclub.com/forest-shuffle-is-easy-to-play-but-hard-to-play-well | review (snippet)     | end scoring is long and error prone                            | opinion              |
+
+Reddit (old.reddit.com .json and search) returned nothing usable and no thread surfaced in web search. Reviews and rulebook mirrors (Zatu, Meeple Mountain, RulesPal, officialgamerules) contained no house rules beyond the ones below.
+
+House rules found
+
+- Choose the first player freely instead of the last forest walker (S19, casual variant, trust low, not in the teach)
+- Pick your own card count when mixing expansions (S8, publisher allows it, already marked in `patches.typ`)
+- Deer, wolf, and butterfly fixes are already in `balance.typ`
+
+Common confusions
+
+- Free placement from an effect or bonus triggers no effect and no bonus (S5, S17). In the teach back page
+- Shrubs are not trees, so tree-only cards skip them (S3, S17). In `patches.typ`
+- A sapling has no species and never counts as a tree type (S18). In the teach back page
+- No mulligan for a hand without trees, fixed from `#gap` to official (S16). In the teach back page
+- The bonus needs every payment card to share the played card's tree colour, with either half of a split card counting (S1, rulebook mirrors). Already in the teach
+- Cave cards come only from Bear and Raccoon (S16). Already in the teach
+- End scoring is long, so errors creep in (S21). No teach change
+
+Unread BGG pages for the main session: the S12 and S15 threads, plus any rules-question thread for the shrub Dormouse ruling (S20).

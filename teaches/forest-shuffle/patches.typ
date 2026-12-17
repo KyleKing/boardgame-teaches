@@ -71,7 +71,7 @@ Every row comes from the expansion rulebooks (S1 to S4). Rows marked "sum" add t
 
 #patch(
   "~5",
-)[Shrubs have a slot on each of four sides like trees and a permanent effect like mushrooms. Neither tree nor mushroom. The shrub effect applies when you use the shrub's bonus (S3).]
+)[Shrubs have a slot on each of four sides like trees and a permanent effect like mushrooms. Neither tree nor mushroom. The shrub effect applies when you use the shrub's bonus (S3). Cards that say tree (ants, mushrooms, Fat Dormouse) skip shrubs, the most common shrub confusion (S20).]
 
 #patch(
   "~5",

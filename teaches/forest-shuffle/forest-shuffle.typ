@@ -88,7 +88,7 @@
 
 #rule[Effect first, then bonus.][A bonus needs every payment card to show the same tree colour. For split cards, either half may carry that colour.]
 
-#rule[A sapling is a tree with four slots][and nothing else. It has no species, so it never counts toward a set of different trees.]
+#rule[A sapling is a tree with four slots][and nothing else. It has no species, so it never counts toward a set of different trees (S18).]
 
 #rule[Mushrooms act from your next turn on.][They trigger when a card goes into the slot or onto the symbol they name.]
 
@@ -104,7 +104,7 @@
 
 #exception[Paying cost][card goes face up into the clearing for anyone to take]
 
-#exception[Free placement effect][a creature placed this way pays no cost and gives you no effect or bonus]
+#exception[Free placement effect][a creature placed this way pays no cost and gives you no effect or bonus (S5, S17). The most common missed rule online]
 
 #exception[Extra-turn effect or bonus][finish this turn in full, including the clearing check, then take another]
 
@@ -114,7 +114,7 @@
 
 #exception[Tied score][shared victory]
 
-#exception[Hand with no tree at the start][#gap[no redraw rule in the rulebook, one video describes one]]
+#exception[Hand with no tree at the start][no redraw. The publisher removed the old mulligan (S16), so play any card face down as a sapling]
 
 #exception[Card-specific scores][read the card or the reference card. Printed text beats this sheet #gap[digital appendix URL, not retrieved]]
 
