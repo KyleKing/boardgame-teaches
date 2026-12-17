@@ -21,9 +21,9 @@
 ]
 
 #beat(key: "3")[Dungeon, the part they already know][
-  Sequences run down by one, and the two alignments alternate: a light-bordered card (lawful) goes on a dark-bordered card (chaotic) one level higher, and the reverse. A face-down card flips when it is uncovered. A Ten can move into an empty pile, like a King.
+  Sequences run down by one, and the two alignments alternate: a light-bordered card (lawful) goes on a dark-bordered card (chaotic) one level higher, and the reverse. A face-down card flips when it is uncovered. A Ten can move into an empty pile with its whole sequence, like a King, but it need not move alone.
 
-  Explore works like the stock: turn three cards at a time onto the Discard pile, and the top Discard is always in play. When Explore runs out, turn it over without shuffling.
+  Explore works like the stock: turn three cards at a time onto the Discard pile, and the top Discard is always in play. When Explore runs out, turn it over without shuffling. With fewer than three left, turn them all over, play them, then reset.#houserule[Designer variation (Maze rulings, S9): lay the last cards down, flip the Discard, and turn up more to make three.]
 
   #do[Turn the first three with them. Ask: where can any of these go?]
 ]
@@ -31,7 +31,7 @@
 #beat(key: "4")[Party, the Lich King, and the first real decision][
   A card moves to the Party in ascending order, one level at a time, starting at level 1. Each adventurer has their own Party pile. Once there, it never returns to the Dungeon.
 
-  Now show the cost. Moving any card to the Party slides the Lich King one pile to the right, and the pile he lands on is blocked. At the seventh pile he flips, and the next skeleton arrives.
+  Now show the cost. Reveal the pile's new top card first, then move ◇ (Maze ruling). Moving any card to the Party slides the Lich King one pile to the right, and the pile he lands on is blocked. At the seventh pile he flips, and the next skeleton arrives.
 
   #do[First turn, open hands: when a level 1 shows up, ask whether to move it now. Moving it uncovers a card and costs one Lich step. Let them choose, then say what it did.]
 ]
@@ -59,6 +59,8 @@
   Each skeleton costs 5 more than the one before, so the fourth needs a Party Level of 20. Every one you beat is a soul under the jar and lowers the final target.
 
   Before you spend the jar, count the souls under it. Each one is worth 2 off the target until you spend it, and worth less afterwards.
+
+  Count the level 1s in Explore before you move anything, and hold an obstacle you can clear until you need it. You do not need all four adventurers at 10. Two 7s and two 8s reach 30.
 
   Reaching a position that cannot be won is common in this game. Say so before the first deal, so a locked board reads as the game and a fresh deal is the fix.
 ]
@@ -89,7 +91,7 @@
 
 #exception[Spend the Jar of Souls][shuffle Discard and Explore together, then flip it. Defeated skeletons leave play, refresh one used item, and the jar now takes 1 off the target per soul instead of 2 #gap[can the flipped jar be used again]]
 
-#exception[Dagger of Desire][works like Treasure: mark an adventurer's next level. The original of that card must stay in the Dungeon until the game ends]
+#exception[Dagger of Desire][works like Treasure: mark an adventurer's next level. The original of that card must stay in the Dungeon until the game ends. It needs that adventurer already in the Party, so it cannot make a level 1 ◇ from the Maze Treasure ruling]
 
 #exception[Bracers of Banish][move one non-boss enemy to the bottom of the Discard pile or the bottom of a Dungeon pile]
 
@@ -105,4 +107,4 @@ You win when Party Level is at least 30 minus the jar's reduction #gap[final dif
 
 #section[Teacher only, never say]
 
-Rules shown are from the designer's March 2026 prototype play-through. An earlier May 2025 print-and-play had difficulty 28, a 1-per-soul reduction, and obstacles by named adventurer, so check which deck is on the table. No source ties this game to Forest Shuffle (see `sources.md`). A newcomer will ask, and the answer is no.
+Rules shown are from the designer's March 2026 prototype play-through. An earlier May 2025 print-and-play had difficulty 28, a 1-per-soul reduction, and obstacles by named adventurer, so check which deck is on the table. Maze ruled that Minor Illusion cannot start a sequence, but the Lich play-through says Major Illusion can, so verify. No source ties this game to Forest Shuffle (see `sources.md`). A newcomer will ask, and the answer is no.
