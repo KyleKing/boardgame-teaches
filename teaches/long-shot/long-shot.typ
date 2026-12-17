@@ -21,11 +21,11 @@
 #beat[Round 1 · movement, then Jerseys only][
   #do[Roll both dice. Move the rolled horse by the Movement Die (1–3).]
 
-  Then point at the rolled horse's card: every horse with an X on its Secondary Movement Bar moves 1 space, left to right. Printed X's and player X's count the same.
+  Then point at the rolled horse's card: every horse with an X on its Secondary Movement Bar moves 1 space, left to right. Printed X's and player X's count the same, and the move is mandatory.
 
   Now the limit, live on the first roll: you may act only on the number showing. This round the only action on the menu is the Jersey.#houserule[Unlocking actions over the first three rounds is a teaching convention. Every round is real play, and the restricted rounds are symmetric, so nothing needs undoing.]
 
-  #say[A Jersey lets you add an X to this horse's card. From now on, whenever this horse is rolled, the horse you marked moves too, no matter who rolled.]
+  #say[A Jersey lets you add an X to this horse's card, on any horse's box, even this one. From now on, whenever this horse is rolled, the horse you marked moves too, no matter who rolled.]
 
   #do[Everyone marks the rolled horse's Jersey and adds an X on its card. Pass the dice left.]
 
@@ -41,7 +41,7 @@
 
   #do[Point at the No Bet line on the track.]
 
-  Several players can take the same action. A Market horse exists once, so when two want it: #gap[two buyers, one horse].
+  Several players can take the same action. A Market horse exists once, so when two want it, the player earlier in turn order from the roller gets it. Without a Wild Number or a Market Horse bonus, you can only buy the horse showing on the die.
 ]
 
 #beat[Round 3 · Concessions][
@@ -49,13 +49,13 @@
 
   #say[Finish a row or a column and you pick one bonus off the list, once. Diagonals don't count.]
 
-  The bonuses are where off-number play lives: move horses ±2 or ±3, a free \$3 bet, a free Helmet or Jersey on _any_ horse, \$7, or a free Market horse. A row and a column at once is two bonuses.
+  Take the bonus right away, and any bonus from the list, whichever line you finished. The bonuses are where off-number play lives: move horses ±2 or ±3, a free \$3 bet, a free Helmet or Jersey on _any_ horse, \$7, or a free Market horse. A row and a column at once is two bonuses.
 ]
 
 #beat[When someone first gets stuck · Wild Numbers][
   Teach this the first time a player has nothing they want on the rolled number, not before.
 
-  Cross off a Wild Number at the start of your action and treat the Horse Die as any number. The horses already moved; this changes only what _you_ act on. If you're out of Wilds and can't act, spend your whole action erasing one.
+  Cross off a Wild Number at the start of your action and treat the Horse Die as any number. The horses already moved, so you can't pick the roll to suit you, and a Wild triggers no ability tied to a number. If you're stuck, or just want to, spend your whole action erasing a used Wild.#houserule[Erasing when not stuck: the Getting Stuck text reads as stuck-only, and a designer reply on BGG allows it any time (S4). Confirm at your table.]
 ]
 
 #beat[The finish, when the first horse crosses][
@@ -98,10 +98,14 @@
 
 #exception[Betting past the No Bet line][only with that horse's Helmet. Free Bets obey this too]
 
-#exception[Bet cap][\$3 per Bet action #gap[per action or per horse]]
+#exception[Bet cap][\$3 per Bet action, so bets on one horse can total more across turns. Free Bets cost nothing]
+
+#exception[Horse moved back behind the No Bet line][bets are allowed again]
+
+#exception[Helmet or Jersey action][that is your whole action: a Helmet gives no bet. A row plus a column is the only way to do two things]
 
 #exception[Stuck, no Wild Numbers left][your action is erasing one used Wild]
 
 #section[Scoring]
 
-Purse for each owned horse that places (\$35 / \$25 / \$15). Each bet × that horse's odds for its finish position #gap[odds column]; a horse past the No Bet line that didn't place pays 1×, one that never reached it pays nothing. \$5 per Jockey Set (Helmet and Jersey on the same horse, owned or not). Leftover cash. "At Scoring" abilities. Tie: whoever owns the higher-placing horse #gap[tiebreak].
+Purse for each owned horse that places (\$35 / \$25 / \$15). Each bet × that horse's odds for its finish position #gap[odds column]; a horse past the No Bet line that didn't place pays 1×, one that never reached it pays nothing. \$5 per Jockey Set (Helmet and Jersey on the same horse, owned or not). Leftover cash. "At Scoring" abilities. Tie: the rulebook gives no tiebreak.#houserule[Fan reading: the tied player whose owned horse placed higher wins (S5). Unsettled if no tied player owns a finisher.]
