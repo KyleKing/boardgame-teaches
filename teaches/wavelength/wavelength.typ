@@ -61,11 +61,11 @@ The idea to voice out loud: a clue names a _thing_, never a position. The skill 
 
 #rule[A clue names a thing, never a position.][Numbers, fractions, "a third in from the left," and directional comparisons like "rounder than a football" all fail the same test: they describe the dial, not the world.]
 
-#rule[The ban is one-directional.][Only the psychic's clue is restricted. The guessing team can and should say "an egg feels like a 2.5" while they debate. That's the game working.]
+#rule[The clue rules bind only the psychic.][The guessing team can say "an egg feels like this" and "way more to the left" while they debate. The rulebook asks them to skip numbers and percentages too, with no penalty. Any teammate may turn the dial at any time.]
 
-#rule[The card words and their synonyms are out.][No "spherical," "circular," "sharp," "jagged." If it were legal you'd get barely-round, somewhat-round, extremely-round: a numeric scale in costume.]
+#rule[The card words and their synonyms are out.][No "spherical," "circular," "sharp," "jagged." If it were legal you'd get barely-round, somewhat-round, extremely-round: a numeric scale in costume. A card word inside a proper noun is fine ("Happy" by Pharrell on a sad-happy card), and puns or double meanings fail the on-topic test.]
 
-#rule[One concept, then silence.][No second clue, no gestures, no wincing, no answering questions. Poker face until the screen opens.]
+#rule[One concept, then silence.][No second clue, no gestures, no wincing, no answering questions. Poker face until the screen opens. If the psychic gives it away, the table decides the penalty, and the usual fix is a new clue on a new card.]
 
 Legal but wastes the turn: bare adjectives with no anchor ("smooth"), private knowledge ("Dave's nose"), abstractions on a physical card ("jazz").
 
@@ -79,12 +79,14 @@ Legal but wastes the turn: bare adjectives with no anchor ("smooth"), private kn
 
 #exception[Dial misses entirely][other team still collects their left/right point]
 
-#exception[Psychic hates the spectrum][either side of the card is fair game. One redraw allowed,#houserule[Redraw allowance is a house convention; the rulebook has no redraw.] but only before the spin]
+#exception[Psychic hates the spectrum][either side of the card is fair game. One redraw allowed,#houserule[Redraw allowance is a house convention (some tables draw two and pick one). The rulebook has no redraw.] but only before the spin]
 
 #exception[Team deadlocks on the dial][next round's psychic breaks the tie#houserule[Tiebreaker choice is a house convention; pick any scheme at setup.]]
 
-#exception[Both teams cross 10 in one round][play another round until someone is clearly ahead]
+#exception[Game ends the moment a team reaches 10][if both teams reach 10 in one round, the higher score wins. Only a tie plays a final turn for each team, most points that turn wins, repeat]
+
+#exception[No 4-point wedge in view after the peek][close the screen and spin again. A sliver at the edge counts as in view, and any colored wedge showing on the far side scores nothing]
 
 #exception[Timer][none in the box. Add 1 min psychic, 2 min team, only if one specific person stalls]
 
-#branch[2–3P][Drop the left/right phase and play fully co-op for a group high score.]
+#branch[2–3P][Co-op mode: seven cards, no left/right phase, and the center wedge is worth 3 and adds a bonus card. 16+ points wins.]
