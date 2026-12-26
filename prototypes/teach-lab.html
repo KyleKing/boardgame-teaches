@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Teach lab</title>
+<meta name="claude:search" content="Interactive board game teaching prototypes. Commit to an answer about a Pax Pamir position, then see who scores; deal optional private goal cards to new players; compare Looot scoring choices; and see what changes from one trick-taking game to its sequel. Dark game-table look with coloured blocks and playing cards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0e3540;--deep:#092730;--line:#3b6671;--ink:#f4f7f2;--soft:#b9d0d2;--pink:#f58fb4;--yellow:#f6c945;--green:#5fc48d;--hot:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:22px}h2{font-size:clamp(28px,4.6vw,42px)}h3{font-size:21px}p{margin:0;max-width:66ch}
+header,main,footer{padding-inline:max(16px,calc(50vw - 540px))}
+header{background:var(--deep);padding-top:14px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:10px}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:11px 14px;border-radius:8px 8px 0 0}
+nav a[aria-current]{background:var(--bg);color:var(--ink);font-weight:600}
+main{padding-block:26px 40px;display:grid;gap:20px;min-height:72vh;align-content:start}
+footer{background:var(--deep);padding-block:22px;color:var(--soft);font-size:15px}
+button{font:inherit;color:var(--ink);background:transparent;border:2px solid var(--soft);border-radius:10px;min-height:48px;padding:9px 18px;cursor:pointer;text-align:start}
+button:hover{background:#ffffff14}button:disabled{opacity:.35;cursor:default}
+button.go{background:var(--ink);color:var(--deep);border-color:var(--ink);font-weight:600}
+button.on{border-color:var(--hot);background:#ff7a5926}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.soft{color:var(--soft)}
+.board{background:var(--deep);border-radius:14px;padding:16px clamp(10px,3vw,26px)}
+.board svg{display:block;width:100%;height:auto}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.pl{border-top:6px solid var(--c);background:#ffffff0d;border-radius:0 0 10px 10px;padding:10px 12px;font-size:15px}
+.pl b{font-size:18px}.pl .pt{font:700 34px/1.1 Georgia,serif;margin-top:6px}
+.pips{letter-spacing:2px;white-space:normal;overflow-wrap:anywhere}
+.said{border-radius:14px;padding:18px clamp(14px,3vw,24px);background:var(--ink);color:#0b2a33;display:grid;gap:10px}
+.said .soft{color:#48656c}
+.step{display:inline-flex;align-items:center;gap:4px}.step button{min-width:44px;min-height:44px;padding:0;text-align:center;border-width:1px}.step output{min-width:28px;text-align:center;font-weight:700}
+.goal{background:var(--ink);color:#0b2a33;border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start;font-size:16px}
+.goal p b{color:#a03418}
+.goal button{color:#0b2a33;border-color:#0b2a33}
+.fan{display:flex;gap:clamp(6px,2vw,14px);margin:12px 0}
+.card{flex:1;max-width:92px;aspect-ratio:5/7;border-radius:9px;background:#f6f2ea;color:#173a2c;display:grid;place-content:center;text-align:center;font:700 28px/1 Georgia,serif}
+.card small{font:600 13px/1.2 system-ui;display:block;margin-top:6px}
+.card.sp{background:#1b1420;color:#f6c945}.card.win{outline:4px solid var(--hot);outline-offset:3px}
+.card.may{outline:4px dashed var(--hot);outline-offset:3px}
+table{border-collapse:collapse;width:100%}td,th{padding:7px 8px;text-align:start;border-bottom:1px solid var(--line)}td:nth-child(n+4),th:nth-child(n+4){text-align:end}
+.big{font:700 clamp(44px,8vw,72px)/1 Georgia,serif}
+ol,ul{margin:0;padding-inline-start:22px;display:grid;gap:7px;max-width:70ch}
+@media(max-width:640px){#bench thead{display:none}#bench tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:8px 0}#bench td{border:0;text-align:start;padding:3px 0}#bench td:first-child,#bench td:nth-child(4){font-weight:700}#bench td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:400}.pl{padding:8px}.pl .pips{letter-spacing:0;font-size:13px}}
+</style></head><body>
+<header><h1>Teach lab</h1><nav id="tabs" aria-label="Prototypes"></nav></header>
+<main id="app" tabindex="-1"></main>
+<footer><p id="foot"></p></footer>
+<script id="rules">
+// Pure rules. No DOM, so these can be tested and later shared with a simulator.
+// Pax Pamir 2e, rulebook p. 7 and 15.
+function pamirCheck(blocks, players, final) {
+  const order = Object.entries(blocks).sort((a, b) => b[1] - a[1]);
+  const winner = order[0][1] - order[1][1] >= 4 ? order[0][0] : null;
+  const prizes = winner ? [5, 3, 1] : [3, 1];
+  const field = players.map((p, i) => ({ i, v: winner ? p.inf : p.cyl })).filter(x => !winner || players[x.i].side === winner);
+  const pts = players.map(() => 0);
+  let place = 0;
+  for (const v of [...new Set(field.map(x => x.v))].sort((a, b) => b - a)) {
+    const tied = field.filter(x => x.v === v);
+    let sum = 0;
+    for (let k = 0; k < tied.length; k++) sum += (prizes[place + k] || 0) * (final ? 2 : 1);
+    tied.forEach(x => pts[x.i] = Math.floor(sum / tied.length));
+    place += tied.length;
+  }
+  const s = [...pts].sort((a, b) => b - a);
+  return { winner, pts, need: order[1][1] + 4, leader: order[0][0], endsFromLevel: s[0] - s[1] >= 4 };
+}
+// Looot: (base + bonuses) x quantity.
+const LOOOT = { Wood: 1, Sheep: 1, Gold: 2, House: 1, Watchtower: 2, Castle: 4 };
+const loootLine = (type, qty, bonus) => (LOOOT[type] + bonus) * qty;
+// Optional goals. Each new player gets two cards from different lanes, no card dealt twice.
+function dealGoals(n, goals, rnd = Math.random) {
+  const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const lanes = mix(['A', 'B', 'C']).map(l => mix(goals.map((g, i) => i).filter(i => goals[i].lane === l)));
+  return [[0, 1], [1, 2], [2, 0]].slice(0, n).map(pair => pair.map(l => lanes[l].pop()));
+}
+</script>
+<script>
+{
+const $ = q => document.querySelector(q), app = $('#app');
+const COL = { British: '#f58fb4', Russian: '#f6c945', Afghan: '#5fc48d' };
+const TABS = [['checks', 'Who scores?'], ['goals', 'Goal cards'], ['scoring', 'What is it worth?'], ['sequel', 'What changed?']];
+const P = (name, side, inf, cyl) => ({ name, side, inf, cyl });
+const base = [P('Ana', 'British', 3, 2), P('Ben', 'British', 2, 5), P('You', 'Russian', 1, 4)];
+const PUZ = [
+  { t: 'A Dominance Check fires now. Who scores most?', s: 'Everyone points at once, then tap the table’s answer.',
+    b: { British: 7, Russian: 4, Afghan: 2 }, p: base, o: ['Ana', 'Ben', 'You'], a: 1,
+    say: 'Three ahead isn’t four. No coalition dominates, so the check pays cylinders in play and Ana’s influence is worth nothing.' },
+  { t: 'Same board, one more British block. Now who?', s: 'Nothing else has moved.',
+    b: { British: 8, Russian: 4, Afghan: 2 }, p: base, o: ['Ana', 'Ben', 'You'], a: 0,
+    say: 'One block changed which currency counts. Now only players loyal to the British score, ranked by influence. Then every block leaves the map.' },
+  { t: 'You have one play before the check. Which?', s: 'You are loyal to Russia. Say what you want from it before you tap.',
+    b: { British: 8, Russian: 4, Afghan: 2 }, p: base, o: ['Play a British patriot and switch sides', 'Add a Russian block'], a: null,
+    f: [{ b: { British: 8, Russian: 4, Afghan: 2 }, p: [base[0], base[1], P('You', 'British', 2, 4)] }, { b: { British: 8, Russian: 5, Afghan: 2 }, p: base }],
+    say: 'Switching earns you 2 but leaves you 3 behind Ana. The Russian block earns you 1, holds Ana to 0 and leaves you 2 behind Ben. Neither is wrong. Which did you want?' },
+  { t: 'Scores are level. Should you defect to the British?', s: 'Cara leads your coalition. Take a side and say why.',
+    b: { Russian: 9, British: 5, Afghan: 1 }, p: [P('Cara', 'Russian', 4, 2), P('Dev', 'Afghan', 1, 3), P('You', 'Russian', 2, 3)], o: ['Defect', 'Stay with Russia'], a: 1,
+    f: [{ b: { Russian: 9, British: 5, Afghan: 1 }, p: [P('Cara', 'Russian', 4, 2), P('Dev', 'Afghan', 1, 3), P('You', 'British', 2, 3)] }, { b: { Russian: 9, British: 5, Afghan: 1 }, p: [P('Cara', 'Russian', 4, 2), P('Dev', 'Afghan', 1, 3), P('You', 'Russian', 2, 3)] }],
+    say: 'Leave and Cara is the only Russian loyalist: 5 to nothing, a four-point lead, and the game is over. Never leave one player alone in the dominant coalition.' },
+];
+const GOALS = [
+  { lane: 'A', n: 'The Backer', pay: 'When your coalition dominates, ranked by influence.', look: 'Armies, roads, Build, and patriots of your side.', ask: 'Are we four blocks ahead of each rival, and who has more influence than me?', risk: 'A failed check ignores patriots and prizes.', drop: 'you can’t pass your allies’ influence, or the lead is slipping.' },
+  { lane: 'A', n: 'The Turncoat', pay: 'Joining the likely winner late.', look: 'A patriot of another colour to hold in hand, or a spy plus Betray.', ask: 'If I switched now, what would I lose and where would I place?', risk: 'Your gifts, prizes and old patriots all go.', drop: 'you’ve built real influence where you are.' },
+  { lane: 'B', n: 'The Governor', pay: 'Tribes score when no one dominates. Ruling earns bribes and allows Build.', look: 'Political cards, which place tribes.', ask: 'What would I lose if this region lost its last tribe?', risk: 'Lose the last tribe and that region’s political cards go too.', drop: 'one coalition is clearly pulling away.' },
+  { lane: 'B', n: 'The Spymaster', pay: 'Spies count when no one dominates, and can charge rivals to use their own cards.', look: 'Spy icons, Move, Betray.', ask: 'Whose card matters most this round?', risk: 'Spies vanish with the card under them.', drop: 'you have spies but no action that uses them.' },
+  { lane: 'C', n: 'The Insurer', pay: 'A gift is influence and a cylinder in play, so it can count either way.', look: 'The Gift action, and money: 2, then 4, then 6.', ask: 'Which result does my next rupee help?', risk: 'Switching sides loses every gift.', drop: 'you expect to switch, or can’t afford the next one.' },
+  { lane: 'C', n: 'The Treasurer', pay: 'Nothing directly. Money buys the timing of everything else.', look: 'The Tax action and gold stars.', ask: 'Where does my next rupee come from?', risk: 'Being rich at the check with no influence or cylinders.', drop: 'a check is showing. Spend.' },
+];
+const LQ = [
+  { t: 'You own 3 castles with +3 and +4 bonuses. Which adds more?', s: 'Guess before anyone does the sum.', o: ['A fourth castle', 'Another +3 castle bonus'], v: [[4, 7], [3, 10]], from: 33, a: 0,
+    say: 'A castle adds base plus every bonus you hold. A bonus adds itself once per castle. So the richer your bonuses, the more the next tile is worth, and the more tiles you own, the more the next bonus is worth.' },
+  { t: 'You hold a +2 wood bonus and will gain six more tiles. Which six?', s: 'Wood is the cheapest tile in the game.', o: ['Six wood', 'One of each type'], from: 0, a: 0, tot: [18, 13],
+    say: 'Six wood is (1 + 2) × 6 = 18. One of each is 3 + 1 + 2 + 1 + 2 + 4 = 13, even with a castle in it. With no bonus at all, one of each would win 11 to 6. It is the bonus that makes stacking pay.' },
+];
+const SQ = [
+  { t: 'You can’t follow Hills, so you play your special card. You don’t want this trick. Can you duck it?', o: ['Yes, in both games', 'Only in Fellowship', 'Only in Two Towers'], a: 1,
+    f: [['4', '7', '1 of Rings', '2'], 'may', 'You choose whether the 1 of Rings wins. Decline, and the 7 takes it.'], g: [['4', '7', 'White Tower', '2'], 'win', 'A Tower always wins. You take the trick, wanted or not.'] },
+  { t: 'In Two Towers, both Towers land in the same trick. Who wins?', o: ['The White Tower', 'Whoever played a Tower last', 'The 7 of Hills'], a: 2,
+    f: [['4', '7', '1 of Rings', '2'], 'may', 'Fellowship has one special card, so this never comes up.'], g: [['White Tower', '7', 'Black Tower', '2'], 'seven', 'They cancel. A led Tower has no suit, so the 7 set the suit to Hills, and the highest Hills wins.'] },
+  { t: 'Setup actions: who goes first in Two Towers?', o: ['The player left of Aragorn', 'Aragorn'], a: 1, order: true },
+];
+const fresh = () => ({ pi: 0, pick: null, edit: null, final: false, n: 1, hands: null, turn: 0, look: false, kept: [], shown: false, li: 0, lp: null, bench: null, si: 0, sp: null });
+let S = fresh();
+const step = (id, v, label) => `<span class="step"><button data-do="${id}:-1" aria-label="${label}, one fewer">−</button><output>${v}</output><button data-do="${id}:1" aria-label="${label}, one more">+</button></span>`;
+const picks = (o, on) => `<div class="row">${o.map((x, i) => `<button data-do="pick:${i}" class="${on === i ? 'on' : ''}" ${on != null ? 'disabled' : ''}>${x}</button>`).join('')}</div>`;
+
+function blocksSvg(b, r, tight = innerWidth < 640) {
+  const names = ['British', 'Russian', 'Afghan'], w = tight ? 26 : 40, x0 = 92, fs = tight ? 21 : 18, k0 = tight ? .66 : 1;
+  const cube = (x, y, c) => `<g transform="translate(${x} ${y}) scale(${k0} 1)"><path d="M0 9L9 0H35L26 9Z" fill="${c}"/><path d="M0 9H26V39H0Z" fill="${c}"/><path d="M0 9H26V39H0Z" fill="#000" opacity=".14"/><path d="M26 9L35 0V30L26 39Z" fill="${c}"/><path d="M26 9L35 0V30L26 39Z" fill="#000" opacity=".36"/></g>`;
+  const wide = Math.max(12, r ? r.need : 0, ...Object.values(b)), W = x0 + wide * w + 30;
+  let g = names.map((n, k) => `<text x="0" y="${k * 58 + 52}" fill="#f4f7f2" font-size="${fs}">${n}</text>` + Array.from({ length: b[n] }, (_, i) => cube(x0 + i * w, k * 58 + 26, COL[n])).join('')).join('');
+  if (r) { const x = x0 + r.need * w - 1; g += `<path d="M${x} 20V196" stroke="#ff7a59" stroke-width="3" stroke-dasharray="7 6"/><text x="${x - 6}" y="15" text-anchor="end" fill="#ff9d83" font-size="${fs - 1}">${r.leader} needs ${r.need} to dominate</text>`; }
+  return `<svg viewBox="0 0 ${W} 202" role="img" aria-label="Blocks on the map: ${names.map(n => n + ' ' + b[n]).join(', ')}">${g}</svg>`;
+}
+const people = (ps, r) => `<div class="trio">${ps.map((p, i) => `<div class="pl" style="--c:${COL[p.side]}"><b>${p.name}</b><div>${p.side}</div><div>Influence ${p.inf} <span class="pips" aria-hidden="true">${'●'.repeat(p.inf)}</span></div><div>Cylinders in play ${p.cyl} <span class="pips" aria-hidden="true">${'▮'.repeat(p.cyl)}</span></div>${r ? `<div class="pt">+${r.pts[i]}</div>` : ''}</div>`).join('')}</div>`;
+const future = (title, f, final, tight) => { const r = pamirCheck(f.b, f.p, final); return `<div class="board" style="display:grid;gap:12px"><h3>${title}</h3>${blocksSvg(f.b, r, tight)}${people(f.p, r)}<p>${r.winner ? `The ${r.winner} coalition dominates: influence pays.` : 'No coalition dominates: cylinders pay.'}${r.endsFromLevel ? ' <b>From level scores, the game ends here.</b>' : ''}</p></div>`; };
+
+const VIEW = {
+  checks() {
+    const z = PUZ[S.pi], done = S.pick != null;
+    let h = `<div><h2>${z.t}</h2><p class="soft" style="margin-top:8px">${z.s}</p></div>`;
+    if (!done) return h + `<div class="board" style="display:grid;gap:14px">${blocksSvg(z.b)}${people(z.p)}</div>${picks(z.o, null)}`;
+    const verdict = z.a == null ? 'Both are defensible.' : S.pick === z.a ? 'Yes.' : `Not this time: ${z.o[z.a]}.`;
+    h += `<div class="said"><h3>${verdict}</h3><p>${z.say}</p></div>`;
+    h += z.f ? `<div class="duo">${z.f.map((f, i) => future(z.o[i] + (i === S.pick ? ' (your pick)' : ''), f, false, true)).join('')}</div>` : future('The check resolves', z);
+    h += `<div class="row">${S.pi < PUZ.length - 1 ? '<button class="go" data-do="next">Next position</button>' : ''}<button data-do="back" ${S.pi ? '' : 'disabled'}>Previous</button><button data-do="edit">${S.edit ? 'Close the what-if' : 'What if the board were different?'}</button></div>`;
+    if (S.edit) h += `<div class="board" style="display:grid;gap:14px"><div class="row" style="gap:20px">${Object.keys(S.edit.b).map(k => `<span>${k} ${step('blk' + k, S.edit.b[k], k + ' blocks')}</span>`).join('')}<button data-do="final" class="${S.final ? 'on' : ''}" aria-pressed="${S.final}">Final check (double)</button></div><div class="row" style="gap:20px">${S.edit.p.map((p, i) => `<span>${p.name} cylinders ${step('cyl' + i, p.cyl, p.name + ' cylinders')}</span>`).join('')}</div></div>` + future('Your version', S.edit, S.final);
+    return h;
+  },
+  goals() {
+    const card = (g, btn = '') => `<article class="goal"><h3>${g.n}</h3><p><b>Pays</b> ${g.pay}</p><p><b>Look for</b> ${g.look}</p><p><b>Ask each turn</b> ${g.ask}</p><p><b>Risk</b> ${g.risk}</p><p><b>Drop it when</b> ${g.drop}</p>${btn}</article>`;
+    const grid = x => `<div class="duo">${x}</div>`;
+    let h = `<div><h2>A plan to try, if you want one</h2><p class="soft" style="margin-top:8px">For new Pax Pamir players. Worth no points, and ignoring it is fine. It expires at the first Dominance Check. These six are untested drafts.</p></div>`;
+    h += `<div class="row"><span>New players tonight</span>${[[1, 'One'], [2, 'Two'], [3, 'Three'], [4, 'Everyone']].map(([n, l]) => `<button data-do="n:${n}" class="${S.n === n ? 'on' : ''}" aria-pressed="${S.n === n}">${l}</button>`).join('')}</div>`;
+    if (S.n === 4) return h + `<p>When everyone is new, skip the secrecy. Lay out all six so each player can pick a direction and see what rivals might be doing.</p>` + grid(GOALS.map(g => card(g)).join(''));
+    if (!S.hands) return h + `<p>${['', 'They get two cards from different lanes and keep one, or neither. Veterans get none, but may read the whole set.', 'Each gets two cards with none in common. If the second player reaches for the same kind of plan as the first, they get their other card.', 'All six cards are dealt, two each. Two players may end up with the same kind of plan, never the same card.'][S.n]}</p><div class="row"><button class="go" data-do="deal">Deal, then pass the tablet</button></div>`;
+    if (S.turn >= S.n) return h + (S.shown ? `<p>Did it still fit by the time the check came? One minute, then put them away.</p>` + grid(S.kept.map((k, i) => `<div><p style="margin-bottom:8px">New player ${i + 1}</p>${k == null ? '<div class="goal"><h3>Kept neither</h3></div>' : card(GOALS[k])}</div>`).join('')) : `<p>Everyone has chosen. Put the tablet down and play until the first Dominance Check.</p>`) + `<div class="row">${S.shown ? '' : '<button class="go" data-do="show">First check has resolved: turn them up</button>'}<button data-do="n:${S.n}">Start over</button></div>`;
+    if (!S.look) return h + `<div class="board" style="display:grid;gap:14px"><h3>Pass to new player ${S.turn + 1}</h3><p>Only they should look.</p><div class="row"><button class="go" data-do="look">I’m new player ${S.turn + 1}, show me</button></div></div>`;
+    const clash = i => S.n === 2 && S.turn === 1 && S.kept[0] != null && GOALS[S.kept[0]].lane === GOALS[i].lane;
+    return h + grid(S.hands[S.turn].map(i => card(GOALS[i], clash(i) ? '<p><b>Taken:</b> the other new player has a plan like this.</p>' : `<button data-do="keep:${i}">Keep ${GOALS[i].n}</button>`)).join('')) + `<div class="row"><button data-do="keep:x">Keep neither</button></div>`;
+  },
+  scoring() {
+    const z = LQ[S.li], done = S.lp != null;
+    let h = `<div><h2>${z ? z.t : 'Looot scoring bench'}</h2><p class="soft" style="margin-top:8px">${z ? z.s : 'Set your Fjord, guess what one more tile adds, then look at the right-hand columns.'}</p></div>`;
+    if (z && !done) return h + picks(z.o, null) + '<div class="row"><button data-do="bench">Skip to the scoring bench</button></div>';
+    if (z) {
+      const T = z.tot || z.v.map(([q, b]) => loootLine('Castle', q, b));
+      return h + `<div class="duo">${z.o.map((o, i) => `<div class="board"><h3>${o}${i === S.lp ? ' (your pick)' : ''}</h3><div class="big" style="margin:10px 0;color:${i === z.a ? 'var(--hot)' : 'inherit'}">+${T[i] - z.from}</div><p class="soft">${z.v ? `(4 + ${z.v[i][1]}) × ${z.v[i][0]} = ${T[i]}, up from 33` : `${T[i]} points`}</p></div>`).join('')}</div><div class="said"><h3>${S.lp === z.a ? 'Yes.' : 'Not this time.'}</h3><p>${z.say}</p></div><div class="row"><button class="go" data-do="lnext">${S.li < LQ.length - 1 ? 'Next question' : 'Open the scoring bench'}</button></div>`;
+    }
+    const B = S.bench, tot = Object.keys(LOOOT).reduce((a, t) => a + loootLine(t, B.q[t], B.b[t]), 0) + B.site.reduce((a, on, i) => a + (on ? [5, 7, 9][i] : 0), 0) + B.trophy - 5 * B.un;
+    return h + `<div class="big">${tot} <span style="font-size:22px">points</span></div><div class="board"><table id="bench"><thead><tr><th>Type (base)</th><th>Tiles</th><th>Total bonus</th><th>Score</th><th>One more tile</th><th>One more bonus point</th></tr></thead><tbody>${Object.keys(LOOOT).map(t => `<tr><td data-l="Type (base)">${t} (${LOOOT[t]})</td><td data-l="Tiles">${step('q' + t, B.q[t], t + ' tiles')}</td><td data-l="Total bonus">${step('b' + t, B.b[t], t + ' bonus')}</td><td data-l="Score">${loootLine(t, B.q[t], B.b[t])}</td><td data-l="One more tile">+${LOOOT[t] + B.b[t]}</td><td data-l="One more bonus point">+${B.q[t]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="row"><span>Finished sites</span>${['Port 5', 'Altar 7', 'Jarl Palace 9'].map((s, i) => `<button data-do="site:${i}" class="${B.site[i] ? 'on' : ''}" aria-pressed="${!!B.site[i]}">${s}</button>`).join('')}</div><div class="row"><span>Trophy</span>${[0, 3, 6, 10, 15, 21].map(v => `<button data-do="trophy:${v}" class="${B.trophy === v ? 'on' : ''}" aria-pressed="${B.trophy === v}">${v || 'None'}</button>`).join('')}</div><div class="row"><span>Unfilled Longships (−5 each)</span>${step('un', B.un, 'Unfilled Longships')}</div><div class="row"><button data-do="lreset">Back to the questions</button></div>`;
+  },
+  sequel() {
+    const z = SQ[S.si], done = S.sp != null, h = `<div><h2>${z.t}</h2><p class="soft" style="margin-top:8px">For a table that already knows The Fellowship of the Ring: Trick-Taking Game and is opening The Two Towers.</p></div>`;
+    const cards = ([c, mode]) => `<div class="fan">${c.map(x => { const sp = isNaN(x); return `<div class="card ${sp ? 'sp' : ''} ${sp && mode === 'may' ? 'may' : (sp && mode === 'win') || (x === '7' && mode === 'seven') ? 'win' : ''}" ${sp ? 'style="font-size:15px;line-height:1.2"' : ''}>${x}${sp ? '' : '<small>Hills</small>'}</div>`; }).join('')}</div>`;
+    if (!done) return h + (z.order ? '' : `<div class="board"><p>${S.si ? 'Cards played, left to right' : 'Hills was led. Your card is third.'}</p>${cards([S.si ? z.g[0] : ['4', '7', 'Your special', '2'], ''])}</div>`) + picks(z.o, null);
+    return h + `<div class="said"><h3>${S.sp === z.a ? 'Yes.' : `Not this time: ${z.o[z.a]}.`}</h3></div><div class="duo">${z.order ? `<div class="board"><h3>In Fellowship</h3><p>Setup starts to the left of Frodo, so Frodo goes last.</p></div><div class="board"><h3>In Two Towers</h3><p>Setup starts with Aragorn. It’s a small line in the setup steps, so a veteran can easily miss it.</p></div>` : [['In Fellowship', z.f], ['In Two Towers', z.g]].map(([n, f]) => `<div class="board"><h3>${n}</h3>${cards(f)}<p>${f[2]}</p></div>`).join('')}</div>` +
+      (S.si === SQ.length - 1 ? `<div class="duo"><div><h3>Gone for now</h3><ul style="margin-top:8px"><li>The Rings suit, until chapter 29</li><li>The Threat deck and gifts</li></ul></div><div><h3>New</h3><ul style="margin-top:8px"><li>Three Orcs cards. They never win, and being forced to lead one loses the chapter</li><li>Towers have no suit. Lead one any time, or play one only when you can’t follow</li><li>Stopping early also needs every Orcs card played</li><li>With two players, whoever got a character first controls the dummy hand</li></ul></div></div>` : '') +
+      `<div class="row">${S.si < SQ.length - 1 ? '<button class="go" data-do="snext">Next change</button>' : '<button data-do="sreset">Start again</button>'}</div>`;
+  },
+};
+const FOOT = {
+  checks: 'Tests whether staged positions teach the two scoring outcomes better than the printed sheet. Positions are invented, ignore other card effects, and follow the official rulebook’s scoring. Cut it if everyone picks the same answer and nobody argues.',
+  goals: 'Tests whether a direction helps a first game. Try it open as well as hidden, and keep it open if the two tie. Cut it if new players say they felt steered.',
+  scoring: 'Tests whether guessing first makes the Looot formula stick. Values come from our Looot sheet, and the questions are invented apart from the 33-point castle example. Cut it if nobody can score a real Fjord without the tablet.',
+  sequel: 'Tests whether showing old and new rules side by side stops old habits. Checked against both rulebooks, with the Two Towers one read from a third-party copy. Covers the opening chapters, 19 to 28.',
+};
+const tab = () => TABS.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'checks';
+function draw(focus) {
+  const t = tab();
+  $('#tabs').innerHTML = TABS.map(([k, l]) => `<a href="#${k}" ${k === t ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+  const cur = $('[aria-current]'); $('#tabs').scrollLeft = cur.offsetLeft - 60; app.innerHTML = VIEW[t](); $('#foot').textContent = FOOT[t];
+  if (focus) { const b = [...app.querySelectorAll('button')].find(x => x.dataset.do === focus && !x.disabled); (b || app).focus({ preventScroll: true }); }
+}
+const top = () => scrollTo(0, 0), clamp = (v, hi) => Math.max(0, Math.min(hi, v));
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b || b.disabled) return;
+  const [d, a] = b.dataset.do.split(':'), n = +a, t = tab();
+  if (d === 'pick') { S[{ checks: 'pick', scoring: 'lp', sequel: 'sp' }[t]] = n; top(); }
+  else if (d === 'next' || d === 'back') { S.pi += d === 'next' ? 1 : -1; S.pick = S.edit = null; S.final = false; top(); }
+  else if (d === 'edit') S.edit = S.edit ? null : JSON.parse(JSON.stringify({ b: PUZ[S.pi].b, p: PUZ[S.pi].p }));
+  else if (d.startsWith('blk')) S.edit.b[d.slice(3)] = clamp(S.edit.b[d.slice(3)] + n, 12);
+  else if (d.startsWith('cyl')) S.edit.p[d[3]].cyl = clamp(S.edit.p[d[3]].cyl + n, 10);
+  else if (d === 'final') S.final = !S.final;
+  else if (d === 'n') Object.assign(S, { n, hands: null, turn: 0, look: false, kept: [], shown: false });
+  else if (d === 'deal') S.hands = dealGoals(S.n, GOALS);
+  else if (d === 'look') S.look = true;
+  else if (d === 'keep') { S.kept.push(a === 'x' ? null : n); S.turn++; S.look = false; top(); }
+  else if (d === 'show') S.shown = true;
+  else if (d === 'lnext' || d === 'bench') { S.li = d === 'bench' ? LQ.length : S.li + 1; S.lp = null; const z = () => Object.fromEntries(Object.keys(LOOOT).map(k => [k, 0])); S.bench ||= { q: { ...z(), Wood: 2, House: 2, Castle: 3 }, b: { ...z(), Castle: 7 }, site: [], trophy: 0, un: 0 }; top(); }
+  else if (d === 'lreset') { S.li = 0; S.lp = null; top(); }
+  else if (d === 'site') S.bench.site[n] = !S.bench.site[n];
+  else if (d === 'trophy') S.bench.trophy = n;
+  else if (d === 'un') S.bench.un = clamp(S.bench.un + n, 12);
+  else if (d[0] === 'q' && LOOOT[d.slice(1)]) S.bench.q[d.slice(1)] = clamp(S.bench.q[d.slice(1)] + n, 30);
+  else if (d[0] === 'b' && LOOOT[d.slice(1)]) S.bench.b[d.slice(1)] = clamp(S.bench.b[d.slice(1)] + n, 40);
+  else if (d === 'snext') { S.si++; S.sp = null; top(); }
+  else if (d === 'sreset') { S.si = 0; S.sp = null; top(); }
+  draw(b.dataset.do);
+});
+addEventListener('hashchange', () => { draw(); top(); });
+const hot = self.claude?.hot, boot = d => { S = { ...fresh(), ...(d || {}) }; draw(); };
+hot?.snapshot?.(() => S);
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script></body></html>

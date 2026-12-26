@@ -64,6 +64,9 @@ The working principles:
 - `research/` holds the numbered research chapters behind the format:
   pedagogy, script styles, history, video teaches, interactive teaching, and
   the evaluation rubric
+- `docs/proposals.md` ranks the interactive ideas to try next, and
+  `prototypes/teach-lab.html` is a working demo of the first four.
+  Its rules are tested with `node prototypes/teach-lab.test.mjs`
 - Generated PDFs land in `out/` and stay untracked
 
 Typst is the authoring format because the content types carry semantics that
