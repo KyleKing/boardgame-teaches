@@ -97,7 +97,7 @@ Every row comes from the expansion rulebooks (S1 to S4). Rows marked "sum" add t
 
 #patch(
   "~2",
-)[Shuffle in any of the 15 new and rare cards. Return the player-count cards plus one per new and rare card used (S4). #gap[whether the 10 unseen cards stay in the count with expansions]]
+)[Shuffle in any of the 15 new and rare cards. Return the player-count cards plus one per new and rare card used (S4). The table figures already include the 10 unseen cards, because the publisher's own solo counts of 30, 55, and 90 match them (S4).]
 
 #patch(
   "~2",
@@ -139,7 +139,7 @@ Checked against the rulebooks only. Nobody here has played any of them.
 
 #patch(
   "~2",
-)[#official Alpine + Edge + new and rare cards: two-expansion row, plus one per new and rare card (S4). #gap[confirm with the 10 unseen]]
+)[#official Alpine + Edge + new and rare cards: two-expansion row, plus one per new and rare card (S4). With all 15 that is 105, 75, 60, and 45 for 2, 3, 4, and 5 players. See `all-expansions.typ`.]
 
 #patch(
   "~8",
