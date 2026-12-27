@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Clank! table view</title>
+<meta name="claude:search" content="A tablet view for teaching the board game Clank! at the table. The teacher picks the player count, taps what just happened, and reads a short script while everyone else looks at one large picture that can flip to face them. Includes a dragon bag to guess and draw from, a list of what is still untaught, and a search for rulings.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@600;800&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--stone:#251a2e;--slab:#35263f;--ink:#fff7ea;--soft:#d3c3d8;--gold:#ffcf3f;--lava:#ff6b35;--sky:#7fcbea;--earth:#6b3a34;--deep:#3c1c26;--r:#ff5a5f;--y:#ffd447;--g:#5fd17a;--b:#5aa9ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Grenze,Georgia,serif;font-weight:800;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:46px;border:0;border-radius:10px;background:var(--slab);padding:8px 14px;cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{background:var(--gold);color:#251a2e}
+#app{min-height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px max(18px,env(safe-area-inset-left))}
+header h1{font-size:34px;margin-right:auto}
+.set{display:flex;gap:6px;align-items:center}
+.set span{color:var(--soft);font-size:15px;margin-right:4px}
+#pic{background:linear-gradient(var(--sky) 0 24%,#4f8f52 24% 26%,var(--earth) 26% 62%,var(--deep) 62% 90%,var(--lava));display:grid;place-items:center;padding:20px;min-height:430px;transition:transform .5s}
+#pic.flip{transform:rotate(180deg)}
+#pic>div{width:100%;max-width:660px;background:rgba(37,26,46,.93);border-radius:18px;padding:22px}
+#pic h2{font-size:30px;margin-bottom:12px}
+#pic p{margin:8px 0}
+#say{padding:22px 26px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+#say h2{font-size:36px}
+#say q{display:block;quotes:none;font-size:22px;line-height:1.38;border-left:5px solid var(--gold);padding-left:14px}
+#say .act{color:var(--soft)}
+#say .act b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.main{background:var(--gold);color:#251a2e}
+nav{grid-column:1/-1;background:#1a1121;padding:12px max(18px,env(safe-area-inset-left)) calc(14px + env(safe-area-inset-bottom))}
+nav p{margin:0 0 8px;color:var(--soft);font-size:15px}
+#cues{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+#cues button{text-align:left;line-height:1.2;font-size:15px;padding:10px 12px;border-top:4px solid var(--lava)}
+#cues button.done{border-color:#5fd17a;color:var(--soft)}
+#cues button[aria-current=true]{background:var(--ink);color:#251a2e}
+#cues small{display:block;font-weight:400;font-size:13px;margin-top:3px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{border-radius:10px;background:#efe3cf;color:#251a2e;overflow:hidden;font-size:15px;line-height:1.25}
+.card b{display:block;padding:8px 10px;color:#fff;font-size:17px}
+.card div{padding:10px}
+.pools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.pools div{border-radius:14px;padding:14px 8px;color:#160f1c}
+.pools strong{display:block;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid div{background:var(--slab);border-radius:12px;padding:12px;display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center;line-height:1.25}
+.cube{display:inline-block;width:22px;height:22px;border-radius:4px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25);margin:2px;outline:1px solid #8d7b98}
+.who{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0}
+.who .step{display:flex;gap:4px;align-items:center}
+.who .step button{width:46px;padding:0;font-size:22px}
+.bar{height:14px;border-radius:7px;background:#160f1c;overflow:hidden}
+.bar i{display:block;height:100%}
+#drawn{min-height:34px;margin:10px 0 4px}
+#result{min-height:52px;font-weight:600}
+.track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.track div{background:var(--slab);border-radius:8px;padding:10px 2px 8px}
+.track .now{background:var(--gold);color:#251a2e}
+.track strong{display:block;font-size:26px;line-height:1}
+.track .cube{width:14px;height:14px;background:#fff}
+#ask{display:none;grid-column:1/-1;padding:18px;background:var(--slab)}
+#ask.on{display:block}
+#ask input{width:100%;min-height:48px;border-radius:10px;border:2px solid var(--soft);background:var(--stone);padding:8px 14px;font-size:18px}
+#ask dl{margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;max-height:46vh;overflow:auto}
+#ask dt{font-weight:800}#ask dd{margin:0;color:var(--soft)}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Figtree,sans-serif;font-weight:600}
+@media(min-width:1000px){#pic>div{max-width:none;padding:28px}#pic{font-size:20px}#pic h2{font-size:40px}.card{font-size:18px}.card b{font-size:21px}.pools div{padding:26px 8px}.pools strong{font-size:34px}.track strong{font-size:34px}.track div{padding:16px 2px 12px;font-size:16px}#say q{font-size:25px}#say h2{font-size:42px}}
+@media(max-width:820px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#cues{display:flex;overflow-x:auto}#cues button{flex:0 0 150px}#pic{min-height:0;padding:14px}#pic>div{padding:16px}#say h2{font-size:30px}#say q{font-size:20px}#ask dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cards,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid div{grid-template-columns:38px minmax(0,1fr);padding:9px;font-size:14px}.who{grid-template-columns:64px minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){#pic{transition:none}}
+</style></head><body>
+<div id="app">
+<header><h1>Clank!</h1>
+<div class="set" id="count"><span>Players</span></div>
+<button id="flip" aria-pressed="false">Turn picture to face them</button>
+<button id="askb" aria-pressed="false">Settle a question</button></header>
+<section id="ask"><input id="q" type="search" placeholder="Try goblin, backpack, or knocked out" aria-label="Search rulings"><dl id="hits"></dl></section>
+<section id="pic" aria-label="Picture for the table"><div id="art"></div></section>
+<section id="say" aria-live="polite"></section>
+<nav><p id="left"></p><div id="cues"></div></nav>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const cols=[['Red','var(--r)'],['Yellow','var(--y)'],['Green','var(--g)'],['Blue','var(--b)']];
+const pulls=[2,2,3,3,4,4,5],ghosts=[0,0,0,1,1,1,2],start={2:2,3:1,4:0};
+let st={n:3,cue:0,done:[],flip:false,step:1,bag:[3,2,1,0]};
+const cube=c=>`<span class="cube" style="background:${c}"></span>`;
+const dungeon=()=>`<h2>In, grab, out</h2><svg viewBox="0 0 600 330" role="img" aria-label="A dungeon cut in half. The flag is at the top left, a line crosses the middle, and Artifacts get more valuable further down.">
+<rect width="600" height="150" rx="10" fill="#7fcbea"/><path d="M0 60h70V30h40v30h60V30h40v30h70V30h40v30h70V30h40v30h70V30h40v30h60v90H0z" fill="#59516b"/>
+<rect y="150" width="600" height="180" fill="#6b3a34"/><path d="M0 290q75-26 150 0t150 0 150 0 150 0v40H0z" fill="#ff6b35"/>
+<path d="M0 150h600" stroke="#ffcf3f" stroke-width="5" stroke-dasharray="16 9"/><text x="590" y="141" text-anchor="end" fill="#fff" font-size="17">Knocked out above the line: you still score</text><text x="590" y="173" text-anchor="end" fill="#fff" font-size="17">Below it: zero</text>
+<path d="M62 78v36H190v96H330v62H470" fill="none" stroke="#efe3cf" stroke-width="10" stroke-linejoin="round"/>
+<path d="M62 78V22l34 12-34 12" fill="#ffcf3f" stroke="#251a2e" stroke-width="4"/><text x="106" y="96" fill="#fff" font-size="17">+20 for getting home</text>
+${[[190,210,5],[330,242,15],[470,272,30]].map(a=>`<path d="M${a[0]} ${a[1]-27}l24 14v26l-24 14-24-14v-26z" fill="#8f7bff" stroke="#fff" stroke-width="3"/><text x="${a[0]}" y="${a[1]+7}" text-anchor="middle" fill="#fff" font-size="20">${a[2]}</text>`).join('')}</svg><p>One Artifact each. No Artifact, no points.</p>`;
+const pools=()=>`<h2>Play all five, spend what you like</h2><div class="pools"><div style="background:var(--b)"><strong>Skill</strong>buy cards</div><div style="background:var(--r)"><strong>Swords</strong>stop monsters</div><div style="background:var(--y)"><strong>Boots</strong>walk</div></div><p>Then discard, draw five, and pass.</p>`;
+const banners=()=>`<h2>Read the banner</h2><div class="cards">${[['Blue','#2f6fc4','Pay Skill. Goes to your discard pile.'],['Yellow','#a8780c','The same, always in the reserve.'],['Purple','#7a45b0','Pay Skill. Use it now, then it is gone.'],['Red','#b8323a','Pay Swords. Take the reward now.']].map(c=>`<div class="card"><b style="background:${c[1]}">${c[0]}</b><div>${c[2]}</div></div>`).join('')}</div><p>Gaps in the row stay empty until your turn ends.</p>`;
+const tunnels=()=>{const i=[['<path d="M12 40q0-28 14-28t12 28z" fill="#ffcf3f"/><path d="M34 26q0-20 10-20t8 20z" fill="#ffcf3f"/>','Footprints','2 Boots'],['<circle cx="27" cy="29" r="17" fill="#ff5a5f"/><path d="M12 18L8 4l13 9M42 18l4-14-13 9" fill="#ff5a5f"/><circle cx="21" cy="27" r="3"/><circle cx="33" cy="27" r="3"/>','Monster','1 damage per icon, or 1 Sword per icon'],['<rect x="10" y="22" width="34" height="26" rx="4" fill="#d3c3d8"/><path d="M17 22v-7a10 10 0 0120 0v7" fill="none" stroke="#d3c3d8" stroke-width="5"/>','Lock','Master Key, 7 gold at a market'],['<path d="M4 21h26V8l20 20-20 20V35H4z" fill="#efe3cf"/>','Arrow','one way']];return `<h2>What the tunnel costs</h2><div class="grid">${i.map(x=>`<div><svg viewBox="0 0 54 54" aria-hidden="true">${x[0]}</svg><span><b>${x[1]}</b><br>${x[2]}</span></div>`).join('')}</div><p>A plain tunnel is 1 Boot. A <b>Crystal Cave</b> ends your Boots for the turn.</p>`};
+const track=()=>`<h2>She climbs, never down</h2><div class="track">${pulls.map((p,i)=>`<div class="${i==st.step?'now':''}"><strong>${p}</strong>cubes<br>${'<span class="cube"></span>'.repeat(ghosts[i])||'&nbsp;'}</div>`).join('')}</div><p>Gold is where she starts with ${st.n} players. Each Artifact or Dragon Egg moves her one space along.</p><p>${cube('#fff')} A Ghost hits everyone still in the game, then comes back for the next attack.</p>`;
+const timer=()=>`<h2>Someone is out</h2><div class="pools" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div style="background:var(--lava)"><strong>${st.n==2?6:4} cubes</strong>on each of their turns</div><div style="background:var(--g)"><strong>0 damage</strong>to anyone already out</div></div><p>All Clank goes in the bag first, every time.</p>`;
+const share=()=>{const t=24+st.bag.slice(0,st.n).reduce((a,b)=>a+b,0);return st.bag.map(b=>b/t)};
+const bag=()=>`<h2>Point at who gets hit most</h2>${cols.slice(0,st.n).map((c,i)=>`<div class="who"><b>${c[0]}</b><div class="bar"><i id="b${i}" style="background:${c[1]}"></i></div><div class="step"><button data-d="-1" data-i="${i}" aria-label="One fewer ${c[0]} cube">&minus;</button><span id="k${i}" style="width:28px;text-align:center"></span><button data-d="1" data-i="${i}" aria-label="One more ${c[0]} cube">+</button></div></div>`).join('')}<p>Plus 24 black cubes, which miss. She pulls ${pulls[st.step]}.</p><button class="main" id="pull">Everyone has pointed. Pull</button><div id="drawn"></div><div id="result"></div>`;
+const cues=[
+{t:'Before we start',s:'flag, line, bag',h:'We are thieves',pic:dungeon,say:['We’re thieves. Go down, take one Artifact, and get back out.','Noise you make goes into the dragon’s bag in your colour. When she attacks, we pull cubes, and your colour means your blood.'],act:'<b>Point at</b> the flag, the line across the board, one Artifact, and the bag.'},
+{t:'First hands dealt',s:'the whole turn',h:'Your whole turn',pic:pools,say:['Play all five cards, in any order. Spend what they give you. Say done, discard them, and draw five more.'],act:'You must play every card. Anything unspent is lost.'},
+{t:'First thing to buy',s:'banner colours',h:'What can you afford?',pic:banners,say:['Hands open for this one turn. What can you afford?','Your ten cards last about two turns. What you buy now usually arrives on turn three.'],act:'Open hands are our teaching habit, and not a rule. The starting decks are identical.'},
+{t:'First dragon symbol',s:'guess, then pull',h:'She heard that',pic:bag,say:['Every cube in the Clank area goes in the bag. Before we pull: who is she most likely to hit?'],act:'<b>Match the cubes</b> on the picture to the real bag, let everyone point, then pull. After that, do the real one.'},
+{t:'First Boots spent',s:'tunnel icons',h:'Down we go',pic:tunnels,say:['Read the tunnel before you pay. Walking into a room gives you what’s printed there, even if you walk straight out.']},
+{t:'Heading below the line',s:'the Artifact',h:'Think before you grab',pic:track,say:['You carry one Artifact, and you can’t put it down.','Taking it moves the dragon up. Higher up, she pulls more cubes, and the white ones hit all of us.'],get act(){return st.n==2?'<b>Two players:</b> the very first grab frees a Ghost.':`<b>${st.n} players:</b> the ${st.n==3?'second':'third'} grab frees the first Ghost.`}},
+{t:'Someone gets out',s:'the timer',h:'Now it’s a race',pic:timer,get say(){return [`They’re home, plus 20. On each turn they would have had, we bag all the Clank and pull ${st.n==2?'six':'four'}.`]},act:'If they were knocked out instead, there’s no 20. Below the line, or with no Artifact, they score zero.'}];
+const rulings=[['A card tells you to discard','Only a card still in hand. If your hand is empty, “discard to draw” draws nothing.'],['Goblin in the reserve','It never leaves. Fight it as often as you have 2 Swords.'],['Danger on a card in the row','One more cube in each attack while it’s there.'],['Arrive on a card','Happens when it’s revealed, before any attack.'],['Acquire on a card','Happens once, when you buy it.'],['Dragon symbol already in the row','It doesn’t attack again. Only new cards count, and only one attack a turn.'],['Second Artifact, Backpack','One Backpack for each extra Artifact.'],['Taking the Artifact later','Any time you’re in the room, even on a later turn.'],['Two Minor Secrets in a room','One per entry. Leave and come back for the other.'],['Teleport','Ignores tunnel icons and arrows, and works from a Crystal Cave.'],['Market prices','Everything costs 7 gold. Buy as many as you can pay for.'],['Magic Spring','Trash a card from your discard pile or play area before this turn ends.'],['No cubes left, or a tunnel would knock you out','You can’t choose that damage. Pay the Sword or go another way.'],['Knocked out above the line','With an Artifact you still score, without the 20.'],['Knocked out below the line','You score zero.'],['Tie','The more valuable Artifact wins.'],['Row can’t be refilled, or the bag is empty after an attack','The game ends, and everyone still inside is knocked out.']];
+const save=()=>{try{localStorage.setItem('clank-table',JSON.stringify(st))}catch{}};
+function bagUI(){const s=share();for(let i=0;i<st.n;i++){$('k'+i).textContent=st.bag[i];$('b'+i).style.width=s[i]*100/Math.max(...s.slice(0,st.n),.0001)+'%'}}
+function pull(){const pool=[];for(let i=0;i<24;i++)pool.push(-1);for(let i=0;i<st.n;i++)for(let k=0;k<st.bag[i];k++)pool.push(i);const out=[];for(let i=0;i<pulls[st.step];i++)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+$('drawn').innerHTML=out.map(o=>cube(o<0?'#000':cols[o][1])).join('');const hit=cols.slice(0,st.n).map((c,i)=>[c[0],out.filter(o=>o==i).length]).filter(h=>h[1]);const s=share(),m=Math.max(...s.slice(0,st.n)),top=cols.slice(0,st.n).filter((c,i)=>s[i]==m&&m).map(c=>c[0]);
+$('result').textContent=(hit.length?hit.map(h=>`${h[0]} takes ${h[1]}`).join(', ')+'.':'All misses this time.')+(top.length?` ${top.join(' and ')} had the most cubes, ${Math.round(m*100)}% of the bag${top.length>1?' each':''}.`:'')}
+function draw(){const c=cues[st.cue];$('art').innerHTML=c.pic();$('pic').classList.toggle('flip',st.flip);$('flip').setAttribute('aria-pressed',st.flip);
+$('say').innerHTML=`<h2>${c.h}</h2>${c.say.map(s=>`<q>${s}</q>`).join('')}${c.act?`<div class="act">${c.act}</div>`:''}<div class="row"><button class="main" id="ok">${st.done.includes(st.cue)?'Taught. Undo':'Taught it'}</button></div>`;
+$('ok').onclick=()=>{const i=st.cue;if(st.done.includes(i))st.done=st.done.filter(x=>x!=i);else{st.done.push(i);if(i<2)st.cue=i+1}draw()};
+$('cues').innerHTML=cues.map((q,i)=>`<button data-c="${i}" class="${st.done.includes(i)?'done':''}" aria-current="${i==st.cue}">${q.t}<small>${st.done.includes(i)?'taught':q.s}</small></button>`).join('');
+const n=cues.length-st.done.length;$('left').textContent=n?`Tap what just happened at the table. ${n} still to teach.`:'Everything is taught. Search for rulings from here.';$('left').textContent+=' An unofficial teaching aid.';
+document.querySelectorAll('#count button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==st.n));
+if($('pull')){bagUI();$('pull').onclick=pull}save()}
+$('count').insertAdjacentHTML('beforeend',[2,3,4].map(n=>`<button data-n="${n}">${n}</button>`).join(''));
+$('count').onclick=e=>{const n=+e.target.dataset.n;if(n){st.n=n;st.step=start[n];draw()}};
+$('cues').onclick=e=>{const b=e.target.closest('button');if(b){st.cue=+b.dataset.c;draw()}};
+$('art').onclick=e=>{const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;st.bag[i]=Math.min(30,Math.max(0,st.bag[i]+ +b.dataset.d));$('drawn').innerHTML='';$('result').textContent='';bagUI();save()}};
+$('flip').onclick=()=>{st.flip=!st.flip;draw()};
+$('askb').onclick=()=>{const on=$('ask').classList.toggle('on');$('askb').setAttribute('aria-pressed',on);if(on)$('q').focus()};
+const find=()=>{const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);const r=rulings.filter(x=>w.every(k=>x.join(' ').toLowerCase().includes(k)));$('hits').innerHTML=r.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')||'<div><dt>Nothing here</dt><dd>Try the rulebook, or agree on an answer and write it down.</dd></div>'};
+$('q').oninput=find;find();
+function boot(d){try{d=d?.cue!=null?d:JSON.parse(localStorage.getItem('clank-table'))}catch{d=null}if(d&&start[d.n]!=null&&cues[d.cue])st={...st,...d};draw()}
+window.claude?.hot?.snapshot(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>
