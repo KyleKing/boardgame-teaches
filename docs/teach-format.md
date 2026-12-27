@@ -64,7 +64,11 @@ never an appended page.
 Three markers:
 `+4a` inserts a new beat after step 4, `~4` amends step 4, and `=4` replaces
 it.
-A provenance marker distinguishes ◆ official from ◇ fan-made material.
+A provenance marker distinguishes ◆ official from ◇ fan-made material and °
+house rules.
+In a `<game>.toml` module, set `provenance = "house"` and optionally
+`status = "trial"`, `"adopted"`, or `"retired"`.
+Trial shows beside the name, and retired rules drop off the paper sheet.
 Pantheon amends 7W Duel's setup, so an appended page would teach a setup that
 never happens.
 Patches don't compose automatically either:
