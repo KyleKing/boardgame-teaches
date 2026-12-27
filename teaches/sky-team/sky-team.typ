@@ -51,7 +51,7 @@
 
   Roll behind the screens. From here, silence, except to fix a rules mistake. The arrow by the altitude says who places first. One die each, in turn, until all eight are down.
 
-  This altitude has a reroll token, so take it now. Either of us may spend it at any point, and then we _both_ may reroll any dice we still hold.
+  The starting altitude shows a reroll token, so take it now, and take another whenever we reach one. Either of us may spend it at any point, and then we _both_ may reroll any dice we still hold.
 ]
 
 #beat(key: "6")[Descend, then repeat][
@@ -63,11 +63,11 @@
 #strategy[
   *What an early die buys.* First dice are your only words. Axis and Engines are the loudest, because your partner must answer them. Radio on a far space says little.
 
-  *What waiting buys.* If you hold three of a kind, going first tells your partner what to keep. If you hold a spread, waiting lets them ask you for something.
+  *What waiting buys.* Whatever you rolled, putting your spare dice elsewhere first leaves the opening move on the Axis or Engines to your partner. That helps most when you can answer almost anything they play.
 
-  *Gear and flaps change the engine.* Each gear makes standing still easier. Each flap makes moving two harder, and with all four out you can never move two again. Deploying is progress and a speed choice at once.
+  *Gear and flaps change the engine.* Each gear makes standing still easier. Each flap makes moving two harder, and with all four out you can't move two again unless wind is pushing you. Deploying is progress and a speed choice at once.
 
-  *The tilt can wait, but not for the last die.* Being off level costs nothing until the final round. Leaving both Axis dice until last is how planes spin.
+  *The tilt can wait, but not for the last die.* On this first flight, being off level costs nothing until the final round unless you reach an X. Later flights add turns and wind, which make tilt matter every round. Leaving both Axis dice until last is how planes spin.
 ]
 
 *After you land.* Montréal is the tutorial. The Flight Log adds 20 landings and Turbulence adds 20 more. The patch sheet explains each module and lists which flights use it.
@@ -93,7 +93,7 @@
   [1 gear / 1 flap], [5 or less], [10 or more],
   [2 gear / 2 flaps], [6 or less], [11 or more],
   [3 gear / 3 flaps], [7 or less], [12],
-  [4 flaps], [], [never],
+  [4 flaps], [], [never, without wind],
 )
 
 Read each column on its own: gear sets the left one, flaps the right one.
@@ -105,7 +105,7 @@ Read each column on its own: gear sets the left one, flaps the right one.
 #exception[Gear or flap already green][allowed, does nothing]
 #exception[Coffee][three at most, any player spends any token, never past 1 or 6]
 #exception[Coffee left at the end][worth nothing]
-#exception[Airport reached early][you may circle for one or more rounds, so keep the sum at or below the blue marker]
+#exception[Airport reached early][you must circle until the ground arrives, so keep the sum below the blue marker every round]
 
 #section[The final round]
 

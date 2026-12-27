@@ -8,7 +8,7 @@
 
 #section[Short answer]
 
-Shuffle everything, remove the official number at random, and leave the deer alone. Mixing the expansions already thins them by more than a quarter. If something needs trimming in the full mix, it is butterflies, because each expansion adds more of them and makes the full set worth more.
+Shuffle everything, remove the official number at random, and leave the deer alone. Mixing everything already thins them, by more than a quarter with 2 players and by about a fifth with 3 to 5. If something needs trimming in the full mix, it is butterflies, because each expansion adds more of them and makes the full set worth more.
 
 #section[#official Cards to remove, all four sets]
 
@@ -38,6 +38,8 @@ Totals include the 10 cards returned unseen. Leave the winter cards out while yo
 
 The deck you play with is about the same size each time (128, 140, 140), so fewer deer means fewer deer per game. A wolf scores 5 for each deer, so it loses twice: fewer wolves, and fewer deer for each one.
 
+Elk is left out of the deer row, because we couldn't check whether it carries the deer symbol. If it does, the last column is 8.6. #gap[the symbol on Elk]
+
 Every butterfly species survives the cut in 85% of 2P games with two expansions. All 8 survive in 45% of games with everything, because Brimstone is a single card.
 
 #new-sheet[Optional trims, ours and untested, then a faster way to count]
@@ -48,7 +50,7 @@ Set the named cards aside first, then count them toward the official number and 
 
 #section[#housemade Butterfly trim, for everything mixed]
 
-Set aside *Brimstone*, *1 Gentian*, and *1 Stinging Nettle*. Remove 102 more at random with 2 players.
+Set aside *Brimstone* (Marsh Cinquefoil leaves with it), *1 Gentian*, and *1 Stinging Nettle*. Remove 102 more at random with 2 players.
 
 - Without Brimstone the top set is 7 for 55, not 8 for 80
 - Gentian pays 3 for each butterfly, and Nettle pays 2 and holds any number of them. Both drop from 3 copies to 2
@@ -68,7 +70,7 @@ That leaves about 2.5 wolves and 9.1 deer in the deck, close to the two-expansio
 
 #section[Without counting to 105]
 
-Split the shuffled deck into equal piles, as the Woodland Edge rulebook does for two expansions. These pile counts are ours, adjusted for the 15 extra cards:
+The Woodland Edge rulebook suggests splitting the deck into equal piles and removing some. These counts are ours. Split all 245 cards, and don't return 10 first, because the piles already cover them:
 
 #table(
   columns: (auto, 1fr),
@@ -110,7 +112,7 @@ This is the publisher's own way to remove cards on purpose. Return fewer cards a
 
 Everything stays face down until the end. No mulligan. It suits this question well: a player who fears wolves can box the ones they see.
 
-#gap[the count for two or more expansions, which the publisher doesn't give] #housemade With everything mixed, return 93, 63, 52, or 45 for 2, 3, 4, or 5 players. That is the official total less the cards the draft itself boxes.
+#gap[the count for two or more expansions, which the publisher doesn't give] #housemade Both published columns are 10 below the usual random removal. The same step for everything mixed gives 85, 55, 40, or 25 for 2, 3, 4, or 5 players. The publisher doesn't say whether the 10 unseen cards also leave.
 
 #section[Keep a record]
 

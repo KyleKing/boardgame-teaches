@@ -17,7 +17,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 
 ## New on 2026-12-27
 
-- New teaches: `sky-team` (with every module, Turbulence, and a flight table), `fantasy-realms` (with Cursed Hoard, promos, and Chaos Realms), and `unstoppable` (solo and two players). All were written from the full official rulebooks. None has been taught yet, so the Likert scores are blank
+- New teaches: `sky-team` (with every module, Turbulence, and a flight table), `fantasy-realms` (with Cursed Hoard, promos, and Chaos Realms), and `unstoppable` (solo and two players). All were written from the full official rulebooks. A second reader then checked them against the rulebooks, and its fixes are in. None has been taught yet, so the Likert scores are blank
 - `forest-shuffle/all-expansions.typ`: removal counts for all four sets, what mixing does to deer and butterflies, two optional trims, and the publisher's Draft mode
 - `risk-europe/patches.typ`: 2 and 3 player setup, city bonuses, and battle odds
 - `pax-pamir-2e`: corrections from a second rulebook check, plus `goal-cards.typ`, a printable set of six optional goals
@@ -36,6 +36,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. Write `teaches/harmonies/harmonies.typ` once a spike is chosen, in `write-teach` order, with the required versus optional turn reference and with solo, Crescendo, and Pulse as keyed patches. Then `sources.md`, with the Libellud rulebook as the anchor and the five videos as order-and-example sources only
 1. View the rendered Moon Colony Bloodbath pages, and close its gaps: publisher, player count, people lost per Event, and solo scoring past the Instruction Manual
 1. Close the remaining gaps from printed components:
+   - Forest Shuffle: whether Elk carries the deer symbol
    - Unstoppable: Triumvirate and Duomo's Menace mats
    - Long Shot: the odds column
    - Take Time: Mirage and Rebirth rules

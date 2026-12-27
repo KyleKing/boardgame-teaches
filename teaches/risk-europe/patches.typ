@@ -18,15 +18,15 @@
 
 #patch(
   "+1a",
-)[*Set up the mercenaries first.* Draw two city bonus tiles at random. The first is their starting city and gets their castle. Put 10 footmen and 1 crown in each city, and give the army 5 coins plus both tax values. Shuffle its 8 order cards face down.]
+)[*Set up the mercenaries first.* Draw two city bonus tiles at random. The first is their starting city and gets their castle. Put 10 footmen and 1 crown in each city, and give the army 5 coins plus both tax values. Shuffle its 8 order cards into a face-down deck to the right of the first player. That seat stays its place in turn order all game, so it is only sure to act last in round one.]
 
 #patch(
   "=2",
-)[*Draft two cities each.* Bid for first as normal. Go round the table placing one city, then round again for the second. Your first gets your castle. Each gets 1 crown and 5 footmen, split between the city and one adjacent non-city territory. Start with 5 coins plus both tax values.]
+)[*Draft two cities each.* Bid for first as normal. Go round the table placing one city, then round again for the second. Your first gets your castle. Each gets 1 crown and 5 footmen, split between the city and one adjacent non-city territory. Take both bonus tiles, move your banner to match your crowns, and start with 5 coins plus both tax values.]
 
 #patch(
   "~4",
-)[*Bid for control every round.* Once orders are placed, all bid coins in secret. The winner pays the mercenary army itself, so its treasury grows, and runs it this round. Ties roll off. On each turn the mercenaries act last: flip their top card and the controller chooses how to use it. Reshuffle when the deck is empty.]
+)[*Bid for control every round.* Once orders are placed, all bid coins in secret. The winner pays the mercenary army itself, so its treasury grows, and runs it this round. Ties roll off. When their seat comes up, the controller flips their top card and plays it. Reshuffle when the deck is empty.]
 
 #section[#official Two players, two mercenary armies]
 
@@ -34,13 +34,15 @@
 
 #patch(
   "+1a",
-)[As above, but two armies with one random city each: castle, 1 crown, 10 footmen, 5 coins plus the tax value. Keep each deck between the players.]
+)[As above, but two armies with one random city each: castle, 1 crown, 10 footmen, 5 coins plus the tax value. Put one deck on each side of the first player, so an army acts between your turns.]
 
-#patch("=2")[Draft three cities each. The castle goes only in the first.]
+#patch(
+  "=2",
+)[Draft three cities each. Castles go in your first two, not the third.]
 
 #patch(
   "~4",
-)[Hold two bids a round, one per army. The player with the First Player Marker picks which army goes first. One player may win both.]
+)[Hold two bids a round, one per army. The player with the First Player Marker picks which army is bid on first. One player may win both.]
 
 #strategy[
   *All eight gold cities are taken before round one* at 2 and 3 players, so there is no free crown to run for. Crowns come from battles and crown cards.
@@ -54,7 +56,7 @@
 
 #patch(
   "~4",
-)[Crown cards can't be bought. A King Me bonus lets you draw two crown cards and keep one as a secret mission. Complete it and reveal it for a permanent crown and its reward.]
+)[Crown cards can't be bought. A King Me bonus lets you draw two crown cards and keep one as a secret mission. Complete it and reveal it for a permanent crown, and for its bonus from the next round on. A player with no cities survives only with a completed mission, not a held card.]
 
 #section[City bonuses]
 
@@ -68,7 +70,9 @@ A bonus works from the turn after you gain the city.
   [*Stockholm*], [4 coins when you win an attack. Siege Assault doesn't count],
   [*Berlin*], [A free Manoeuvre after you Expand, and castles cost 3 less],
   [*Constantinople*], [+4 footmen with each Siege Weapon],
-  [*Kiev*], [Recruit in connected territories that have no city],
+  [*Kiev*],
+  [Recruit in non-city territories you control that connect to Kiev and aren't disputed],
+
   [*Rome*], [Worth 2 crowns, and you lose 2 if it falls],
 )
 

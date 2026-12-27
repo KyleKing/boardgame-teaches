@@ -8,7 +8,7 @@ Sky Team (Le Scorpion Masqué, 2023, Luc Rémond) and its expansion Turbulence (
 | S2  | https://www.scorpionmasque.com/sites/scorpionmasque.com/files/st_rules02_en_06jun2023.pdf            | rulebook (Flight Log, EN)            | traffic die, turns, abilities, modules (p. 3 to 5), flight table read from the cards (p. 6 to 8) | official                         |
 | S3  | https://www.scorpionmasque.com/sites/scorpionmasque.com/files/st-ex_rules_en_21aug2024.pdf           | rulebook (Turbulence, EN)            | tracks, 5000, total trust, alarms, flights with their own rules, flight table (p. 7 to 11)     | official                         |
 | S4  | https://www.boardgameblob.com/en/game/sky-team                                                       | rules Q&A with rulebook pages        | common mistakes                                                                                | fan, cites S1                    |
-| S5  | https://en.doc.boardgamearena.com/Tips_skyteam                                                       | bga-tips                             | three of a kind goes first                                                                     | fan                              |
+| S5  | https://en.doc.boardgamearena.com/Tips_skyteam                                                       | bga-tips                             | nothing on the sheet, since S1 p. 12 advises letting your partner open                                                                      | fan                              |
 
 S1 to S3 were read in full. The flight tables were read from page images, because the module icons are not in the PDF text. The counts match the books: 21 flights in S2, 20 in S3.
 

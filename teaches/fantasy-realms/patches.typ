@@ -59,7 +59,7 @@ Cursed Items and the promo cards change none of these.
 
 #patch(
   "~3",
-)[Hands are eight and the game ends at twelve in the middle. The clock trick still works: twelve deck draws for the whole table.]
+)[Hands are eight. With 3 or more players the game ends at twelve in the middle, so the clock trick gives twelve deck draws. With two it ends at 14.]
 
 #patch(
   "~5",

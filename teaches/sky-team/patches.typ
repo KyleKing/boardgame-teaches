@@ -24,7 +24,7 @@
 
 #patch(
   "+3a",
-)[Take as many ability cards as the star says and choose them together. Read them aloud before the first round.]
+)[Take as many ability cards as the star says and choose them together.]
 
 #section[#official Flight Log modules]
 
@@ -42,7 +42,7 @@
 
 #patch(
   "~2",
-)[*Wind.* After the Axis resolves, turn the wind ring by our current tilt, even if the Axis did not move. Add the number it points at to the engine sum, in the last round too.]
+)[*Wind.* Put the blue airplane token in the wind ring, nose at the white space. After the Axis resolves, turn the _airplane_ by our current tilt, even if the Axis did not move. Add the number its nose points at to the engine sum, in the last round too.]
 
 #patch(
   "~5",
@@ -50,7 +50,7 @@
 
 #patch(
   "~3",
-)[*Ice brakes.* These replace the brakes. Each step needs two dice of the same value in one round, one above and one below. Left to right, several steps a round is fine. All steps must be done to land. A lone die is wasted.]
+)[*Ice brakes.* These replace the brakes. The steps are 2, 3, 4, and 5. Each needs two dice of that value in one round, one above and one below. Left to right, several steps a round is fine, and a lone die is wasted. All four must be done to land, and the final engine sum must then be 5 or less.]
 
 #section[#official Turbulence: events on the altitude track]
 
@@ -62,7 +62,7 @@ Swap in altitude track A, B, C, or D. The symbol beside our altitude applies for
 
 #patch(
   "~5",
-)[*Bad visibility.* Roll two dice and set two aside. After each of your first two placements, roll one of the set-aside dice and add it. You always choose from two.]
+)[*Bad visibility.* Roll two dice and set two aside. After each of your first two placements, roll one of the set-aside dice and add it. So you choose from two until your last die.]
 
 #patch(
   "~5",
@@ -85,8 +85,8 @@ Swap in altitude track A, B, C, or D. The symbol beside our altitude applies for
 #section[#official Turbulence: flights with their own rules]
 
 #patch(
-  "=2",
-)[*TER Lajes, no engines.* Cover the Engine spaces. Each player rolls four dice and uses three. We move one space every round, whatever happens. Uses ice brakes, though there is no ice.]
+  "~2",
+)[*TER Lajes, no engines.* Cover the Engine spaces. The Axis still needs both dice. Each player rolls four dice and uses three. We move one space every round, whatever happens. Uses ice brakes, though there is no ice.]
 
 #patch(
   "~3",

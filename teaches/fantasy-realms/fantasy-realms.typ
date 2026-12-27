@@ -9,7 +9,7 @@
 #beat[Goal: seven cards that like each other][
   #say[You always hold seven cards. When the game stops, the best hand wins. A card's number matters less than who it's sitting next to.]
 
-  #do[Deal seven each. Spread two spare cards face up and read one bonus and one penalty aloud.]
+  #do[Deal seven each. Spread two spare cards face up and read one bonus and one penalty aloud. Shuffle them back in.]
 
   Four things on a card: name, suit, strength, and what it wants or hates. Only your own hand counts. Nothing another player holds helps or hurts you.
 ]
@@ -54,7 +54,7 @@
 
 #section[Two players]
 
-Start with empty hands. On your turn take one from the middle, or draw two and drop one of them. Once both hold seven, play normal turns. The game ends when both hold seven and the middle has at least 12.
+Start with empty hands. On your turn take one from the middle, or draw two and drop one of them. Once you hold seven, take normal turns, even if the other player is still building. The game ends when both hold seven and the middle has at least 12.
 
 #new-sheet[Back · scoring order, then exceptions]
 
@@ -90,8 +90,8 @@ Take Cavern out and Blizzard blanks the Flood. Then Blizzard and Wildfire are th
 
 #section[Exceptions]
 
-#exception[Mirage and Shapeshifter][take a name and suit only. Strength stays 0, and they gain no bonus or penalty. The copied card can be anywhere, in any hand]
-#exception[A copy card's owner may][name just a suit, such as "a generic Weapon", or leave the card as it is]
+#exception[Mirage and Shapeshifter][take a name and suit only. Strength stays 0, and they gain no bonus or penalty. Copy only from the suits printed on the card. The copied card needn't be in your hand or in play]
+#exception[Mirage or Shapeshifter may also][name just a suit, such as "a generic Weapon", or leave the card as it is]
 #exception[Doppelgänger copies Basilisk][they blank each other unless a penalty is cleared]
 #exception[Book of Changes][changes suit, not name. Bonuses that ask for a card by name still see it]
 #exception[Rangers against Wildfire][no help. Rangers clear the word Army, and Wildfire never uses it]
