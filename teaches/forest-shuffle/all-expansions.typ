@@ -38,7 +38,7 @@ Totals include the 10 cards returned unseen. Leave the winter cards out while yo
 
 The deck you play with is about the same size each time (128, 140, 140), so fewer deer means fewer deer per game. A wolf scores 5 for each deer, so it loses twice: fewer wolves, and fewer deer for each one.
 
-Elk is left out of the deer row, because we couldn't check whether it carries the deer symbol. If it does, the last column is 8.6. #gap[the symbol on Elk]
+
 
 Every butterfly species survives the cut in 85% of 2P games with two expansions. All 8 survive in 45% of games with everything, because Brimstone is a single card.
 
