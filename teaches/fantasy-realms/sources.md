@@ -15,6 +15,9 @@ S1 was read in full. The scoring page loaded on 2026-12-27, but nobody has score
 
 - "Only deck draws move the clock." A deck turn adds one card to the middle. A turn that takes from the middle removes one and adds one. So the game ends on the tenth deck draw, or the twelfth with Extra Suits. This holds from three players up, unless a Cursed Item says otherwise
 
+- "Part two is often short" (`two-players.typ`). Filling a hand takes each player seven turns. A deck turn adds one card to the middle and a middle turn removes one, so the middle holds 14 cards minus two for each card taken from it. S1 p. 11 ends the game at 12 or more once both hands are full
+- The Dragon, Magic Wand, and Beastmaster values in `two-players.typ` come from the card text on S4, not from printed cards
+
 ## House rules and common confusions
 
 **House rules.** None found. The open first lap is a teaching convention of this repo, marked `°`.
