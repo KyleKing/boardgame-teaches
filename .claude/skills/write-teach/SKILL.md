@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: write-teach description: Write or improve a board game Teach sheet (a Typst file under teaches/<slug>/) and score it. Use when asked to make, streamline, or evaluate a teach, after the sources are gathered with find-teach-sources.
+---
+name: write-teach
+description: Write or improve a board game Teach sheet (a Typst file under teaches/<slug>/) and score it. Use when asked to make, streamline, or evaluate a teach, after the sources are gathered with find-teach-sources.
+---
 
 # Write a teach
 

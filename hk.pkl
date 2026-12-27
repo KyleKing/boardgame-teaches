@@ -6,8 +6,8 @@ import "package://github.com/jdx/hk/releases/download/v1.54.0/hk@1.54.0#/Builtin
 
 min_hk_version = "1.54.0"
 
-// exports/ archives the original design-session drafts verbatim
-exclude = List("exports/**")
+// exports/ archives drafts verbatim and mdformat turns skill frontmatter into headings
+exclude = List("exports/**", ".claude/skills/**")
 
 local linters = new Mapping<String, Step> {
   ["check-added-large-files"] = Builtins.check_added_large_files
