@@ -1,0 +1,124 @@
+# Every Sky Team flight, read off the scenario cards. patches.typ prints this
+# as a table, and setup-cards.typ prints one card per flight.
+# Fields: box, level, code, name, modules, abilities.
+# "Printed on the track" things (traffic, turns, total trust) are not here.
+
+flights = [
+  ["Flight Log", "Routine", "YUL", "Montréal-Trudeau", [], 0],
+  ["Flight Log", "Routine", "LHR", "Heathrow", [], 0],
+  ["Flight Log", "Routine", "HND", "Haneda", [], 0],
+  ["Flight Log", "Routine", "OSL", "Gardermoen", ["kerosene"], 0],
+  ["Flight Log", "Routine", "ATL", "Hartsfield-Jackson", ["intern"], 0],
+  ["Flight Log", "Routine", "PRG", "Václav Havel", ["kerosene"], 2],
+  ["Flight Log", "Exceptional", "LHR", "Heathrow", ["intern"], 0],
+  ["Flight Log", "Exceptional", "TGU", "Toncontín", ["kerosene"], 2],
+  ["Flight Log", "Exceptional", "GIG", "Galeão", ["wind"], 1],
+  ["Flight Log", "Exceptional", "KEF", "Keflavík", ["ice"], 1],
+  ["Flight Log", "Exceptional", "PRG", "Václav Havel", ["leak"], 2],
+  ["Flight Log", "Exceptional", "KUL", "Kuala Lumpur", ["kerosene"], 1],
+  ["Flight Log", "Exceptional", "ATL", "Hartsfield-Jackson", ["leak"], 1],
+  ["Flight Log", "Elite", "PBH", "Paro", ["kerosene", "realtime"], 2],
+  ["Flight Log", "Elite", "HND", "Haneda", ["intern"], 1],
+  ["Flight Log", "Elite", "GIG", "Galeão", ["wind", "leak"], 2],
+  ["Flight Log", "Elite", "OSL", "Gardermoen", ["leak", "ice"], 2],
+  ["Flight Log", "Elite", "TGU", "Toncontín", ["kerosene", "wind"], 2],
+  ["Flight Log", "Heroic", "KEF", "Keflavík", ["wind", "ice"], 2],
+  ["Flight Log", "Heroic", "KUL", "Kuala Lumpur", ["kerosene", "realtime"], 2],
+  ["Flight Log", "Heroic", "PBH", "Paro", ["kerosene", "realtime"], 2],
+  ["Turbulence", "Routine", "CPT", "Cape Town", ["B", "kerosene"], 1],
+  ["Turbulence", "Routine", "SYD", "Kingsford Smith", ["alarms"], 1],
+  ["Turbulence", "Routine", "PEK", "Beijing Capital", ["A"], 1],
+  ["Turbulence", "Exceptional", "KBP", "Boryspil", [], 2],
+  ["Turbulence", "Exceptional", "TER", "Lajes", ["glide", "ice"], 2],
+  ["Turbulence", "Exceptional", "SXM", "Princess Juliana", ["B", "5000", "intern"], 0],
+  ["Turbulence", "Exceptional", "DUS", "Düsseldorf", ["A", "leak"], 2],
+  ["Turbulence", "Exceptional", "MAD", "Madrid-Barajas", ["5000", "intern"], 1],
+  ["Turbulence", "Exceptional", "WAW", "Warsaw Chopin", ["belly", "alarms", "kerosene"], 1],
+  ["Turbulence", "Elite", "SXM", "Princess Juliana", ["D", "5000", "kerosene", "intern"], 0],
+  ["Turbulence", "Elite", "SYD", "Kingsford Smith", ["C", "alarms"], 2],
+  ["Turbulence", "Elite", "WAW", "Warsaw Chopin", ["belly", "alarms", "kerosene", "wind"], 1],
+  ["Turbulence", "Elite", "DUS", "Düsseldorf", ["C", "leak", "realtime"], 1],
+  ["Turbulence", "Elite", "NZIR", "Ice Runway", ["wind", "headwind", "ice"], 1],
+  ["Turbulence", "Elite", "PEK", "Beijing Capital", ["C", "wind"], 1],
+  ["Turbulence", "Heroic", "MAD", "Madrid-Barajas", ["5000", "kerosene", "realtime"], 1],
+  ["Turbulence", "Heroic", "TER", "Lajes", ["glide", "ice"], 1],
+  ["Turbulence", "Heroic", "KBP", "Boryspil", ["alarms"], 2],
+  ["Turbulence", "Heroic", "CPT", "Cape Town", ["D", "alarms", "wind", "intern"], 0],
+  ["Turbulence", "Heroic", "NZIR", "Ice Runway", ["kerosene", "wind", "headwind", "ice", "intern"], 0],
+]
+
+# short: name in the table. do: setup step. say: the one new thing to tell a partner.
+[module.kerosene]
+short = "Kerosene"
+do = "Fuel track left of the panel, marker on 20"
+say = "Burn fuel with one die, or lose 6"
+
+[module.leak]
+short = "Leak"
+do = "Fuel track left of the panel, marker on 20, face-down Intern token on its die space"
+say = "Each round we burn the gap between the Engine dice, plus 1"
+
+[module.intern]
+short = "Intern"
+do = "Intern board below the panel, a random token face up on each space"
+say = "Use every Intern token before we land"
+
+[module.wind]
+short = "Wind"
+do = "Wind Ring right of the panel, blue airplane nose at the white space"
+say = "Our tilt turns the wind, and the wind changes our speed"
+
+[module.ice]
+short = "Ice brakes"
+do = "Ice Brakes board over the normal brakes"
+say = "Each brake step needs a matching pair in one round"
+
+[module.realtime]
+short = "Real time"
+do = "A 60-second timer within reach"
+say = "Sixty seconds from the roll, every round"
+
+[module.alarms]
+short = "Alarms"
+do = "Alarm board beside the panel, six tokens shuffled face down"
+say = "An alarm kills an action until its die is placed on it"
+
+[module.A]
+short = "Track A"
+do = "Altitude track A in the altitude slot"
+say = "Check the symbol beside our altitude each round"
+
+[module.B]
+short = "Track B"
+do = "Altitude track B in the altitude slot"
+say = "Check the symbol beside our altitude each round"
+
+[module.C]
+short = "Track C"
+do = "Altitude track C in the altitude slot"
+say = "Check the symbol beside our altitude each round"
+
+[module.D]
+short = "Track D"
+do = "Altitude track D in the altitude slot"
+say = "Check the symbol beside our altitude each round"
+
+[module.5000]
+short = "5000"
+do = "Altitude track starts at 5000, so no opening reroll token"
+say = "One round fewer"
+
+[module.glide]
+short = "Own rules"
+do = "A face-down Intern token on each Engine space, two in all"
+say = "No engines. Roll four, use three. We move one space every round"
+
+[module.belly]
+short = "Own rules"
+do = "Three face-down Intern tokens on the Landing Gear spaces"
+say = "No landing gear. Nobody checks it when we land"
+
+[module.headwind]
+short = "Own rules"
+do = "Ring turned round, arrows down. Penguins for airplanes"
+say = "The wind is against us"

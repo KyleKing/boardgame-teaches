@@ -15,6 +15,7 @@ S1 to S3 were read in full. The flight tables were read from page images, becaus
 ## Derived, not quoted
 
 - The speed band and brake tables are worked out from the marker positions in S1 (p. 3, 6, 7, 8, 9, 10). S1 gives the start and end positions, and its example of brakes 2 and 4 with a speed of 3 agrees
+- `flights.toml` holds the flight table and setup steps, from S1 to S3. The altitude side is chosen by its colour stripe, seen in the pictures in S2 p. 2
 - "Never move two with all flaps out" follows from the orange marker sitting past 12
 
 ## House rules and common confusions
