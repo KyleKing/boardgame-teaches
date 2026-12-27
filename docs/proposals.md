@@ -66,7 +66,9 @@ Chapter 10 has the fields and examples.
 Grow it from the scoring code the Teaches already need, and stop at any stage
 with something useful:
 
-1. Scoring functions and odds tables, shared by the tablet page and tests
+1. Scoring functions and odds tables, shared by the tablet page and tests.
+   `scripts/odds.mjs` has the first two: Risk battles and Forest Shuffle deck
+   counts
 1. One full engine. Long Shot is the best first candidate once its rulebook gaps
    are filled. Pax Pamir is the hardest strategy game in the collection to start
    with
@@ -91,10 +93,6 @@ Detecting a five-point change takes roughly 1,570 games per version.
 
 ## Before building further
 
-- **Correct the Pax Pamir sheet.** Chapter 9 lists nine errors, each with the
-  rulebook wording.
-  The one that changes strategy: a failed check counts every cylinder off the
-  player board, so spies and gifts count, not only tribes on the map
-- **Fix provenance in `template/render.typ`.** Anything not marked `fan` prints
-  as ◆ official, so a house rule would too
-- **Fill the Long Shot gaps** from its rulebook: the odds column and bet cap
+- **Done on 2026-12-27:** the Pax Pamir corrections from chapter 9, a printable
+  set of goal cards, and house-rule labels in `template/render.typ`
+- **Fill the Long Shot gaps** from its rulebook: the odds column
