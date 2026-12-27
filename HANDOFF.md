@@ -119,3 +119,271 @@ Strongest findings:
 - Subagents run on Sonnet, one at a time against this checkout, no git worktrees
 - Prose rules: Oxford comma, no em or en dashes, no semicolons joining clauses, no "not X but Y", no marketing words, no emoji, they/them for people
 - The chapter's per-game table is thin by design. Do not add claims that lack an opened source
+
+## 2026-12-26: Polling and cached-data tool (design, not built)
+
+### State
+
+Research and design only. No code was written and no repo exists yet. The research ran as three web-search agents (PR review polling, deal-monitoring tools, scraper architecture). Findings marked unverified were not confirmed by a primary source.
+
+### Goal
+
+Build a personal-use Python tool that serves this repo first and generalizes later.
+
+- Deal alerts for games I want to buy under $80 landed (item plus shipping to Mexico or the US, in USD). First targets are [Warp's Edge: Viren Invasion](https://boardgamegeek.com/boardgameexpansion/321438/warps-edge-viren-invasion) and [Stone Age: The Expansion](https://boardgamegeek.com/boardgameexpansion/107576/stone-age-the-expansion). The sources are BGG GeekMarket, new want-to-trades the same day, and sites BGG doesn't aggregate or gets wrong (Game Nerdz, Noble Knight, eBay, Mercado Libre MX). BGG shows stale prices and 404 links, so the tool must check the vendor page.
+- A local cache of BGG data (forum threads and game metadata) for this repo, so research like `research/cache/<game>/S1..S7` stops being hand-collected, and BGG sees one polite fetch per URL.
+- Later, the same fetch-and-diff core reused for PR review polling (below).
+
+### Architecture decisions
+
+Stitch tiers together.
+
+- Push sources need no polling. eBay saved-search emails, BGG subscription emails, and "notify me" restock forms land in Gmail. A mail-ingest adapter turns each email into a `Listing` event.
+- Pull sources get polled only where no push exists: GeekMarket, Noble Knight, Game Nerdz, Mercado Libre MX search.
+- Both tiers write to one SQLite observations table. Alert only on a change in price, availability, or currency.
+
+Shared fetch cache (used by deals, the BGG cache, and boardgame-teaches research).
+
+- Stores raw responses on disk keyed by URL, with ETag, Last-Modified, and a TTL. Parsing reads from the cache, so a parser fix replays without refetching.
+- Mirrors the layout `research/cache/` already uses by hand.
+
+BGG cache.
+
+- Forum thread watcher: per game, remember the last-seen article ID and fetch only newer posts.
+- Game metadata via the official XML API2. It needs a registration token, wants about 5 seconds between requests, is non-commercial, and bars AI/LLM training. Confirm the current terms text before relying on any of this (the agent read it from search snippets because the wiki returned 403).
+- GeekMarket has no documented listing endpoint. Inspect "Buy a copy" in DevTools for the internal JSON call. That endpoint is unsupported and outside the API terms, so keep it to personal-scale, low-rate use.
+
+Extraction order per adapter: JSON-LD, then `__NEXT_DATA__` or XHR JSON, then Shopify or WooCommerce APIs, then selectors (`selectolax`, `parsel`).
+
+Validation and state: pydantic `Listing` (price, currency, availability, shipping, `fetched_at`, status enum `ok|gone|blocked|ambiguous`), canary checks per adapter (item count, price above 0, field set) so a silent zero never reads as success, and a saved-HTML fixture per adapter for replay tests.
+
+Where AI fits: generate selectors once (Crawl4AI `generate_schema()`), cache them, regenerate on adapter failure only, and require the patch to pass the fixtures plus my review. At runtime an LLM only classifies listings that fail validation (for example "is this the Viren Invasion expansion or the base game"). No browser agents in the scheduled loop.
+
+Runner: `launchd` timer, one short process per run, lock file, jitter, per-site rate limit, ntfy for alerts and for "solve me" prompts.
+
+```
+timer -> runner (lock, jitter, per-site rate limit, ETag)
+  -> Adapter.fetch(): curl_cffi, else Patchright, else CDP Chrome
+  -> Adapter.parse(): hidden JSON, then selectors (cached LLM-generated)
+  -> pydantic Listing -> canary checks -> SQLite -> diff -> ntfy
+mail-ingest adapter -> Listing (no fetch)
+challenge detected -> ntfy "solve me" -> wait on visible Chrome -> resume
+canary fails -> save HTML snapshot -> LLM proposes patch -> must pass fixtures -> human review
+```
+
+Each adapter exposes `fetch`, `parse`, and `canary_url`. The runner owns retries, rate limits, and state.
+
+### Reuse from web-to-kindle
+
+Source: `~/Developer/local-code/web-to-kindle/main.py` (442 lines, sync Playwright). Copy these patterns into the new repo. Decision: Python, new repo, copy patterns, no shared library yet.
+
+- Persistent real-Chrome profile (`launch_persistent_context`, profile in `~/.cache/...`) with a human-solved Cloudflare check
+- 1Password item for login (`_op_field`, `ensure_signed_in`)
+- Raw HTML on disk plus a manifest (`book.json`), so reruns fetch only what is missing
+- Jittered delays, a longer pause every so often, and `caffeinate` for long runs
+- A failing item is logged and skipped, and the run exits nonzero naming it
+
+It does not cover scheduling, diffing, alerting, canaries, or multiple sites. Its headful window opening every run does not suit a 3-minute poll.
+
+### Open decision: browser strategy
+
+Decide in the build session. Prototype both against one real login/captcha site (Game Nerdz or Noble Knight) and pick on evidence.
+
+- Attach to my Chrome over CDP (`connect_over_cdp`, dedicated `--user-data-dir`). Quiet polling, and I solve captchas when ntfy asks. Risks: profile lock when Chrome is already open, expired sessions that look logged out. The pause-and-resume loop had no write-up, so it is unproven.
+- Reuse the headful persistent context. Proven on Royal Road, simplest, but a window opens each run, so it suits a few runs a day and not every few minutes.
+
+Prefer `curl_cffi` with no browser wherever a site allows it, and only drop to a browser on a block. Patchright is the Playwright fork to try first if a browser is needed (Chromium only, pin the version). Camoufox and Zendriver are fallbacks, and their maintenance status is unverified.
+
+### Existing tools (do not rebuild these)
+
+- changedetection.io (self-hosted): Playwright fetcher, scripted login steps, price and restock mode, Apprise notifications. Good for plain vendor pages. Captcha handling is unverified. Try it on Noble Knight and Game Nerdz before writing adapters for them.
+- eBay: use native saved-search email alerts (this feeds the mail-ingest adapter). The Finding API is gone. The Browse API replaces it and reportedly lags 10 to 15 minutes on new listings.
+- BGG wishlist alerts via boardgameprices.com: one review says it works. Unverified.
+- Nothing found does the GeekMarket landed-price filter (item plus shipping, converted to USD). That is the custom part.
+
+### PR review polling (later, then generalize)
+
+Goal: know within 3 minutes that a review is ready, across dozens of PRs in several repos, without the GraphQL budget becoming a problem. This shares the poller shape (timer, state, diff, ntfy), so build it as the second adapter family once the board game runner works. If it holds up, the runner is the general tool.
+
+- One batched GraphQL query every 60 to 120 seconds: `nodes(ids:[...])` over cached PR node IDs with `reviews(last:1)` and `comments(last:1)` (bots like CodeRabbit may post issue comments, not reviews).
+- Expected cost is about 1 point per poll, so 30 to 60 of the 5,000 hourly points. Unverified. Check `rateLimit{cost}` on the first run.
+- Refresh the PR list every 10 to 15 minutes with one `viewer.pullRequests` query.
+- Optional cross-check: REST `/notifications` with `If-Modified-Since` (free `304`s, needs a classic PAT). Whether bot reviews reliably appear there is unverified.
+- Skip HTML scraping of GitHub (acceptable-use policy, and the GraphQL cost makes it unnecessary), `gh webhook forward` and smee.io (dev tools), and per-repo Actions workflows (do not scale).
+- Not evaluated: gh-dash, gh-notify, Octobox. Look at them before building.
+- Follow the GitHub API budget section in my global CLAUDE.md (`gh-budget.sh`, `gh-spend.py`).
+
+### Stack
+
+Python 3.13, `uv`, `pydantic`, `curl_cffi`, Patchright or Playwright, `selectolax` and `parsel`, `extruct`, SQLite (stdlib), `pytest` with saved fixtures, `launchd`, `ntfy`. Skip Scrapy and Crawlee (built for large crawls). `pytest-recording` may not capture `curl_cffi` traffic (unverified), so use saved files at the boundary if it does not.
+
+### Common failures to design against
+
+- Silent zero results (canaries)
+- Soft 404s that redirect to a category or search page (the BGG 404 case)
+- Price semantics: sale versus list, VAT, shipping added at checkout, currency chosen by geo
+- Expired sessions that look like a logged-out page
+- Chrome profile left locked by another process
+- Stealth forks lagging upstream Playwright
+
+### Next
+
+1. Pick a repo name and create it under `~/Developer/kyleking/` (I choose, then tell the agent).
+1. Spike: inspect GeekMarket "Buy a copy" for game 321438 in DevTools and record the endpoint, auth, and fields in the repo.
+1. Try changedetection.io on Noble Knight and Game Nerdz for the two targets before writing those adapters.
+1. Build runner, Listing model, SQLite, ntfy, and the fetch cache with one adapter end to end, with a fixture and canary.
+1. Add the mail-ingest adapter for eBay alerts.
+1. Add the BGG thread watcher and point `research/cache/` at the shared cache.
+1. PR poller as the second adapter family.
+
+### Conflict with an earlier constraint
+
+The 2026-12 constraints above say not to bypass the BGG Cloudflare check and to ask Kyle to paste threads. The BGG thread watcher and GeekMarket spike must respect that. Use the official XML API with a token, or Kyle's own signed-in browser session at human pace, and never a stealth fork against BGG. Resolve this with Kyle before step 2 or step 6 of Next.
+
+### Unverified
+
+- GraphQL cost of about 1 point per poll, and bot reviews appearing in `/notifications`
+- Any GeekMarket endpoint
+- changedetection.io captcha handling
+- BGG API token requirement and exact terms
+- Camoufox, nodriver, and Zendriver maintenance
+- boardgameprices.com wishlist alert coverage
+- Whether `pytest-recording` captures `curl_cffi`
+
+## 2026-12-26: Plan for an AI-assisted scoring helper and simulation player
+
+### State
+
+Planning only. No code exists yet. Kyle asked for a plan to build a scoring helper for any game, built with AI help, plus a simulation player. Nothing below is decided, and every design call is open for Kyle to confirm.
+
+### Goal as I read it
+
+Two tools that share one per-game scoring model:
+
+1. A scoring helper for the table. At game end, the teacher enters each player's counts (Looot tiles per category, Forest Shuffle cards, 7 Wonders Duel points by color) and gets totals, tiebreaks, and a per-category breakdown. It runs on the iPad beside the teach.
+1. A simulation player. A bot plays many games (or many random end states) so Kyle can compare a house rule or scoring variant before a playtest, such as the Looot ideas from the earlier entry (soften the -5 Longship penalty, value leftover Axes, add majority bonuses).
+
+AI writes the per-game model from the rulebook at authoring time. The tools that run at the table and in simulation are deterministic code with no model calls. That keeps results reproducible and makes every number checkable against the rulebook's worked examples.
+
+### Proposed design
+
+Scoring as data, next to the teach data. `docs/interactive-delivery.md` already moves teach content into `teaches/<game>/<game>.toml` with a dumb predicate language (`players`, `modules_all`, `modules_none`). Scoring should follow the same rules: one `[scoring]` table per game in that file (or a sibling `scoring.toml`, see open questions), keyed to the same module ids so a Pantheon game scores with Pantheon rules.
+
+A small set of scoring primitives should cover most games in the repo. Resist a general expression language for the same reason the predicate doc does:
+
+- `count × value` (a flat value per item)
+- `table` (a lookup from count to points, as in set collection)
+- `per_set` (complete sets of distinct items, the Looot `(base + bonuses) × quantity` shape fits here or in `formula`)
+- `majority` (most or second-most of something, with tie handling stated)
+- `penalty` (per unfilled slot or leftover item)
+- `formula` as the escape hatch, limited to arithmetic over named inputs, and flagged loudly in the UI whenever a game uses it
+- `tiebreak` (an ordered list of inputs)
+- `instant_win` for 7 Wonders Duel's military and science victories, which end the game before scoring
+
+Each scoring block carries the same provenance markers the teaches use (`official`, `°` house rule, `⟨check rulebook⟩` gap), so a variant is a module like any other and the helper shows which rule produced each line.
+
+AI authoring loop, one game at a time:
+
+1. Feed the cached rulebook text from `research/cache/<game>/` and the game's `sources.md` to a model, and have it emit the scoring block plus a list of the rulebook's worked scoring examples as test cases (inputs and expected totals)
+1. Run the evaluator on those cases. A mismatch means the model misread the rule or the rulebook example is wrong, and both get recorded in `sources.md`
+1. Kyle reviews the block once, the same way Kyle reviews a teach. Anything the model inferred rather than read gets a `⟨check rulebook⟩` marker
+1. Add this as a step in the `write-teach` skill (or a sibling `write-scoring` skill) so new teaches get a scoring block by default
+
+Scoring helper UI. A static page built from the same toml, one input per scoring primitive, grouped by category, with the breakdown in a column per player. It belongs with the web renderer that `interactive-delivery.md` proposes, so config (player count, modules) is chosen once and drives both the teach and the score pad. Offline on the iPad, no server, no model calls.
+
+Simulation player, in two tiers because their cost differs by an order of magnitude:
+
+1. Score-only simulation. Sample plausible end states (counts per category drawn from distributions Kyle or a few logged games supply) and score them under each variant. This answers "does variant B flatten the spread" or "does one category dominate" for every game that has a scoring block, at almost no extra cost
+1. Full rules simulation. A per-game rules engine plus a bot policy (random, greedy on immediate points, then a simple lookahead such as MCTS). This answers "does the -3 Longship penalty change what good players do", which tier 1 cannot. Each game needs its own engine, so build one only for a game where a tier 1 result is ambiguous and Kyle cares about the answer. Looot is the obvious first candidate given the open scoring ideas
+
+An LLM as the bot policy is possible and would let a "player" read the teach and play from it, which doubles as a test of whether the teach explains enough to play. It is slow and costly per game and nondeterministic, so it fits a handful of narrated games, not thousands of simulated ones.
+
+### Suggested order
+
+1. Confirm the open questions below with Kyle
+1. Write the scoring schema and a Python evaluator (or Typst, see questions) against two games with different shapes: Looot (set collection, penalties, majorities) and 7 Wonders Duel (category sums, instant wins, modules)
+1. Draft both scoring blocks with the AI loop, check every rulebook example, record mismatches
+1. Build the score pad page for those two games and use it at the table once
+1. Add tier 1 simulation and run the Looot scoring variants from the earlier entry
+1. Only then decide whether any game deserves a tier 2 engine
+
+### Open questions for Kyle
+
+- What does "simulation player" mean to you: score-only sampling of end states, a bot that plays full games to test rule changes, or an AI that plays from the teach to find holes in it? These are three projects of very different size
+- "Any game" scope: every game in `teaches/`, or only games with arithmetic end scoring? Wavelength, Decrypto, and Deception score by simple tallies or win conditions and gain little from a helper
+- Should scoring live inside `<game>.toml` (one file, but most games have not been migrated to the data format yet) or in a separate `scoring.toml` that does not wait on that migration?
+- Evaluator language: Python with tests for the evaluator and simulation, plus a JS port for the page, or a single TypeScript implementation that runs in both the browser and a test runner? One implementation avoids two copies of the scoring rules drifting apart
+- Should the score pad save game results, so logged games feed the tier 1 end-state distributions? That adds local storage and a little privacy surface (player names), which is worth a deliberate yes
+- Which model and access path for authoring: Claude Code sessions with the skill, or a script calling the API? A script needs an API key in the environment, and the skill route needs none
+
+### Ideas, not yet plans
+
+- Derive the score pad inputs from the teach's scoring beat, so the teach and the pad cannot disagree. Probably the reverse is easier: render the teach's scoring summary from the scoring block
+- Show a live running tally during play for games where public scores help, which the Looot entry already suggested as a variant
+- A "why did I lose" view that compares each player's category breakdown against the winner's
+- Use tier 1 results to write the "what a choice pays off" signposts in each teach, grounded in numbers instead of intuition
+- See inspiration from https://www.youtube.com/@PerfectPlaySim
+
+### Constraints
+
+- Do not stage, commit, or push. Kyle handles version control
+- Keep the predicate and scoring languages dumb, per `docs/interactive-delivery.md`
+- Mark every AI-derived rule that was not checked against a rulebook example as `⟨check rulebook⟩` until Kyle or a worked example confirms it
+
+## 2026-12-26: Harmonies teach, write-teach skill, Moon Colony Bloodbath
+
+### State
+
+- `.claude/skills/write-teach/SKILL.md` is written. It sits after `find-teach-sources`, reads `docs/teach-format.md` and `research/06-evaluation.md`, and ends with 8 Likert items (1 to 5, any item below 4 is a fix). Items 1 to 4 go to a cold reader, items 5 to 8 to the teacher after one real teach
+- `teaches/moon-colony-bloodbath/` holds a two-page teach and `sources.md`, committed in `e43fed4`. It was made with the skill. The rendered pages were not viewed, only checked for page count, spelling, and a clean build. The Likert scores in `sources.md` are blank
+- `teaches/harmonies/` holds `diagrams.typ` and three spikes under `spikes/` (A turn-first, B terrain-by-terrain, C aid-first). All compile. Only B page 1 was ever viewed. `teaches/harmonies/harmonies.typ` does not exist yet
+- Kyle asked to be asked about the spikes later. Do not promote or pick one without asking
+
+### Decisions already made
+
+- Harmonies scope is the base game, with Crescendo and Pulse as keyed patches, plus a solo section for Kyle. Marked `⟨check rulebook⟩` where no solo rule was found for the expansions
+- Diagrams: the fewest that make stack legality, the building rule, and the river rule clear
+- Token count: 5 Central spaces of 3 tokens each for 2 to 4 players, 3 spaces solo. The Central board refills at the end of the turn. No special callout in the teach
+- Add a turn reference that marks required versus optional steps: take 3 tokens from one space and place them (required), take one animal card (optional), place cubes any time including between token placements (optional), refill (end of turn)
+- Harmonies end: the pouch cannot refill the Central board, or a player ends a turn with 2 or fewer empty spaces. Finish the round. Tie-break is most cubes placed, then shared
+
+### Next steps, in priority order
+
+1. Ask Kyle which Harmonies spike to promote (A, B, or C), or whether to merge parts. Use the question tool and show page 1 of each rendered
+1. Write `teaches/harmonies/harmonies.typ` from the chosen spike using the `write-teach` order: goal and keystone, the turn with a one-line payoff per terrain, the coached first turn, strategy, then the back. Include the required versus optional turn reference. Put solo, Crescendo, and Pulse in keyed patches
+1. Write `teaches/harmonies/sources.md` with the official Libellud rulebook as the anchor and the five videos as order-and-example sources only
+1. View the rendered Moon Colony Bloodbath pages and fix layout problems. Then ask Kyle to teach from it and score the 8 Likert items in `sources.md`. Treat any item below 4 as a fix, and feed the pattern back into `write-teach`
+1. Close the Moon Colony Bloodbath gaps marked on the sheet: publisher, player count, people lost per Event, and solo scoring past the Instruction Manual. The per-Event numbers need the printed cards or the manual's images
+1. Retry the kovray 5-minute Harmonies transcript ([9KnVmcKEg7I](https://www.youtube.com/watch?v=9KnVmcKEg7I)). yt-dlp got HTTP 429 twice. Try later, or use Chrome's "Show transcript" on the video page
+1. Optional depth on Harmonies house rules. Read the unread BGG threads [3495230](https://boardgamegeek.com/thread/3495230), [3386224](https://boardgamegeek.com/thread/3386224), and [3700517](https://boardgamegeek.com/thread/3700517), and Reddit, through Chrome. `get_page_text` returns only the first post of a thread, so scroll or read the replies separately
+
+### Harmonies video comparison (for the skill and for later teaches)
+
+- All five teach scoring last and push variants to the end. Stack legality is the part that gets a table or diagram
+- Boardgame Ninja ([giqgxWiT0vs](https://www.youtube.com/watch?v=giqgxWiT0vs), 4 min) gives goal first, then one payoff line per terrain while teaching the turn. It is the leanest
+- Meeple University ([nSiSpy3NEn8](https://www.youtube.com/watch?v=nSiSpy3NEn8), 10 min) gives the turn summary before the detail and a table of the 8 legal stacks
+- Watch It Played ([NlygiFc_xNY](https://www.youtube.com/watch?v=NlygiFc_xNY), 22 min) separates mandatory from optional most clearly, gives many worked cube examples, and is the only one to note you can place cubes between token placements
+- The original video ([F5DKzxR_fyI](https://www.youtube.com/watch?v=F5DKzxR_fyI)) says the refill happens at the start of the turn. The rulebook says the end. Its scoring text is muddled
+- Only Watch It Played and Meeple University cover the tie-break
+
+### Harmonies house rules and variants (nothing established)
+
+- No tested competitive variant exists. BGG consensus is that competition is reading which colours opponents need and taking cards that avoid them
+- BGG [3600164](https://boardgamegeek.com/thread/3600164), unofficial expansion idea: shared "decay" animal cards any player can score, with the first to finish placing a red cube that kills the token. Unplaytested
+- Skip the animal card, discard one from the row instead (solo already works this way). Reported as a house rule for more card cycling
+- BGG 3495230: remove one unwanted token after completing a card. Replies were mixed
+- BGG 3386224: teams for more than four players, or co-op
+- BGG [3430384](https://boardgamegeek.com/thread/3430384): recommends Isle of Skye and Azul for more interaction
+- Ignore BGG thread 2711752. It is not about Harmonies
+
+### Moon Colony Bloodbath facts used
+
+Source is the online manual at https://mcb.games.dev/manual/en (the publisher is unconfirmed). There are no player turns. Each Progress card is resolved by everyone at once. Hunger is the keystone: lose food equal to your Building count as one loss, and each unfed Building costs 1 person. Search summaries disagreed on Build (one card or more) and the end condition, so the teach follows the manual.
+
+### Constraints and gotchas
+
+- Kyle commits. Do not push. Commit incrementally only when asked, with a Conventional Commits subject and no attribution
+- Run `mise run format`, `mise run spell`, and `mise run build` before a commit. `scripts/build.sh` globs `teaches/*/*.typ`, so files under `spikes/` are not built
+- Prose follows Kyle's voice: no em or en dashes, no "not X but Y", no semicolons joining clauses, no trailing period on bullets, Oxford comma
+- Never write notes to the scratchpad. The Harmonies and Moon Colony Bloodbath intermediates there are disposable
+- Check `git status` before relying on this entry. `HANDOFF.md` and the skill were staged by Kyle at the time of writing
