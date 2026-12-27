@@ -8,5 +8,6 @@ The evidence base for designing, evaluating, and improving Teaches. Chapters are
 1. [Video teaches](04-video-teaches.md): Watch It Played's rulebook-to-script rewrite, the other formats' tricks, video vs print vs live, and what survives translation
 1. [Interactive teaching](05-interactive-rolling-ttrpg.md): the John Company rolling teach, Jaws of the Lion's tutorial campaign and its late-joiner gap, the TTRPG pattern, and other attested methods
 1. [Synthesis and evaluation](06-evaluation.md): the best teaches by category, teach vs scripted round resolved, a 12-point rubric, the post-teach improvement loop, and open design space
+1. [Visuals and fan improvements](07-visuals-and-fan-improvements.md): learn/reference splits, pointing at components, Moon Colony Bloodbath's browser manual, fan lookup tools, theme and strategy presentation, and template changes
 
 Sourcing notes: BGG pages block automated fetching, so BGG-sourced details rest on search snippets and one browser-verified thread; they're marked in context where second-hand. Two techniques often mentioned in conversation ("open hands first round," "play the first round wrong on purpose") have no citable writeup found and are flagged as folklore.
