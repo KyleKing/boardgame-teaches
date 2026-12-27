@@ -5,9 +5,16 @@
 
 #import "teach.typ": *
 
-#let markup-scope = (gap: gap, official: official, fanmade: fanmade)
+#let markup-scope = (
+  gap: gap,
+  official: official,
+  fanmade: fanmade,
+  housemade: housemade,
+)
 
-#let md(s) = if s == none { none } else {
+#let md(s) = if s == none {
+  none
+} else {
   eval(s, mode: "markup", scope: markup-scope)
 }
 
@@ -19,9 +26,32 @@
   ids.map(id => module-by-id(data, id).name).join(" + ")
 )
 
-#let group-provenance(data, ids) = if ids.any(id => (
-  module-by-id(data, id).provenance == "fan"
-)) { fanmade } else { official }
+// The least official module in a stack labels the whole stack. An unknown value
+// stops the build, so a typo can't print as official.
+#let group-provenance(data, ids) = {
+  let found = ids.map(id => module-by-id(data, id).provenance)
+  for p in found {
+    assert(p in ("official", "fan", "house"), message: "provenance: " + p)
+  }
+  if "house" in found {
+    housemade
+  } else if "fan" in found {
+    fanmade
+  } else {
+    official
+  }
+}
+
+// House rules carry a status: trial, adopted, or retired. Others have none.
+#let group-status(data, ids) = {
+  let found = ids
+    .map(id => module-by-id(data, id).at("status", default: none))
+    .filter(s => s != none)
+  for s in found {
+    assert(s in ("trial", "adopted", "retired"), message: "status: " + s)
+  }
+  if "retired" in found { "retired" } else if "trial" in found { "trial" }
+}
 
 #let matches(when, config) = {
   if when == none { return true }
@@ -61,15 +91,25 @@
 #let render-child(c) = {
   let body = md(c.at("body", default: none))
   let kind = c.at("kind", default: "note")
-  if kind == "say" { say(body) } else if kind == "do" { do(body) } else if (
+  if kind == "say" {
+    say(body)
+  } else if kind == "do" {
+    do(body)
+  } else if (
     kind == "branch"
-  ) { branch(c.label, body) } else if kind == "strategy" {
+  ) {
+    branch(c.label, body)
+  } else if kind == "strategy" {
     strategy(body)
   } else if (
     kind == "rule"
-  ) { rule(md(c.lead), body) } else if kind == "exception" {
+  ) {
+    rule(md(c.lead), body)
+  } else if kind == "exception" {
     exception(md(c.trigger), md(c.ruling))
-  } else { block(above: 4pt, below: 4pt, body) }
+  } else {
+    block(above: 4pt, below: 4pt, body)
+  }
 }
 
 #let render-beat(b, config) = beat(md(b.title), key: b.key, {
@@ -141,6 +181,12 @@
   let problems = ()
   for id in config.modules {
     let m = module-by-id(data, id)
+    if m != none and m.at("status", default: none) in ("trial", "retired") {
+      problems.push[#m.name is a house rule marked #m.status.]
+    }
+  }
+  for id in config.modules {
+    let m = module-by-id(data, id)
     if m == none {
       problems.push[Unknown module `#id`.]
     } else if config.players not in m.players {
@@ -181,9 +227,15 @@
   }
 }
 
-#let patch-key(p) = if p.op == "insert" { "+" + p.key } else if (
+#let patch-key(p) = if p.op == "insert" {
+  "+" + p.key
+} else if (
   p.op == "replace"
-) { "=" + p.target } else { "~" + p.target }
+) {
+  "=" + p.target
+} else {
+  "~" + p.target
+}
 
 #let render-paper(data) = {
   let blocks = data.blocks
@@ -195,10 +247,17 @@
   let groups = ()
   for p in blocks.filter(b => b.kind == "patch") {
     let ids = group-ids(p)
-    if ids not in groups { groups.push(ids) }
+    if ids not in groups and group-status(data, ids) != "retired" {
+      groups.push(ids)
+    }
   }
   for ids in groups {
-    section[#group-provenance(data, ids) #group-label(data, ids)]
+    let status = group-status(data, ids)
+    section[
+      #group-provenance(data, ids)
+      #group-label(data, ids)
+      #if status != none [(#status)]
+    ]
     for p in blocks.filter(b => b.kind == "patch" and group-ids(b) == ids) {
       let title = p.at("title", default: none)
       patch(patch-key(p), {
@@ -240,7 +299,9 @@
 }
 
 #let sheet-for(data, config) = teach-sheet.with(
-  title: if config == none { data.title + " expansion patches" } else {
+  title: if config == none {
+    data.title + " expansion patches"
+  } else {
     data.title
   },
   meta: if config == none { data.meta } else { config-meta(data, config) },
@@ -248,7 +309,9 @@
 )
 
 #let render(data, config) = {
-  if config == none { render-paper(data) } else {
+  if config == none {
+    render-paper(data)
+  } else {
     render-resolved(data, config)
   }
   if "caveat" in data {

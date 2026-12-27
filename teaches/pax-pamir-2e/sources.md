@@ -33,6 +33,17 @@ Raw excerpts and transcripts: `research/cache/pax-pamir-2e/`.
 
 **Claims fixed against S1.** The teach said economic stars made rupees untaxable, which overstated the shelter. It said to resolve one check when two meet, and omitted that both are discarded.
 
+**Second pass, 2026-12-27, all against S1.** `research/09-decisions-and-guided-goals.md` has the wording behind each.
+
+- A failed check counts every cylinder in play, which means every one off a player board, so spies and gifts count (S1 p. 15). The teach said cylinders on the map. This one changes strategy
+- A market card costs one rupee per card to its left, so the leftmost is free and the last costs 5 (S1 p. 10). The teach said its column number
+- Only political cards are tied to tribes by Overthrow (S1 p. 8). Sheet 2 said all cards
+- Turn 1 is not forced. Buying twice is legal, and a new card in the favoured suit can act as a bonus action
+- Tied places are added, divided, and rounded down, for cylinders as well as influence
+- Declining a bribe cancels the play and does not use the action, going by the rulebook's example (S1 p. 11)
+
+**Goal cards.** `goal-cards.typ` prints the six optional cards from `research/09-decisions-and-guided-goals.md`. They are ours, untested, and marked as a house rule on the sheet.
+
 **Unverified.** Whether a Dominance Check in the leftmost column fires on cleanup discard rests on S1 p. 9 wording ("triggered during cleanup") and S4. The card face was not read.
 
 ## Unread

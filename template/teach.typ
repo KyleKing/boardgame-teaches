@@ -22,7 +22,9 @@
   )
   set text(font: "Libertinus Serif", size: 9.5pt)
   set par(justify: false, leading: 0.55em)
-  set table(stroke: (x, y) => if y == 0 { (bottom: hairline) } else {
+  set table(stroke: (x, y) => if y == 0 {
+    (bottom: hairline)
+  } else {
     (top: 0pt)
   })
 
@@ -50,7 +52,7 @@
 // identifiers that expansion patches key against.
 #let beat(title, body, key: none) = {
   if key == none { beat-counter.step() }
-  block(above: 10pt, below: 4pt, {
+  block(above: 10pt, below: 4pt, sticky: true, {
     let label = if key == none { context beat-counter.display() } else { key }
     text(weight: "bold", size: 10.5pt)[#label ▸ #title]
   })
@@ -90,6 +92,7 @@
 
 // Labeled strategy signpost: payoff structure, never prescribed moves.
 #let strategy(body) = block(
+  breakable: false,
   above: 8pt,
   below: 8pt,
   inset: 8pt,
@@ -118,9 +121,10 @@
 // Provenance: a table deserves to know what's official.
 #let official = [◆ official]
 #let fanmade = [◇ fan-made]
+#let housemade = [° house rule]
 
 #let section(title) = {
-  block(above: 12pt, below: 4pt, {
+  block(above: 12pt, below: 4pt, sticky: true, {
     text(weight: "bold", size: 11pt, title)
     v(2pt)
     line(length: 100%, stroke: hairline)

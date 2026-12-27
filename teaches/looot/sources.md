@@ -16,7 +16,7 @@ Raw excerpts: `research/cache/looot/`.
 
 ## House rules and common confusions
 
-No house rule, variant, or errata was found in reviews, search results, or the publisher page. The teach therefore carries no `°` marker. Reddit returned a network block, and BGG returned only titles.
+No house rule, variant, or errata was found in reviews, search results, or the publisher page. The back has a `°` section of rulings this group adopted on 2026-12-27, listed below. Reddit returned a network block, and BGG returned only titles.
 
 **Common confusions**
 
@@ -28,10 +28,25 @@ No house rule, variant, or errata was found in reviews, search results, or the p
 - A resource next to several Longships counts for all of them (S1 tip, S7 BGA snippet). Already in the exceptions.
 - Setup errors are the usual first-play mistake (S5). The setup beat already lists each step.
 
+**Adopted rulings, ours and not official**
+
+Checked against the English rules at https://export.gigamic.com/wp-content/uploads/2024/01/GIGAMIC_LOOOT_RULES.pdf, which leave these open.
+
+- A Watchtower with no tiles left still links two others, and you take whatever tiles remain
+- Connecting a third Watchtower gives 2 tiles. A literal reading allows 3, and the Ragnar example shows 2
+- A to C through a Watchtower needs its own path of Vikings
+- An exhausted capture still counts as a partner for later captures
+- One placement with several captures resolves Houses, then Watchtowers, then Castles
+- One Viking may count toward chains for two Castles. The Hilda example suggests it
+
+**Scoring variants, untested ideas.** Score one category at a time with a running tally, soften the -5 per unfilled Longship, value leftover Axes, or add majority bonuses or a secret goal.
+
+Do not cite BGA bug 75126. It was never read and may be about another game.
+
 **Unverified in the teach**
 
 - Placement next to Longships means the Ocean board Longships. S1 says only "a Longship". S3 and S4 read it as the Ocean board, and that is the only place Longships sit on the shared map.
 - Trophy values 3, 6, 10, 15, 21 for 2 to 6 Axes. S1 prints them as images. The 4 Axes for 10 points example matches, and the retailer description matches the range.
-- A to C through a watchtower stays a `#gap`.
+- Whether a Shield's second Viking triggers its own capture check. Marked `#gap`.
 
 Unread: BGG game page 410991 and its forum (rules thread "How many towers do I get?", "Some general questions after reading the rules", review thread 3315692), the BGA rules page, the Meeple University how-to-play video, punchboard.co.uk and tabletopgamesblog reviews.

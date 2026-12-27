@@ -52,3 +52,18 @@ Common confusions
 - End scoring is long, so errors creep in (S21). No teach change
 
 Unread BGG pages for the main session: the S12 and S15 threads, plus any rules-question thread for the shrub Dormouse ruling (S20).
+
+## All expansions and card removal (2026-12-27)
+
+| id  | URL                                                                                                                | type                             | supported                                       | trust    |
+| --- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------- | ----------------------------------------------- | -------- |
+| S23 | https://www.lookout-spiele.de/upload/en_forrestshuffle.html_Forest_Shuffle_175_Appendix_EN_WEB_260518.pdf          | card appendix (260518)           | copies of every card in every set, card scoring | official |
+| S24 | https://www.lookout-spiele.de/upload/en_forrestshuffle.html_Mischwald_Draft_EN.pdf                                  | variant sheet (Draft mode, 2024) | draft steps and its own removal table           | official |
+
+Card counts and odds in `all-expansions.typ` are computed from S23 by `scripts/odds.mjs`. Deck sizes without winter cards: base 158, Alpine 36, Woodland Edge 36, new and rare 15.
+
+**What is ours.** Every trim on that sheet is our proposal, marked `°`, and untested. The only claim behind the deer trim is arithmetic: it matches the number of deer and wolves expected with both expansions. It does not show that the game is then balanced.
+
+**Gaps**
+
+- S24 gives one column for "with expansion". It does not cover two expansions or the new and rare cards, or say whether the 10 unseen cards are extra

@@ -18,7 +18,7 @@
 
 #section[Short answer]
 
-No official list of cards to remove for balance exists. The only official removal is the player-count table at setup. The publisher said on the BGA forum that the game is fine and needs no fix (S7), and that physical players may choose how many cards to keep with the expansions (S8). Every deer, wolf, fern, beech, or butterfly fix below is fan material, and none was tested beyond anecdote. I found no house rule for ferns or beech.
+No official list of named cards to remove for balance exists. There are two official removals, and both take cards out unseen or by player choice: the player-count table at setup, and the publisher's Draft mode (S24). The publisher said on the BGA forum that the game is fine and needs no fix (S7), and that physical players may choose how many cards to keep with the expansions (S8). Every deer, wolf, fern, beech, or butterfly fix below is fan material, and none was tested beyond anecdote. I found no house rule for ferns or beech. For play with every expansion, see `all-expansions.typ`, which works out how far mixing already thins the deer.
 
 #section[#official What the publisher says and prints]
 
@@ -150,10 +150,10 @@ Reported strength: deer, wolves, and lynxes track victory share at 2P (S7, wodan
 )
 
 #proposal(
-  [Draft mode],
+  [Homemade drafts],
   [S11, Name_Taken],
   [no detail],
-  [Not read in depth.],
+  [The publisher now prints a Draft mode (S24), so start there.],
 )
 
 #section[#fanmade Goal and bonus cards, 2 players]

@@ -46,6 +46,10 @@
   Houses are the reliable engine (bare adjacency, no chains). Watchtowers need you to scout which pairs are reachable. Axes score nothing on their own; they're trophy currency and construction material, the most misvalued tile in the box. And spend your Shields: dying with them unused is the most common first-game mistake.
 ]
 
+#section[Scoring recap]
+
+(base + your bonuses for the type) × quantity, summed over types, plus completed construction sites and your trophy, minus 5 per unfilled Longship. Base values: wood 1, sheep 1, gold 2, house 1, watchtower 2, castle 4.
+
 #new-sheet[Back · rules first, then the genuine exceptions]
 
 #section[These answer most questions]
@@ -72,8 +76,6 @@
 
 #exception[Same watchtower again][only by connecting it to a different watchtower; a second route between the same pair pays nothing]
 
-#exception[Chain runs A → B → C through watchtower B][scores pairs A–B and B–C. A tower is an endpoint, not a link, so A–C needs its own all-Viking path #gap[ruling not stated]]
-
 #exception[Viking on a building hex, even with its stack empty][never. Placements are resource hexes only (implied, not stated outright)]
 
 #exception[Second and third castle tiles][each needs a longer chain (8, then 12), not a repeat of the same chain]
@@ -86,6 +88,12 @@
 
 #exception[Tie at game end][highest-value Trophy wins; no trophy on either side is a shared victory]
 
-#section[Scoring recap]
+#section[#housemade Our rulings, where the rulebook is silent]
 
-(base + your bonuses for the type) × quantity, summed over types, plus completed construction sites and your trophy, minus 5 per unfilled Longship. Base values: wood 1, sheep 1, gold 2, house 1, watchtower 2, castle 4.
+#exception[Connecting a third watchtower][2 tiles, one each for the new tower and the one it linked to]
+#exception[Chain runs A → B → C through watchtower B][scores A–B and B–C. A–C needs its own all-Viking path]
+#exception[Empty watchtower][still links two others. Take whatever tiles remain]
+#exception[Capture that paid nothing, stack empty][still counts as a partner later]
+#exception[Several buildings from one placement][Houses, then Watchtowers, then Castles]
+#exception[One Viking in reach of two castles][may count toward a chain for each]
+#exception[A Shield's second Viking][#gap[whether it checks for captures separately]]

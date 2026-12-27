@@ -24,7 +24,7 @@
   #do[Everyone takes a real turn here. Purchase, then play.]
 
   - Two rows, six columns, filled leftmost column first. Leftmost column is free
-  - Cost = column number, paid as one rupee onto each card to its left in the same row
+  - Cost = one rupee for each card to its left in the same row, placed on those cards. So 0, 1, 2, 3, 4, then 5
   - You collect any rupees already sitting on the card you take
   - Playing a card puts it in your court at either edge, and its impact icons fire immediately
   - Everyone starts with 4 rupees; the favoured suit starts on Political
@@ -53,7 +53,7 @@
 
   If a coalition dominates: only players loyal to it score, 5 / 3 / 1 by influence (1 + patriots + gifts + prizes). Then every block comes off the map.
 
-  If none dominates: everyone scores by cylinders on the board, 3 for most, 1 for second. Blocks stay.
+  If none dominates: everyone scores by cylinders in play, 3 for most, 1 for second. In play means off your player board, so tribes, spies, and gifts all count. Blocks stay.
 
   #say[So before you spend anything, look at the map and ask which of those two is coming. They reward opposite things. People lose this game buying influence for a check that never succeeds.]
 ]
@@ -61,11 +61,11 @@
 #strategy[
   This back page is coaching, which is normally bad practice. It's a labeled exception because Pax Pamir's opening is genuinely non-obvious and three wasted turns is a lost game.
 
-  Turn 1 is forced, and that's fine: four rupees, empty court, no card actions available. Everyone's first turn is buy a card, then play it. What to want in that card, in order: an action you'll reuse (Build, Tax, or Gift; a one-time impact icon is a bad first pick), Political suit or political stars (favoured right now, and stars raise your court cap), and a region you're willing to commit to.
+  Turn 1 has few options, and that's fine: four rupees and an empty court. The usual first turn is buy a card, then play it. Buying two is legal, and a card you just played in the favoured suit can act at once for free. What to want in that card, in order: an action you'll reuse (Build, Tax, or Gift; a one-time impact icon is a bad first pick), Political suit or political stars (favoured right now, and stars raise your court cap), and a region you're willing to commit to.
 
   Turns 2 and 3: keep building the court. A two-card court has almost no options, and options are the position. Resist the map until three or four cards are down.
 
-  Three traps: don't lock loyalty early (free now, expensive later). Don't hoard rupees without economic stars, unprotected money gets taxed. The scales icon hands you 2 rupees and marks the card Leveraged: discarding it later costs 2 rupees back, or a card per rupee you can't pay.
+  Three traps: don't invest in a loyalty early (switching is free now, expensive once you hold gifts, prizes, or patriots). Don't hoard rupees without economic stars, unprotected money gets taxed. The scales icon hands you 2 rupees and marks the card Leveraged: discarding it later costs 2 rupees back, or a card per rupee you can't pay.
 ]
 
 #new-sheet[Sheet 2 · arbitration · rules first, then exceptions by phase]
@@ -82,7 +82,7 @@
 
 #rule[Playing a patriot of another coalition switches your loyalty][whether you meant it or not.]
 
-#rule[Tribes and cards of a region live or die together.][Lose the last of either and you lose the other.]
+#rule[Tribes and _political_ cards of a region live or die together.][Lose the last of either and you lose the other. Cards of other suits are safe.]
 
 #rule[A successful check wipes the map.][Everything built in blocks is gone; influence survives.]
 
@@ -91,7 +91,7 @@
 #exception[Market can't absorb the rupees you owe][excess leaves the game]
 #exception[Event card reaches the leftmost column][discarded in cleanup, its top effect hits everyone; the bottom effect fires only if someone buys it]
 #exception[Rupees on a discarded event][stay in position and transfer to whatever card slides in]
-#exception[Playing a card from a region another player rules][bribe the ruler one rupee per tribe they have there (waivable). Unpaid, the play doesn't happen]
+#exception[Playing a card from a region another player rules][bribe the ruler one rupee per tribe they have there (waivable). Decline and no action is spent]
 #exception[Two Check cards in the market at once][resolve one check immediately, then discard both. If one was the fourth, it counts as the final check]
 
 #section[Card actions]
@@ -108,7 +108,7 @@
 
 #section[Scoring]
 
-#exception[Influence ties][add the contested places together and divide]
+#exception[Ties, influence or cylinders][share the points for those places, rounding down]
 #exception[Final check doubles. Final tiebreak][most military stars, then most rupees]
 
 #new-sheet[Sheet 3 · player reference · print one per player]
@@ -132,7 +132,7 @@ Favoured-suit actions are *free*. One action per card per turn.
 
 #section[Costs]
 
-Card = its column number · Build = 2 rupees per unit · Gifts = 2 / 4 / 6
+Card = 1 rupee per card to its left · Build = 2 rupees per unit · Gifts = 2 / 4 / 6
 
 #section[Influence]
 
@@ -142,6 +142,6 @@ Card = its column number · Build = 2 rupees per unit · Gifts = 2 / 4 / 6
 
 One coalition 4+ blocks ahead → loyal players score 5 / 3 / 1 by influence → all blocks come off the map.
 
-Nobody 4+ ahead → everyone scores by cylinders on the map, 3 / 1 → blocks stay.
+Nobody 4+ ahead → everyone scores by cylinders in play (tribes, spies, gifts), 3 / 1 → blocks stay.
 
 Fourth check is the last, and it doubles.

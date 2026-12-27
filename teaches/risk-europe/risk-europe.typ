@@ -12,8 +12,7 @@
   You're medieval monarchs. Crowns win the game: you get them by holding cities, taking other people's cities, or buying them outright.
 
   #branch[4P][#say[Hold seven crowns at the end of any round and you win.]]
-  #branch[3P][#say[Hold eight crowns at the end of any round and you win.] A mercenary army fills the fourth seat and cannot win.]
-  #branch[2P][Two-player uses two mercenary armies and a ten-crown target. Read the rulebook's Mercenaries section before setup.]
+  #branch[2–3P][Mercenary armies fill the empty seats, and the target is 8 crowns for three players or 10 for two. Use the setup on the patch sheet.]
 ]
 
 #beat[Bid, then place kingdoms][
@@ -49,7 +48,7 @@
 
   Pairings, and what they pay for: *Tax → Spend* is the economy round and the default opener. *Spend → Expand* buys the stack and pushes it out. *Expand → Expand* grabs land fast but you fight next round broke. *Expand → Manoeuvre* attacks, then reinforces the dispute before it resolves (you can manoeuvre into a dispute, never out). *Manoeuvre → Expand* consolidates a big stack, then hits with all of it.
 
-  First-round priorities: an unclaimed adjacent city is a free crown plus its tax value and will not be there on round three. Footmen are the dice engine at cost 1; new players overbuy specialists. A castle (12) on a border can't be attacked without a Siege Weapon (10), the strongest defence in the game and the purchase first-timers skip. Crown cards (10) are a crown with no fighting, one per round, only eight in the game. Siege Weapons are a mid-game key, not an opener.
+  First-round priorities: an unclaimed adjacent city is a free crown plus its tax value and will not be there on round three. Footmen are the bulk of every army at cost 1, but a mixed stack beats a plain one: 12 silver of footmen beats 10 defenders 72% of the time, and 6 footmen with 3 archers does it 90% of the time. Specialists alone do worse, because nothing cheap dies first. A castle (12) on a border can't be attacked without a Siege Weapon (10), the strongest defence in the game and the purchase first-timers skip. Crown cards (10) are a crown with no fighting, one per round, only eight in the game. Siege Weapons are a mid-game key, not an opener.
 
   Costs: Footman 1 · Archer 2 · Cavalry 3 · Siege Weapon 10 · Castle 12 · Crown Card 10
 ]

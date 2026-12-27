@@ -64,6 +64,13 @@ The working principles:
 - `research/` holds the numbered research chapters behind the format:
   pedagogy, script styles, history, video teaches, interactive teaching, and
   the evaluation rubric
+- `docs/proposals.md` ranks the interactive ideas to try next, and
+  `prototypes/teach-lab.html` is a working demo of the first four.
+  Its rules are tested with `node prototypes/teach-lab.test.mjs`
+- `scripts/odds.mjs` computes the odds and card counts printed on the Risk:
+  Europe and Forest Shuffle sheets
+- `docs/scans-needed.md` lists the photos and pages the sheets still need
+- `HANDOFF.md` lists open questions and next steps
 - Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run export` copies them to iCloud Drive for Preview on the iPad
 
 Typst is the authoring format because the content types carry semantics that
@@ -82,15 +89,28 @@ mise run spell            # typos
 
 ## Games
 
-| Game           | Status                                                      |
-| -------------- | ----------------------------------------------------------- |
-| Decrypto       | final, ready for a table test                               |
-| Long Shot      | draft, needs the odds column and bet cap from the rulebook  |
-| Looot          | final, watchtower chaining through a tower is unconfirmed   |
-| Pax Pamir 2e   | final, three sheets                                         |
-| Risk Europe    | final, needs the 3-player crown target from the rulebook    |
-| Wavelength     | final, ready for a table test                               |
-| 7 Wonders Duel | patch keying final, line items unverified against my copies |
+| Game                  | Status                                                           |
+| --------------------- | ---------------------------------------------------------------- |
+| 7 Wonders Duel        | final, Agora and Pantheon not checked against my copies          |
+| Bullet                | draft, gaps in the smaller sets                                  |
+| Cavern Shuffle        | draft, final difficulty unconfirmed                              |
+| Clank!                | new, Master Thief Edition with Wandering Monsters                |
+| Deception             | ready for a table test                                           |
+| Decrypto              | final, ready for a table test                                    |
+| Fantasy Realms        | new, Deluxe Edition with every module                            |
+| Forest Shuffle        | ready for a table test, with a sheet for playing every expansion |
+| Gather Your Party     | ready for a table test                                           |
+| Long Shot             | draft, needs the odds column from the player board               |
+| Looot                 | final, our own rulings marked °                                  |
+| Moon Colony Bloodbath | draft, gaps marked on the sheet                                  |
+| Pax Pamir 2e          | corrected against the rulebook, with optional goal cards         |
+| Risk: Europe          | final, with 2 and 3 player setup and battle odds                 |
+| Set a Watch           | ready for a table test                                           |
+| Sky Team              | new, with every module and Turbulence                            |
+| Take Time             | draft, Mirage rules unread                                       |
+| Unstoppable           | new, Harbinger only                                              |
+| Veiled Fate           | draft, card costs unconfirmed                                    |
+| Wavelength            | final, ready for a table test                                    |
 
 The original drafts are archived in `exports/`, from
 [this design session](https://claude.ai/chat/2e675106-c0ba-4515-a109-102028308202)
