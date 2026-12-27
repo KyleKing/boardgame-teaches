@@ -1,6 +1,6 @@
 # Proposals to try
 
-What the research in chapters 7 to 10 suggests building, in the order worth
+What the research in chapters 8 to 11 suggests building, in the order worth
 trying.
 None of it has been used at a table yet.
 `prototypes/teach-lab.html` is a working demo of the first four.
@@ -46,7 +46,7 @@ Try them face up as well as hidden, and prefer face up if the two tie.
 ## What each game should record
 
 Everything lives in the existing `<game>.toml`.
-Chapter 9 has the fields and examples.
+Chapter 10 has the fields and examples.
 
 - **Rulings:** the question, our answer, who said it, the date, and the previous
   answer if it changed.
@@ -91,7 +91,7 @@ Detecting a five-point change takes roughly 1,570 games per version.
 
 ## Before building further
 
-- **Correct the Pax Pamir sheet.** Chapter 8 lists nine errors, each with the
+- **Correct the Pax Pamir sheet.** Chapter 9 lists nine errors, each with the
   rulebook wording.
   The one that changes strategy: a failed check counts every cylinder off the
   player board, so spies and gifts count, not only tribes on the map

@@ -67,7 +67,7 @@ The working principles:
 - `docs/proposals.md` ranks the interactive ideas to try next, and
   `prototypes/teach-lab.html` is a working demo of the first four.
   Its rules are tested with `node prototypes/teach-lab.test.mjs`
-- Generated PDFs land in `out/` and stay untracked
+- Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run export` copies them to iCloud Drive for Preview on the iPad
 
 Typst is the authoring format because the content types carry semantics that
 plain markdown can't hold.
@@ -76,7 +76,8 @@ booklet.
 Tooling runs through mise and hk (`hk install --mise` once per clone):
 
 ```sh
-mise run build            # compile every game to out/
+mise run build            # PDF for every game
+mise run export           # copy PDFs to iCloud Drive for Files and Preview
 mise run watch wavelength # recompile one game on save
 mise run format           # typstyle + mdformat + taplo
 mise run spell            # typos

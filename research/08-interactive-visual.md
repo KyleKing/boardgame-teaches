@@ -1,4 +1,4 @@
-# 7 · Interactive and visual explainers
+# 8 · Interactive and visual explainers
 
 What a screen can teach that a sheet, a video, or a rulebook can't. The short answer: interactivity is worth building when it makes someone commit to a decision and then shows the consequence. Tapping to see more is worth almost nothing.
 

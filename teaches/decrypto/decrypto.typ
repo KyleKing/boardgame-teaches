@@ -26,7 +26,7 @@
 ]
 
 #beat[Play round one exposed][
-  #do[Encryptor draws a code card. Start the sand timer on the encryptor, never the guessers.]
+  #do[Encryptor draws a code card. Whoever finishes writing first flips the sand timer. The other encryptor must finish before it runs out, never the guessers.]
 
   Draw a code, three digits. Write one clue per digit, in that order, read all three aloud. Everyone guessing writes their numbers privately first, then agrees as a team.#houserule[Private-first guessing is a house convention: it stops the loudest player steering the team into a wrong answer.] Encryptor rotates every round.
 
@@ -63,21 +63,21 @@ The pattern to name out loud: the _second_ clue you give for a number is the dan
 
 #rule[Intercepting is free.][A wrong intercept costs the interceptor nothing, every round, forever.]
 
-#rule[Clues describe meaning, never spelling.][No letter counts, no positions, no rhymes.]
+#rule[Clues describe meaning, never spelling.][No letter counts, no positions, no rhymes, no translations. Clues must be public knowledge, and anyone can ask you to spell one out.]
 
 #rule[The keyword is never a clue,][in any form or part.]
 
-#rule[Every round needs new clues.][No reuse, ever.]
+#rule[Every round needs new clues.][No reuse, ever. Codes can repeat, because code cards are reshuffled each round.]
 
 #section[Genuine exceptions, all endgame only]
 
 #exception[Both conditions at once][a team can hit two intercepts and two miscommunications in the same round. Tiebreak]
 
-#exception[Both teams win at once][tiebreak]
+#exception[Both teams hit the same limit in one round][two intercepts or two miscommunications each, tiebreak]
 
 #exception[Tiebreak][intercept +1, miscommunication −1, higher total wins]
 
-#exception[Still tied][each team names the opponents' four words, most correct wins]
+#exception[Still tied][each team names the opponents' four words, most correct wins. Still level, share the win]
 
 #exception[Round 8][the sheet has eight rows and that's the whole game. Nobody has won, go to the tiebreak]
 

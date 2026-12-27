@@ -1,4 +1,4 @@
-# 10 · Digitizing games and simulating house rules
+# 11 · Digitizing games and simulating house rules
 
 How to get from a Teach to a simulator, and what to write down now so the work isn't repeated. Checked December 2026. Claims marked *(snippet)* rest on a search summary, *(inference)* on our own judgment.
 

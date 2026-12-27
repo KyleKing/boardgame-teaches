@@ -27,15 +27,15 @@
 ]
 
 #beat[Capture when someone's placement triggers it][
-  Houses first, they happen naturally: every Viking you place adjacent to a House takes 1 tile from it, from each House it touches. Then introduce the rest as the same idea plus a chain, and chains are your colour only. Two watchtowers connected by your Vikings pay 1 tile each, once per pair. A chain of 4+ with one Viking adjacent to a castle pays a castle tile; 8 in the chain pays a second, 12 a third, and one chain can pay several castles.
+  Houses first, they happen naturally: every Viking you place adjacent to a House takes 1 tile from it, from each House it touches. Then introduce the rest as the same idea plus a chain, and chains are your colour only. Two watchtowers connected by your Vikings pay 1 tile each, once per pair. A chain of 4+ with one Viking adjacent to a castle pays a castle tile; 8 in the chain pays a second, 12 a third, and one chain can pay several castles. One placement can capture several buildings. Four Vikings merely touching a castle pay nothing, they must form a chain.
 ]
 
-#beat[Longships, shields, trophies, at end of turn][
-  All optional, one each per turn: take a Longship (draw a replacement immediately), spend a Shield, claim a Trophy.
+#beat[Longships and trophies at end of turn, shields while placing][
+  All optional. At end of turn, take one Longship (draw a replacement immediately) and claim one Trophy. A taken Longship sits on an empty Fjord space, so it costs room.
 
   #say[A longship is a contract, not a gift. Fill its three resources adjacent to it on your Fjord and it pays a bonus. Leave it unfilled and it's minus five.]
 
-  Shields are three one-shots: place a second Viking, place onto an occupied space, or take 2 resources instead of 1. Trophies cost Axes, are ascending, and are one per player, ever.
+  Shields are three one-shots spent while placing, and you may spend several on one placement: place a second Viking, place onto an occupied space, or take 2 resources instead of 1. A Trophy needs that many Axes on your Fjord, and the Axes stay. Trophies are ascending and one per player, ever.
 ]
 
 #strategy[
@@ -58,7 +58,7 @@
 
 #rule[Buildings are shared stacks.][First come, first served; when one runs out, it's gone.]
 
-#rule[Axes score nothing alone.][Trophy currency and construction material only.]
+#rule[Axes score nothing alone.][Trophy threshold and construction material only, never spent.]
 
 #rule[One trophy per player, per game.][Ascending, so waiting means a worse one or none.]
 

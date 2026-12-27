@@ -1,4 +1,4 @@
-# 9 · Rules over years: rulings, house rules, deltas, and refreshers
+# 10 · Rules over years: rulings, house rules, deltas, and refreshers
 
 A Teach is written once and used for a decade. This chapter covers what gets added to it: answers to questions, rules the table invented, differences from a cousin game, and what a returning group needs. Sources are linked. Claims marked (inference) are mine, and (snippet) means I saw only a search summary, not the page.
 

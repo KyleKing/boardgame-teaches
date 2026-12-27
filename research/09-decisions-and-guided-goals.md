@@ -1,4 +1,4 @@
-# 8 · Early decisions and guided goals
+# 9 · Early decisions and guided goals
 
 How to get new players making real choices early, whether to hand them a private strategy hint, and what that looks like for Pax Pamir 2e. Chapter 1 covers cognitive load and chapter 5 covers rolling teaches; this one is about deciding.
 
