@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Fantasy Realms scorer</title>
+<meta name="claude:search" content="A two-player score sheet and first-game guide for the card game Fantasy Realms, base deck. Tap the cards each player ended with to get both totals, a ring diagram of which cards helped, cleared, or blanked each other, and a line-by-line reason for every card. Wild cards are placed for the best score and can be changed. Burgundy tabletop look with suit-coloured cards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#4a1022;--deep:#320815;--line:#83394e;--ink:#fff5f1;--soft:#f0c3c7;--mint:#7fe6cd;--card:#fff8f4;--cink:#2c0a14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans","Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h1,h2{font-family:"Grenze Gotisch","Iowan Old Style",Palatino,Georgia,serif;font-weight:600}
+h1{font-size:30px}h2{font-size:clamp(32px,5vw,46px)}h3{font-size:21px}p{margin:0;max-width:64ch}
+header,main,footer{padding-inline:max(16px,calc(50vw - 560px))}
+header{background:var(--deep);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:4px 24px;padding-top:12px}
+nav{display:flex;gap:4px}
+nav a{color:var(--soft);text-decoration:none;padding:11px 16px;border-radius:10px 10px 0 0;font-weight:700}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding-block:22px 44px;display:grid;gap:22px}
+footer{background:var(--deep);padding-block:22px;color:var(--soft);font-size:15px}footer a{color:var(--mint)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:1px solid var(--soft);border-radius:10px;min-height:44px;padding:8px 14px;max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--mint)}
+button.go{background:var(--mint);color:#07322a;border-color:var(--mint);font-weight:800}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seat{text-align:start;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--deep);display:grid;gap:6px}
+.seat[aria-pressed=true]{border-color:var(--mint)}
+.seat b{font-size:19px;overflow-wrap:anywhere}.seat strong{font:600 clamp(48px,10vw,76px)/.9 "Grenze Gotisch",Georgia,serif}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#ffffff1c}
+.bar i{display:block}.bar .b{background:#fff5f1}.bar .p{background:var(--mint)}.bar .m{background:repeating-linear-gradient(45deg,#ff8c7a 0 4px,#8c2c33 4px 7px)}
+.key{font-size:15px;color:var(--soft)}.key i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-inline-end:5px}
+.why{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.why{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ring{background:var(--deep);border-radius:16px;padding:6px}.ring svg{display:block;width:100%;max-width:480px;height:auto;margin:auto}
+.ring g[role=button]{cursor:pointer}.ring text{font:700 17px "Alegreya Sans",system-ui,sans-serif;text-anchor:middle}
+.lines{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.lines li{background:var(--card);color:var(--cink);border-radius:10px;padding:9px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;border:3px solid transparent}
+.lines li.on{border-color:var(--mint)}.lines li>b{font-size:18px}.lines .t{font-weight:800;font-size:22px;line-height:1.1;text-align:end}
+.lines div{grid-column:1/-1;font-size:16px;display:flex;gap:8px}.lines div span:first-child{flex:none;width:38px;font-weight:800;text-align:end}
+.lines .neg{color:#a81e2c}.lines .pos{color:#08644f}.lines .off{opacity:.72}.lines .off>b{text-decoration:line-through}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:7px;border:1px solid #0003}
+.picks{display:grid;gap:10px}.suit{display:grid;gap:6px;grid-template-columns:86px 1fr;align-items:start}.suit>span{padding-top:11px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid transparent;border-radius:9px;padding:6px 10px;font-weight:700}
+.chip[aria-pressed=true]{outline:3px solid var(--mint);outline-offset:1px}.chip:disabled{opacity:.33;cursor:not-allowed}
+.choice{background:var(--deep);border-radius:14px;padding:14px;display:grid;gap:10px}.choice label{display:grid;gap:4px;font-weight:700}.choice .g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}select{width:100%}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.step{background:var(--card);color:var(--cink);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.step p{font-size:17px}.act{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline}.act b{font-size:24px;line-height:1.1;color:#8c1732}
+.pile{display:grid;gap:8px}.pile div{display:grid;grid-template-columns:minmax(118px,auto) 1fr;gap:10px;align-items:center}.pips{display:flex;flex-wrap:wrap;gap:4px}
+.pips i{width:16px;height:23px;border-radius:3px;background:var(--mint)}.pips i.n{background:none;border:2px dashed var(--soft)}
+@media(max-width:560px){.suit{grid-template-columns:1fr}.suit>span{padding:0}.pile div{grid-template-columns:1fr;gap:4px}}
+</style></head><body>
+<header><h1>Fantasy Realms, for two</h1><nav id="tabs" aria-label="Views"></nav></header>
+<main id="app" tabindex="-1"></main>
+<footer><p>Unofficial prototype for the 53-card base deck, without Extra Suits, Cursed Items, Jester, or Phoenix. For those, use the <a href="https://fantasy-realms.github.io/">publisher's scoring page</a>. Rules follow the <a href="https://wizkids.com/posters/repository/wizkids/Fantasy-Realms-Deluxe---Rulebook-WEB-2023-01-03.pdf">Deluxe Edition rulebook</a>, p. 2 to 6 and 11. If a printed card disagrees with this page, trust the card.</p></footer>
+<script id="rules">
+// Pure rules, no DOM. Tested by fantasy-realms-score.test.mjs.
+// A line is [points, reason, cards responsible]. h is the list of cards that are not blanked.
+const SUITS = ['Army', 'Leader', 'Wizard', 'Beast', 'Weapon', 'Artifact', 'Land', 'Flood', 'Flame', 'Weather', 'Wild'];
+const of = (h, me, ...s) => h.filter(c => c !== me && s.includes(c.s));
+const nm = (h, ...n) => h.filter(c => n.includes(c.n));
+const each = (k, what, L) => L.length ? [[k * L.length, `${k > 0 ? '+' : '−'}${Math.abs(k)} for each ${what}`, L]] : [];
+const once = (k, what, L) => L.length ? [[k, `with ${what}`, L]] : [];
+const other = s => (h, me) => each(15, `other ${s}`, of(h, me, s));
+const crown = mate => (h, me) => { const q = nm(h, mate); return each(q.length ? 20 : 5, `Army${q.length ? `, with the ${mate}` : ''}`, of(h, me, 'Army')).map(l => [l[0], l[1], [...l[2], ...q]]); };
+const RUN = [0, 0, 0, 10, 30, 60, 100, 150];
+function runs(h) {
+  const left = [...h], out = [];
+  for (;;) {
+    let best = [];
+    for (const a of left) { const r = [a]; for (let c; (c = left.find(x => x.v === r.at(-1).v + 1));) r.push(c); if (r.length > best.length) best = r; }
+    if (best.length < 3) return out;
+    out.push([RUN[Math.min(7, best.length)], `run of ${best.length}, strengths ${best[0].v} to ${best.at(-1).v}`, best]);
+    best.forEach(c => left.splice(left.indexOf(c), 1));
+  }
+}
+// bon: bonus lines. pen: penalty lines (army = false once the word Army is cleared).
+// blanks: does it blank target c. unless: a reason this card blanks itself. clears: whose penalty it clears.
+// m: card names it mentions, used to look for the best wild card.
+const CARDS = [
+  { n: 'Knights', s: 'Army', v: 20, pen: h => of(h, 0, 'Leader').length ? [] : [[-8, 'no Leader', []]] },
+  { n: 'Elven Archers', s: 'Army', v: 10, bon: h => of(h, 0, 'Weather').length ? [] : [[5, 'no Weather', []]] },
+  { n: 'Light Cavalry', s: 'Army', v: 17, pen: h => each(-2, 'Land', of(h, 0, 'Land')) },
+  { n: 'Dwarvish Infantry', s: 'Army', v: 15, pen: (h, me, army) => army ? each(-2, 'other Army', of(h, me, 'Army')) : [] },
+  { n: 'Rangers', s: 'Army', v: 5, bon: h => each(10, 'Land', of(h, 0, 'Land')) },
+  { n: 'King', s: 'Leader', v: 8, bon: crown('Queen'), m: ['Queen'] },
+  { n: 'Queen', s: 'Leader', v: 6, bon: crown('King'), m: ['King'] },
+  { n: 'Princess', s: 'Leader', v: 2, bon: (h, me) => each(8, 'Army, Wizard, and other Leader', of(h, me, 'Army', 'Wizard', 'Leader')) },
+  { n: 'Warlord', s: 'Leader', v: 4, bon: h => { const a = of(h, 0, 'Army'), t = a.reduce((x, c) => x + c.v, 0); return t ? [[t, 'base strength of every Army', a]] : []; } },
+  { n: 'Empress', s: 'Leader', v: 15, bon: h => each(10, 'Army', of(h, 0, 'Army')), pen: (h, me) => each(-5, 'other Leader', of(h, me, 'Leader')) },
+  { n: 'Collector', s: 'Wizard', v: 7, bon: h => SUITS.flatMap(s => {
+    const seen = new Map(); of(h, 0, s).forEach(c => seen.set(c.n, c)); const k = Math.min(5, seen.size);
+    return k > 2 ? [[[10, 40, 100][k - 3], `${k} different ${s} cards`, [...seen.values()]]] : []; }) },
+  { n: 'Beastmaster', s: 'Wizard', v: 9, bon: h => each(9, 'Beast', of(h, 0, 'Beast')), clears: c => c.s === 'Beast' },
+  { n: 'Necromancer', s: 'Wizard', v: 3 },
+  { n: 'Warlock Lord', s: 'Wizard', v: 25, pen: (h, me) => each(-10, 'Leader and other Wizard', of(h, me, 'Leader', 'Wizard')) },
+  { n: 'Enchantress', s: 'Wizard', v: 5, bon: h => each(5, 'Land, Weather, Flood, and Flame', of(h, 0, 'Land', 'Weather', 'Flood', 'Flame')) },
+  { n: 'Unicorn', s: 'Beast', v: 9, m: ['Princess', 'Empress', 'Queen', 'Enchantress'], bon: h => { const p = nm(h, 'Princess'), q = nm(h, 'Empress', 'Queen', 'Enchantress'); return p.length ? once(30, 'the Princess', p) : once(15, q[0]?.n, q.slice(0, 1)); } },
+  { n: 'Basilisk', s: 'Beast', v: 35, blanks: (c, me, army) => c !== me && (c.s === 'Leader' || c.s === 'Beast' || (army && c.s === 'Army')) },
+  { n: 'Warhorse', s: 'Beast', v: 6, bon: h => once(14, 'a Leader or Wizard', of(h, 0, 'Leader', 'Wizard').slice(0, 1)) },
+  { n: 'Dragon', s: 'Beast', v: 30, pen: h => of(h, 0, 'Wizard').length ? [] : [[-40, 'no Wizard', []]] },
+  { n: 'Hydra', s: 'Beast', v: 12, m: ['Swamp'], bon: h => once(28, 'the Swamp', nm(h, 'Swamp')) },
+  { n: 'Warship', s: 'Weapon', v: 23, unless: h => of(h, 0, 'Flood').length ? null : 'no Flood' },
+  { n: 'Magic Wand', s: 'Weapon', v: 1, bon: h => once(25, 'a Wizard', of(h, 0, 'Wizard').slice(0, 1)) },
+  { n: 'Sword of Keth', s: 'Weapon', v: 7, m: ['Shield of Keth'], bon: h => { const l = of(h, 0, 'Leader').slice(0, 1), k = nm(h, 'Shield of Keth'); return l.length && k.length ? once(40, 'a Leader and the Shield', [...l, ...k]) : once(10, 'a Leader', l); } },
+  { n: 'Elven Longbow', s: 'Weapon', v: 3, m: ['Elven Archers', 'Warlord', 'Beastmaster'], bon: h => { const x = nm(h, 'Elven Archers', 'Warlord', 'Beastmaster').slice(0, 1); return once(30, `the ${x[0]?.n}`, x); } },
+  { n: 'War Dirigible', s: 'Weapon', v: 35, unless: (h, me, army) => of(h, 0, 'Weather').length ? 'Weather in hand' : army && !of(h, 0, 'Army').length ? 'no Army' : null },
+  { n: 'Shield of Keth', s: 'Artifact', v: 4, m: ['Sword of Keth'], bon: h => { const l = of(h, 0, 'Leader').slice(0, 1), k = nm(h, 'Sword of Keth'); return l.length && k.length ? once(40, 'a Leader and the Sword', [...l, ...k]) : once(15, 'a Leader', l); } },
+  { n: 'Gem of Order', s: 'Artifact', v: 5, bon: runs },
+  { n: 'World Tree', s: 'Artifact', v: 2, bon: (h, me, o) => new Set(h.map(c => c.s)).size === h.length ? [[o.tree, 'every active card is a different suit', h.filter(c => c !== me)]] : [] },
+  { n: 'Book of Changes', s: 'Artifact', v: 3 },
+  { n: 'Protection Rune', s: 'Artifact', v: 1, clears: () => true },
+  { n: 'Mountain', s: 'Land', v: 9, m: ['Smoke', 'Wildfire'], clears: c => c.s === 'Flood', bon: h => { const a = nm(h, 'Smoke'), b = nm(h, 'Wildfire'); return a.length && b.length ? once(50, 'Smoke and Wildfire', [...a, ...b]) : []; } },
+  { n: 'Cavern', s: 'Land', v: 6, m: ['Dwarvish Infantry', 'Dragon'], clears: c => c.s === 'Weather', bon: h => { const x = nm(h, 'Dwarvish Infantry', 'Dragon').slice(0, 1); return once(25, `the ${x[0]?.n}`, x); } },
+  { n: 'Bell Tower', s: 'Land', v: 8, bon: h => once(15, 'a Wizard', of(h, 0, 'Wizard').slice(0, 1)) },
+  { n: 'Forest', s: 'Land', v: 7, m: ['Elven Archers'], bon: h => [...each(12, 'Beast', of(h, 0, 'Beast')), ...once(12, 'the Elven Archers', nm(h, 'Elven Archers').slice(0, 1))] },
+  { n: 'Earth Elemental', s: 'Land', v: 4, bon: other('Land') },
+  { n: 'Fountain of Life', s: 'Flood', v: 1, bon: h => { const b = of(h, 0, 'Weapon', 'Flood', 'Flame', 'Land', 'Weather').sort((a, z) => z.v - a.v)[0]; return b?.v ? [[b.v, `copies the base strength of ${b.n}`, [b]]] : []; } },
+  { n: 'Swamp', s: 'Flood', v: 18, pen: (h, me, army) => each(-3, army ? 'Army and Flame' : 'Flame', of(h, 0, 'Flame', ...(army ? ['Army'] : []))) },
+  { n: 'Great Flood', s: 'Flood', v: 32, m: ['Mountain', 'Lightning'], blanks: (c, me, army) => (army && c.s === 'Army') || (c.s === 'Land' && c.n !== 'Mountain') || (c.s === 'Flame' && c.n !== 'Lightning') },
+  { n: 'Island', s: 'Flood', v: 14 },
+  { n: 'Water Elemental', s: 'Flood', v: 4, bon: other('Flood') },
+  { n: 'Wildfire', s: 'Flame', v: 40, m: ['Mountain', 'Great Flood', 'Island', 'Unicorn', 'Dragon'], blanks: c => !['Flame', 'Wizard', 'Weather', 'Weapon', 'Artifact', 'Wild'].includes(c.s) && !['Mountain', 'Great Flood', 'Island', 'Unicorn', 'Dragon'].includes(c.n) },
+  { n: 'Candle', s: 'Flame', v: 2, m: ['Book of Changes', 'Bell Tower'], bon: h => { const a = nm(h, 'Book of Changes'), b = nm(h, 'Bell Tower'), w = of(h, 0, 'Wizard').slice(0, 1); return a.length && b.length && w.length ? once(100, 'the Book of Changes, Bell Tower, and a Wizard', [...a, ...b, ...w]) : []; } },
+  { n: 'Forge', s: 'Flame', v: 9, bon: h => each(9, 'Weapon and Artifact', of(h, 0, 'Weapon', 'Artifact')) },
+  { n: 'Lightning', s: 'Flame', v: 11, m: ['Rainstorm'], bon: h => once(30, 'the Rainstorm', nm(h, 'Rainstorm')) },
+  { n: 'Fire Elemental', s: 'Flame', v: 4, bon: other('Flame') },
+  { n: 'Rainstorm', s: 'Weather', v: 8, m: ['Lightning'], bon: h => each(10, 'Flood', of(h, 0, 'Flood')), blanks: c => c.s === 'Flame' && c.n !== 'Lightning' },
+  { n: 'Blizzard', s: 'Weather', v: 30, blanks: c => c.s === 'Flood', pen: (h, me, army) => each(-5, `${army ? 'Army, ' : ''}Leader, Beast, and Flame`, of(h, 0, 'Leader', 'Beast', 'Flame', ...(army ? ['Army'] : []))) },
+  { n: 'Smoke', s: 'Weather', v: 27, unless: h => of(h, 0, 'Flame').length ? null : 'no Flame' },
+  { n: 'Whirlwind', s: 'Weather', v: 13, m: ['Rainstorm', 'Blizzard', 'Great Flood'], bon: h => { const r = nm(h, 'Rainstorm'), x = nm(h, 'Blizzard', 'Great Flood').slice(0, 1); return r.length && x.length ? once(40, `the Rainstorm and ${x[0].n}`, [...r, ...x]) : []; } },
+  { n: 'Air Elemental', s: 'Weather', v: 4, bon: other('Weather') },
+  { n: 'Doppelgänger', s: 'Wild', v: 0 },
+  { n: 'Mirage', s: 'Wild', v: 0 },
+  { n: 'Shapeshifter', s: 'Wild', v: 0 },
+];
+const D = Object.fromEntries(CARDS.map(c => [c.n, c]));
+const WILD = { Mirage: ['Army', 'Land', 'Flood', 'Flame', 'Weather'], Shapeshifter: ['Leader', 'Wizard', 'Beast', 'Weapon', 'Artifact'] };
+const hasPen = d => !!(d.pen || d.blanks || d.unless);
+// Choices, all optional. dop, isl: a card in hand. mir, sha: 'Suit' or 'Suit|Card name'. book: 'Card|Suit'.
+function setup(ids, ch) {
+  const cards = ids.map(id => ({ id, n: id, s: D[id].s, v: D[id].v, b: D[id], p: D[id] })), at = id => cards.find(c => c.id === id);
+  const dop = at('Doppelgänger'), src = ch.dop && at(ch.dop);
+  if (dop && src && src !== dop) Object.assign(dop, { n: src.n, s: src.s, v: src.v, p: src.p, as: src.n });
+  for (const [id, k] of [['Mirage', 'mir'], ['Shapeshifter', 'sha']]) if (at(id) && ch[k]) {
+    const [s, n] = ch[k].split('|'); Object.assign(at(id), { s, n: n || `any ${s}`, as: n || `a generic ${s}` });
+  }
+  const [bt, bs] = (ch.book || '').split('|');
+  if (at('Book of Changes') && at(bt) && bt !== 'Book of Changes') Object.assign(at(bt), { s: bs, moved: true });
+  return cards;
+}
+function scoreHand(ids, ch = {}, o = { tree: 50 }) {
+  const cards = setup(ids, ch), at = id => cards.find(c => c.id === id), links = [];
+  // Clears happen before any penalty, and count even if the clearing card is blanked later.
+  for (const by of cards) for (const c of cards) {
+    const isl = by.id === 'Island' && ch.isl === c.id && ['Flood', 'Flame'].includes(c.s);
+    if (hasPen(c.p) && (isl || by.b.clears?.(c))) { c.clear ||= by; links.push({ from: by, to: c, kind: 'clear' }); }
+  }
+  const army = me => !(at('Rangers') || (me.s === 'Flood' && at('Warship')));
+  // Blanking starts from cards nothing blanks. Cards that blank each other in a loop all go.
+  const threat = new Map(cards.map(c => [c, cards.filter(b => b.p.blanks && !b.clear && b.p.blanks(c, b, army(b)))]));
+  const state = new Map(), open = () => cards.filter(c => !state.has(c));
+  while (open().length) {
+    let moved = false;
+    for (const c of open()) {
+      const T = threat.get(c), hit = T.find(b => state.get(b) === 'in');
+      if (hit) { state.set(c, 'out'); c.off = { by: hit }; moved = true; }
+      else if (T.every(b => state.get(b) === 'out')) { state.set(c, 'in'); moved = true; }
+    }
+    if (moved) continue;
+    const up = c => { const S = new Set(), go = x => threat.get(x).filter(b => !state.has(b)).forEach(b => S.has(b) || (S.add(b), go(b))); go(c); return S; };
+    const loop = open().filter(c => { const u = up(c); return u.has(c) && [...u].every(x => up(x).has(c)); });
+    loop.forEach(c => { c.off = { by: threat.get(c).find(b => loop.includes(b)), loop: true }; });
+    loop.forEach(c => state.set(c, 'out'));
+  }
+  const live = () => cards.filter(c => !c.off);
+  for (let again = true; again;) {
+    again = false;
+    // The Dirigible is hurt by Weather, so settle cards that only need company first.
+    for (const c of live().sort((a, b) => (a.p === D['War Dirigible']) - (b.p === D['War Dirigible']))) {
+      const why = !c.clear && c.p.unless?.(live(), c, army(c));
+      if (why) { c.off = { why }; again = true; break; }
+    }
+  }
+  const h = live();
+  for (const c of cards) {
+    if (c.off) { c.lines = []; c.total = 0; if (c.off.by) links.push({ from: c.off.by, to: c, kind: 'blank' }); continue; }
+    c.lines = [...(c.b.bon?.(h, c, o) || []), ...((!c.clear && c.p.pen?.(h, c, army(c))) || [])];
+    c.total = c.v + c.lines.reduce((t, l) => t + l[0], 0);
+    for (const l of c.lines) for (const f of l[2]) if (f !== c) links.push({ from: f, to: c, kind: l[0] < 0 ? 'hurt' : 'help' });
+  }
+  const sum = f => h.reduce((t, c) => t + f(c), 0);
+  return { cards, links, base: sum(c => c.v), plus: sum(c => c.lines.reduce((t, l) => t + Math.max(0, l[0]), 0)), minus: sum(c => c.lines.reduce((t, l) => t + Math.min(0, l[0]), 0)), total: sum(c => c.total) };
+}
+// Try every use of the wild cards, Book, and Island that could matter. Ties keep the simplest choice.
+function bestChoices(ids, o) {
+  const has = id => ids.includes(id), said = new Set(ids.flatMap(id => D[id].m || []));
+  const wild = id => has(id) ? ['', ...WILD[id], ...CARDS.filter(c => said.has(c.n) && WILD[id].includes(c.s)).map(c => `${c.s}|${c.n}`)] : [''];
+  const dops = has('Doppelgänger') ? ['', ...ids.filter(id => D[id].s !== 'Wild')] : [''];
+  const books = has('Book of Changes') ? ['', ...ids.filter(id => id !== 'Book of Changes').flatMap(id => SUITS.slice(0, 10).map(s => `${id}|${s}`))] : [''];
+  let best = null, ch = {};
+  for (const dop of dops) for (const mir of wild('Mirage')) for (const sha of wild('Shapeshifter')) for (const book of books) {
+    const c0 = { dop, mir, sha, book };
+    const isl = has('Island') ? ['', ...setup(ids, c0).filter(c => ['Flood', 'Flame'].includes(c.s) && hasPen(c.p)).map(c => c.id)] : [''];
+    for (const i of isl) { const c = { ...c0, isl: i }, r = scoreHand(ids, c, o); if (!best || r.total > best.total) { best = r; ch = c; } }
+  }
+  return ch;
+}
+// Rulebook p. 2: on a tie, the hand with the lower total base strength wins.
+const winner = (a, b) => a.total !== b.total ? (a.total > b.total ? 0 : 1) : a.base !== b.base ? (a.base < b.base ? 0 : 1) : -1;
+</script>
+<script>
+{
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const COL = { Army: ['#2f2b33', '#fff'], Leader: ['#7b3fa0', '#fff'], Wizard: ['#d6478f', '#fff'], Beast: ['#3f7d3a', '#fff'], Weapon: ['#8b929c', '#160a0e'], Artifact: ['#e8862b', '#220c00'], Land: ['#8a5a33', '#fff'], Flood: ['#2263b8', '#fff'], Flame: ['#d32f22', '#fff'], Weather: ['#9ad3ef', '#0b2836'], Wild: ['#fff8f4', '#2c0a14'] };
+const EX = { eg: true, tree: 50, cur: 0, sel: null, pick: false, q: '', p: [
+  { name: 'Player 1', ids: ['Mountain', 'Wildfire', 'Smoke', 'Great Flood', 'Whirlwind', 'Mirage', 'Air Elemental'], ch: null },
+  { name: 'Player 2', ids: ['Candle', 'Book of Changes', 'Shield of Keth', 'Gem of Order', 'Queen', 'Sword of Keth', 'Bell Tower'], ch: null }] };
+const copy = x => JSON.parse(JSON.stringify(x)), KEY = 'fr-score-1';
+let S = copy(EX), memo = {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const cap = p => p.ids.includes('Necromancer') ? 8 : 7;
+const best = ids => memo[ids + S.tree] ||= bestChoices(ids, S);
+const result = p => scoreHand(p.ids, p.ch || best(p.ids), S);
+const sg = n => n < 0 ? `−${-n}` : `+${n}`;
+
+function ring(r) {
+  const n = r.cards.length, at = r.cards.map((c, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [210 + 143 * Math.cos(a), 250 + 212 * Math.sin(a)]; });
+  const C = { help: '#7fe6cd', clear: '#fff5f1', hurt: '#ff8c7a', blank: '#ff8c7a' }, done = new Set();
+  const lines = r.links.filter(l => { const k = `${l.kind}${l.from.id}>${l.to.id}`; return !done.has(k) && done.add(k); }).map(l => {
+    const [x1, y1] = at[r.cards.indexOf(l.from)], [x2, y2] = at[r.cards.indexOf(l.to)], on = !S.sel || l.to.id === S.sel || l.from.id === S.sel;
+    const dx = x2 - x1, dy = y2 - y1, t = Math.min(62 / Math.abs(dx || 1e-6), 35 / Math.abs(dy || 1e-6)), cx = (x1 + x2) / 2 * .72 + 210 * .28, cy = (y1 + y2) / 2 * .72 + 250 * .28;
+    const ex = x2 - dx * t, ey = y2 - dy * t;
+    return `<path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="${C[l.kind]}" stroke-width="${l.kind === 'blank' ? 6 : 3}" ${l.kind === 'clear' ? 'stroke-dasharray="3 7" stroke-linecap="round"' : ''} opacity="${on ? .9 : .1}" marker-end="url(#m-${l.kind})"/>`;
+  }).join('');
+  const nodes = r.cards.map((c, i) => {
+    const [x, y] = at[i], [bg, fg] = COL[c.s], w = c.id.split(' '), two = w.length > 1 && c.id.length > 10, mid = Math.ceil(w.length / 2), L = two ? [w.slice(0, mid).join(' '), w.slice(mid).join(' ')] : [c.id];
+    return `<g role="button" tabindex="0" data-do="sel:${c.id}" aria-label="${c.id}, ${c.off ? 'blanked' : c.total + ' points'}" opacity="${c.off ? .55 : 1}"><rect x="${x - 57}" y="${y - 32}" width="114" height="64" rx="9" fill="${bg}" stroke="${S.sel === c.id ? '#7fe6cd' : '#fff5f1'}" stroke-width="${S.sel === c.id ? 5 : 1.5}"/>${L.map((t, j) => `<text x="${x}" y="${y + (two ? -14 + 16 * j : -7)}" fill="${fg}" ${t.length > 11 ? 'textLength="104" lengthAdjust="spacingAndGlyphs"' : ''}>${t}</text>`).join('')}<text x="${x}" y="${y + 23}" fill="${fg}" style="font-size:20px;font-weight:800">${c.off ? 'blanked' : c.total}</text></g>`;
+  }).join('');
+  return `<svg viewBox="0 0 420 500" aria-label="Which cards affect each other"><defs>${Object.entries(C).map(([k, c]) => `<marker id="m-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${k === 'blank' ? 10 : 14}" markerHeight="${k === 'blank' ? 10 : 14}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>${lines}${nodes}</svg>`;
+}
+function reasons(r) {
+  return [...r.cards].sort((a, b) => b.total - a.total).map(c => {
+    const note = [];
+    if (c.as) note.push(`Counts as ${c.as}`);
+    if (c.moved) note.push(`The Book of Changes makes it a ${c.s}`);
+    if (c.clear) note.push(`Penalty cleared by ${c.clear.id}`);
+    if (c.off) note.push(c.off.by ? `Blanked by ${c.off.by.id}${c.off.loop ? ', and they blank each other' : ''}` : `Blanked: ${c.off.why}`);
+    return `<li class="${c.off ? 'off' : ''} ${S.sel === c.id ? 'on' : ''}"><b><span class="dot" style="background:${COL[c.s][0]}"></span>${c.id}</b><span class="t">${c.total}</span>${c.off ? '' : `<div><span>${c.v}</span><span>base strength</span></div>`}${c.lines.map(l => `<div><span class="${l[0] < 0 ? 'neg' : 'pos'}">${sg(l[0])}</span><span>${l[1]}</span></div>`).join('')}${note.map(t => `<div><span></span><span>${t}</span></div>`).join('')}</li>`;
+  }).join('');
+}
+function choices(p) {
+  const ids = p.ids, ch = p.ch || best(ids), has = x => ids.includes(x), F = [];
+  const sel = (k, label, opts) => F.push(`<label for="ch-${k}">${label}<select id="ch-${k}" data-ch="${k}"><option value="">Not used</option>${opts}</select></label>`);
+  const opt = (k, v, t) => `<option value="${esc(v)}" ${ch[k] === v ? 'selected' : ''}>${t}</option>`;
+  const wild = (k, id) => sel(k, `${id} becomes`, WILD[id].map(s => `<optgroup label="${s}">${opt(k, s, `A generic ${s}`)}${CARDS.filter(c => c.s === s).map(c => opt(k, `${s}|${c.n}`, c.n)).join('')}</optgroup>`).join(''));
+  if (has('Doppelgänger')) sel('dop', 'Doppelgänger copies', ids.filter(i => i !== 'Doppelgänger').map(i => opt('dop', i, i)).join(''));
+  if (has('Mirage')) wild('mir', 'Mirage');
+  if (has('Shapeshifter')) wild('sha', 'Shapeshifter');
+  if (has('Book of Changes')) sel('book', 'Book of Changes turns', ids.filter(i => i !== 'Book of Changes').map(i => `<optgroup label="${i}">${SUITS.slice(0, 10).map(s => opt('book', `${i}|${s}`, `${i} into ${s}`)).join('')}</optgroup>`).join(''));
+  if (has('Island')) sel('isl', 'Island clears', setup(ids, ch).filter(c => ['Flood', 'Flame'].includes(c.s) && c.id !== 'Island').map(c => opt('isl', c.id, c.id)).join(''));
+  const tree = has('World Tree') ? `<label for="tree">World Tree bonus printed on your card<select id="tree"><option ${S.tree === 50 ? 'selected' : ''}>50</option><option ${S.tree === 70 ? 'selected' : ''}>70</option></select></label>` : '';
+  if (!F.length && !tree) return '';
+  return `<section class="choice"><h3>Cards with a choice</h3>${F.length ? `<p class="soft">${p.ch ? 'Set by hand.' : 'Set to the highest score. The owner decides, so change anything they want different.'}</p>` : ''}<div class="g">${F.join('')}${tree}</div>${p.ch ? '<div><button data-do="auto">Use the highest score</button></div>' : ''}</section>`;
+}
+function picker(p) {
+  const them = S.p[1 - S.cur], full = p.ids.length >= cap(p), q = S.q.trim().toLowerCase();
+  const rows = SUITS.map(s => { const L = CARDS.filter(c => c.s === s && (!q || c.n.toLowerCase().includes(q) || s.toLowerCase().includes(q))); return !L.length ? '' : `<div class="suit"><span>${s}</span><div class="chips">${L.map(c => { const on = p.ids.includes(c.n); return `<button class="chip" style="background:${COL[s][0]};color:${COL[s][1]}" data-do="tog:${c.n}" aria-pressed="${on}" ${!on && (full || them.ids.includes(c.n)) ? 'disabled' : ''}>${c.n} ${c.v}</button>`; }).join('')}</div></div>`; }).join('');
+  return `<section class="picks"><div class="row"><h3>${esc(p.name)} holds ${p.ids.length} of ${cap(p)}</h3>${p.ids.length ? '<button data-do="done">Hide the card list</button>' : ''}</div>
+  <div class="row"><label for="q">Find a card</label><input id="q" type="search" value="${esc(S.q)}" autocomplete="off"></div>
+  ${cap(p) === 8 ? '<p class="soft">The Necromancer may take one Army, Leader, Wizard, or Beast from the middle, so an eighth card fits.</p>' : ''}<div class="picks">${rows || '<p>No card matches.</p>'}</div></section>`;
+}
+function score() {
+  const R = S.p.map(result), p = S.p[S.cur], r = R[S.cur], top = Math.max(1, ...R.map(x => x.base + x.plus - x.minus));
+  const ready = S.p.every(x => x.ids.length >= 7), w = winner(...R), tie = R[0].total === R[1].total;
+  const head = !ready ? 'Tap in both hands' : w < 0 ? 'A dead heat' : `${esc(S.p[w].name)} wins${tie ? ' the tie' : ` by ${Math.abs(R[0].total - R[1].total)}`}`;
+  return `<div class="row" style="justify-content:space-between"><h2>${head}</h2><div class="row">${S.was ? '<button data-do="undo">Undo</button>' : ''}<button class="go" data-do="new">${S.eg ? 'Score our game' : 'Clear both hands'}</button></div></div>
+  ${S.eg ? '<p class="soft">Example: the two scored hands from rulebook p. 4 and 5.</p>' : ''}${ready && tie && w >= 0 ? '<p>On a tie, the lower total base strength wins.</p>' : ''}
+  <div class="duel">${S.p.map((x, i) => `<button class="seat" data-do="cur:${i}" aria-pressed="${i === S.cur}"><b>${esc(x.name)}</b><strong>${R[i].total}</strong><span class="bar"><i class="b" style="width:${R[i].base / top * 100}%"></i><i class="p" style="width:${R[i].plus / top * 100}%"></i><i class="m" style="width:${-R[i].minus / top * 100}%"></i></span><span class="soft">${R[i].base} base, ${sg(R[i].plus)} bonus, −${-R[i].minus} penalty</span></button>`).join('')}</div>
+  <div class="row"><label for="name">Name</label><input id="name" maxlength="20" value="${esc(p.name)}" style="flex:0 1 220px"><button data-do="edit">${S.pick ? 'Hide the card list' : `Change ${esc(p.name)}'s cards`}</button></div>
+  ${S.pick ? picker(p) : ''}${choices(p)}
+  ${p.ids.length ? `<div class="why"><section class="ring">${ring(r)}<p class="key row" style="padding:4px 12px 12px;gap:4px 16px"><span><i style="background:#7fe6cd"></i>gives points</span><span><i style="background:#ff8c7a"></i>costs points, or blanks (thick)</span><span><i style="background:repeating-linear-gradient(90deg,#fff5f1 0 3px,transparent 3px 6px)"></i>clears a penalty</span></p></section>
+  <section><p class="soft" style="margin-bottom:8px">${S.sel ? `Showing links for ${S.sel}. <button data-do="sel:${S.sel}">Show all</button>` : 'Tap a card in the ring to see only its links.'}</p><ul class="lines">${reasons(r)}</ul></section></div>` : ''}`;
+}
+const pips = (n, of = 14) => `<span class="pips" aria-label="${n} cards">${Array.from({ length: Math.max(n, of) }, (_, i) => `<i class="${i < n ? '' : 'n'}"></i>`).join('')}</span>`;
+const play = () => `<h2>Build seven cards that like each other</h2>
+<p>A card's bonus and penalty look only at your own hand. The highest hand wins when the middle fills up.</p>
+<div class="steps">
+<section class="step"><h3>Before you start</h3><p>Take out every card with a skull at the bottom, the Cursed Items deck, and the two promos, Jester and Phoenix. Keep the Bell Tower that is a Land.</p><p>That leaves 53 cards. Shuffle them. You both start with no cards.</p></section>
+<section class="step"><h3>Until you hold seven</h3><p>On your turn, do one of these:</p><div class="act"><b>2 → 1</b><span>Draw two from the deck, keep one, and put the other face up in the middle</span><b>Take</b><span>Take one face-up card from the middle, and discard nothing</span></div><p>The middle starts empty, so the first player draws two. You each take seven turns to fill up.</p></section>
+<section class="step"><h3>Once you hold seven</h3><p>On your turn, take one card, then drop one card:</p><div class="act"><b>+1</b><span>Take the top card of the deck</span><b>+1</b><span>Or take any card from the middle</span><b>−1</b><span>Then put one of yours face up in the middle</span></div></section>
+<section class="step"><h3>The end</h3><p>The game stops as soon as you both hold seven and the middle has at least 12 cards.</p><p>Lay your hands down and score them together. On a tie, the lower total base strength wins.</p></section>
+</div>
+<section class="pile"><h3>Building is most of the game</h3><p>Every card you take from the middle while building leaves it two cards shorter than if you had drawn. This is the middle when you both reach seven:</p>
+<div><span>No takes</span>${pips(14)}</div><div><span>One take</span>${pips(12)}</div><div><span>Two takes</span>${pips(10)}</div><div><span>Three takes</span>${pips(8)}</div>
+<p>With no takes or one, the game is over at that moment. After that, each deck draw adds one card and each swap with the middle adds none.</p></section>
+<section class="pile"><h3>Four words to know</h3><ul style="margin:0;padding-inline-start:20px;display:grid;gap:6px;max-width:66ch"><li><b>With</b> pays once, however many you hold</li><li><b>For each</b> pays every time</li><li><b>Blanked</b> means gone: no name, suit, strength, bonus, or penalty</li><li><b>Clears</b> removes a penalty and leaves the rest of the card. It happens before anything is blanked</li></ul></section>
+<div><button class="go" data-do="go">Finished? Score the hands</button></div>`;
+
+const TABS = [['play', 'How to play'], ['score', 'Score']], tab = () => location.hash === '#play' ? 'play' : 'score';
+function draw(focus) {
+  $('#tabs').innerHTML = TABS.map(([k, l]) => `<a href="#${k}" ${k === tab() ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+  app.innerHTML = tab() === 'play' ? play() : score();
+  if (focus) [...app.querySelectorAll('[data-do],[id]')].find(x => x.dataset.do === focus || x.id === focus)?.focus({ preventScroll: true });
+  save();
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  const [d, a] = b.dataset.do.split(':'), p = S.p[S.cur];
+  if (d === 'cur') { S.cur = +a; S.sel = null; S.q = ''; S.pick = S.p[+a].ids.length < 7; }
+  else if (d === 'tog') { p.ids = p.ids.includes(a) ? p.ids.filter(x => x !== a) : [...p.ids, a]; p.ids = p.ids.slice(0, cap(p)); p.ch = null; S.sel = null; S.was = null; S.eg = false; S.q = ''; }
+  else if (d === 'edit' || d === 'done') { S.pick = d === 'edit' && !S.pick; S.q = ''; }
+  else if (d === 'sel') S.sel = S.sel === a ? null : a;
+  else if (d === 'auto') p.ch = null;
+  else if (d === 'new') { const was = copy({ ...S, was: null }); S = { ...copy(EX), tree: S.tree, eg: false, pick: true, was, p: S.p.map(x => ({ name: x.name, ids: [], ch: null })) }; }
+  else if (d === 'undo') S = S.was;
+  else if (d === 'go') { location.hash = 'score'; return; }
+  draw(b.dataset.do);
+});
+app.addEventListener('keydown', e => { const g = e.target.closest('g[data-do]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+app.addEventListener('input', e => { if (e.target.id === 'q') { const i = e.target.selectionStart; S.q = e.target.value; draw('q'); $('#q').setSelectionRange(i, i); } });
+app.addEventListener('change', e => {
+  const p = S.p[S.cur], t = e.target;
+  if (t.id === 'name') p.name = t.value.trim() || `Player ${S.cur + 1}`;
+  else if (t.id === 'tree') S.tree = +t.value;
+  else if (t.dataset.ch) p.ch = { ...(p.ch || best(p.ids)), [t.dataset.ch]: t.value };
+  else return;
+  // Let the click that ended the edit land before the page is redrawn.
+  setTimeout(() => draw(t.id === 'name' ? null : t.id), t.id === 'name' ? 200 : 0);
+});
+addEventListener('hashchange', () => { draw(); scrollTo(0, 0); });
+const hot = self.claude?.hot, boot = d => { let old; try { old = JSON.parse(localStorage.getItem(KEY)); } catch {} S = { ...copy(EX), ...(old || {}), ...(d || {}) }; draw(); };
+hot?.snapshot?.(() => S);
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script></body></html>
