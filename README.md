@@ -69,6 +69,7 @@ The working principles:
   Its rules are tested with `node prototypes/teach-lab.test.mjs`
 - `scripts/odds.mjs` computes the odds and card counts printed on the Risk:
   Europe and Forest Shuffle sheets
+- `docs/scans-needed.md` lists the photos and pages the sheets still need
 - `HANDOFF.md` lists open questions and next steps
 - Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run export` copies them to iCloud Drive for Preview on the iPad
 
@@ -93,14 +94,14 @@ mise run spell            # typos
 | 7 Wonders Duel        | final, Agora and Pantheon not checked against my copies          |
 | Bullet                | draft, gaps in the smaller sets                                  |
 | Cavern Shuffle        | draft, final difficulty unconfirmed                              |
+| Clank!                | new, Master Thief Edition with Wandering Monsters                |
 | Deception             | ready for a table test                                           |
 | Decrypto              | final, ready for a table test                                    |
 | Fantasy Realms        | new, Deluxe Edition with every module                            |
 | Forest Shuffle        | ready for a table test, with a sheet for playing every expansion |
 | Gather Your Party     | ready for a table test                                           |
-| Harmonies             | three spikes, one to be chosen                                   |
 | Long Shot             | draft, needs the odds column from the player board               |
-| Looot                 | final, some watchtower rulings are ours to decide                |
+| Looot                 | final, our own rulings marked °                                  |
 | Moon Colony Bloodbath | draft, gaps marked on the sheet                                  |
 | Pax Pamir 2e          | corrected against the rulebook, with optional goal cards         |
 | Risk: Europe          | final, with 2 and 3 player setup and battle odds                 |
