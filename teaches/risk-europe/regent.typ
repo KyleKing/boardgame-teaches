@@ -55,7 +55,10 @@ If several armies could go, send the bigger one. Roll any other tie. A castle st
   inset: 7pt,
   stroke: (paint: luma(60%), thickness: 0.5pt, dash: "dashed"),
 )[
-  #text(weight: "bold", size: 11pt)[#name] #h(1fr) #text(size: 7pt, fill: muted)[#count]
+  #text(weight: "bold", size: 11pt)[#name] #h(1fr) #text(
+    size: 7pt,
+    fill: muted,
+  )[#count]
   #v(1pt)
   #set text(size: 8.5pt)
   #body
@@ -131,4 +134,7 @@ Change one thing, play, then decide.
 
 *Expect more fighting,* so allow extra time: about 11 battles with three players, 14 with two, and 17 alone. Mercenary games average 8 with three players and 5 with two.
 
-#text(size: 8pt, fill: muted)[From `scripts/risk-europe-sim.mjs`. The people are bots that look one round ahead, and nobody has played this at a table. A person who learns a Regent's habits should do better.]
+#text(
+  size: 8pt,
+  fill: muted,
+)[From `scripts/risk-europe-sim.mjs`. The people are bots that look one round ahead, and nobody has played this at a table. A person who learns a Regent's habits should do better.]

@@ -60,9 +60,13 @@
 
 #section[#ontrial Two coronations]
 
-#patch("=1")[No target. Play eight rounds. Score your crowns after round 4, plus double your crowns after round 8. Highest total wins, then most crowns now, then the usual tie-breakers.]
+#patch(
+  "=1",
+)[No target. Play eight rounds. Score your crowns after round 4, plus double your crowns after round 8. Highest total wins, then most crowns now, then the usual tie-breakers.]
 
-#patch("~4")[Write down crowns after the battles of rounds 4 and 8. With three players, bid for the mercenaries only in rounds 1 and 5, and the winner runs them for four rounds.]
+#patch(
+  "~4",
+)[Write down crowns after the battles of rounds 4 and 8. With three players, bid for the mercenaries only in rounds 1 and 5, and the winner runs them for four rounds.]
 
 Clock and log: `pace.typ`. Card-driven opponent: `regent.typ`.
 

@@ -56,16 +56,34 @@ Play to 7 crowns with four players, 8 with three, 10 with two. If nobody has won
   ..rows.flatten()
 )
 
-#blank((auto, auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), (
-  ([*Round*], [*Target*], [*Cards down*], [*Round ends*], [*Battles*], [*A*], [*B*], [*C*], [*D*]),
-  ([Teach], [0:25], [], [], [], [], [], [], []),
-  ..range(1, 9).map(n => {
-    let m = 25 + 11 * n
-    let time = str(calc.quo(m, 60)) + ":" + if calc.rem(m, 60) < 10 { "0" } + str(calc.rem(m, 60))
-    let label = if n in (4, 8) { [*#n* ♛] } else { [#n] }
-    (label, [#time], [], [], [], [], [], [], [])
-  }),
-))
+#blank(
+  (auto, auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+  (
+    (
+      [*Round*],
+      [*Target*],
+      [*Cards down*],
+      [*Round ends*],
+      [*Battles*],
+      [*A*],
+      [*B*],
+      [*C*],
+      [*D*],
+    ),
+    ([Teach], [0:25], [], [], [], [], [], [], []),
+    ..range(1, 9).map(n => {
+      let m = 25 + 11 * n
+      let time = (
+        str(calc.quo(m, 60))
+          + ":"
+          + if calc.rem(m, 60) < 10 { "0" }
+          + str(calc.rem(m, 60))
+      )
+      let label = if n in (4, 8) { [*#n* ♛] } else { [#n] }
+      (label, [#time], [], [], [], [], [], [], [])
+    }),
+  ),
+)
 
 A to D are crowns, and a mercenary army or Regent takes a column too. Tally battles as you roll them.
 
@@ -91,7 +109,10 @@ Crown cards bought: #h(1fr) Winner: #h(1fr) Totals: #h(1fr)
 #table(
   columns: (1fr, auto, auto),
   align: (left, center, center),
-  [*Rounds: quick tenth / typical / slow tenth*], [*All buy crown cards*], [*Nobody does*],
+  [*Rounds: quick tenth / typical / slow tenth*],
+  [*All buy crown cards*],
+  [*Nobody does*],
+
   [Official], [5 / 6 / 8], [18 / 25+ / 25+],
   [Official, no luck in battles], [4 / 6 / 8], [17 / 25+ / 25+],
   [A free Tax when cards return], [5 / 5 / 7], [18 / 25+ / 25+],
@@ -118,4 +139,7 @@ Crown cards bought: #h(1fr) Winner: #h(1fr) Totals: #h(1fr)
   [Leader after round 4 goes on to win], [70%], [64%],
 )
 
-#text(size: 8pt, fill: muted)[200 games a cell from `scripts/risk-europe-sim.mjs`, so small gaps between columns may be chance. The players are bots that look one round ahead. Nothing here measures minutes. Reports and limits are in `sources.md`.]
+#text(
+  size: 8pt,
+  fill: muted,
+)[200 games a cell from `scripts/risk-europe-sim.mjs`, so small gaps between columns may be chance. The players are bots that look one round ahead. Nothing here measures minutes. Reports and limits are in `sources.md`.]

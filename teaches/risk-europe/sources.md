@@ -98,7 +98,7 @@ Rounds are the 10th, 50th, and 90th percentile, and 25 is the simulation limit. 
 | S9: about 3 hours with 3 players              | no round count reported                                           | can't be checked                          |
 | S10: 3.5 hours with two mercenary armies      | official 2-player games take 6 rounds, or stall without cards     | can't be checked                          |
 
-**Also tried, 60 games a cell, and dropped:** targets of 9 or 10 with a stop at 8 (up to 38% tied), a cap of two crown cards, cards at 15 coins, a permanent crown for taking a rival's city (the better player's edge mostly vanished), a crown for the largest kingdom, and winning by a lead of 2 at rounds 4, 8, or 12.
+**Every rule tried, and why some are out:** `ideas.toml`.
 
 **Limits:** no report gives rounds and minutes together, so the clock on `pace.typ` is a guess. Bots don't negotiate, bluff, or gang up. Bots were trained on the official rules, not the coronation rules. Mercenary bids are random, Kiev's tax value is assumed to be 2, and two city bonuses are left out.
 
@@ -118,6 +118,23 @@ With five kingdoms on Normal, Regents win 79%, 67%, 48%, and 22% for 1 to 4 play
 
 With 300 games, a percentage can be off by about 6 points. The simulated people don't learn a Regent's habits, so a real player should find it easier. How long a Regent's turn takes is unknown.
 
-**Next:** play two coronations once and fill in the timing log on `pace.typ`. Try a Regent on another night, so each game tests one change.
+## Battles
+
+The official battle is fought to the death, and a captured city pays nothing beyond its crown. `ideas.toml` lists three answers to try and four retired ones. With 400 games a cell under two coronations:
+
+| Players | Rules               | Rolls per battle | Cities taken | Leader after round 4 wins |
+| ------- | ------------------- | ---------------- | ------------ | ------------------------- |
+| 3       | now                 | 3.4              | 3.8          | 64%                       |
+| 3       | withdraw, plunder   | 1.8              | 4.0          | 66%                       |
+| 3       | and the conqueror   | 1.8              | 4.1          | 61%                       |
+| 4       | now                 | 3.7              | 4.2          | 73%                       |
+| 4       | withdraw, plunder   | 1.9              | 4.4          | 72%                       |
+| 4       | and the conqueror   | 1.9              | 4.8          | 68%                       |
+
+The simulated players withdraw when their chance falls below 25%. Rerun with `node scripts/risk-europe-sim.mjs try 3 400 retreat=0.25 plunder=1 conqueror=1`.
+
+Inis rules were read in full in the [official rulebook](https://gamers-hq.de/media/pdf/e3/87/33/INIS_RULES_EN.pdf): attack, withdraw to an adjacent territory you lead, or play a card, and an attacked player loses a clan or discards a card. Kemet and Rising Sun are from memory and search summaries.
+
+**Next:** run `testkit.typ` from step 1.
 
 Raw excerpts: `research/cache/risk-europe/`.
