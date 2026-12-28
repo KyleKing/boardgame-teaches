@@ -21,6 +21,9 @@ Risk: Europe (Hasbro, 2015) is a 2 to 4 player medieval game with King's Orders 
 | S15 | https://fischpott.com/risiko-europa-brettspiel/                                                               | review (German)                      | three tax or spend turns, then five other orders before the next         | first-hand, read in full             |
 | S16 | https://parzivalsplace.blogspot.com/2020/01/i-resolve-to-conquer-europe-well-on.html                          | session report, 4 players, two games | game 1 won in about 3 rounds with no battle, by buying crowns; game 2 longer, won by taking Rome | first-hand, read in full |
 | S17 | https://bsgames.ca/family-game-review-risk-europe/                                                            | session report, 3 players            | a first game that finished, with the lead changing at the end            | first-hand, no times, read in full   |
+| S18 | https://boardgamegeek.com/thread/3671646/risk-europe-solo-companion-app-automated-ai-for-ta                    | fan solo rules by Kasteloko, and an app that runs them               | three automated opponents, target 7 crowns, 24-row spending table        | app page read in full at https://riskeuropesolo.pages.dev/, thread by search summary |
+| S19 | https://boardgamegeek.com/thread/2283050/automatedbot-player-for-risk-europe                                 | fan bot for 2 or 3 players                                           | made because bidding for mercenaries fell flat                           | search summary only                  |
+| S20 | https://consumercare.hasbro.com/api/download/B7404_en-us                                                     | classic Risk rulebook                                                | 5 armies of 40 infantry, 12 cavalry, 8 artillery                         | search summary only                  |
 
 Reddit returned a network-policy block to curl. BGG returned 403, so the threads below appear only as search snippets.
 
@@ -77,10 +80,10 @@ Three players, 200 games a cell. "Better player" is the share of wins for one ca
 | Rules                                        | Rounds, all buy cards | Rounds, nobody buys | Tied        | Cities taken in battle | Better player |
 | -------------------------------------------- | --------------------- | ------------------- | ----------- | ---------------------- | ------------- |
 | official                                     | 5 / 6 / 8             | 18 / 25 / 25        | 10%, 24%    | 2.6, 10.5              | 1.40          |
-| official, stop after 8 (A)                   | 5 / 6 / 8             | 8 / 8 / 8           | 17%, 32%    | 2.5, 4.0               | 1.42          |
+| official, stop after 8 (the race)                   | 5 / 6 / 8             | 8 / 8 / 8           | 17%, 32%    | 2.5, 4.0               | 1.42          |
 | two coronations                              | 8 / 8 / 8             | 8 / 8 / 8           | 17%, 19%    | 3.9, 4.2               | 1.44          |
 | two coronations, second doubled              | 8 / 8 / 8             | 8 / 8 / 8           | 11%, 17%    | 3.9, 4.2               | 1.42          |
-| same, one mercenary auction per 4 rounds (B) | 8 / 8 / 8             | 8 / 8 / 8           | 13%, 12%    | 3.8, 4.0               | 1.36          |
+| same, one mercenary auction per 4 rounds (printed) | 8 / 8 / 8             | 8 / 8 / 8           | 13%, 12%    | 3.8, 4.0               | 1.36          |
 | same, mercenaries stand still                | 8 / 8 / 8             | 8 / 8 / 8           | 12%, 11%    | 3.5, 3.9               | 1.19          |
 
 Rounds are the 10th, 50th, and 90th percentile, and 25 is the simulation limit. Pairs are "all buy, nobody buys". With 200 games, a percentage can be off by about 7 points and the better-player figure by 0.2.
@@ -99,6 +102,22 @@ Rounds are the 10th, 50th, and 90th percentile, and 25 is the simulation limit. 
 
 **Limits:** no report gives rounds and minutes together, so the clock on `pace.typ` is a guess. Bots don't negotiate, bluff, or gang up. Bots were trained on the official rules, not the coronation rules. Mercenary bids are random, Kiev's tax value is assumed to be 2, and two city bonuses are left out.
 
-**Next:** play B once and fill in the log on `pace.typ`.
+## Regents
+
+No official solo mode turned up. Fan rules and an app exist (S18). They look up each purchase in a table and each attack in another, so `regent.typ` puts the decisions on eight cards and one priority list instead. It borrows no text from them.
+
+`node scripts/risk-europe-sim.mjs 300 regents` plays the sheet as written, under two coronations. A Regent wins:
+
+| Table               | Fair share | Easy | Normal | Hard | Normal, against people who buy no crown cards |
+| ------------------- | ---------- | ---- | ------ | ---- | --------------------------------------------- |
+| 1 player, 3 Regents | 75%        | 50%  | 77%    | 84%  | 97%                                           |
+| 2 players, 2        | 50%        | 28%  | 56%    | 70%  | 90%                                           |
+| 3 players, 1        | 25%        | 8%   | 24%    | 37%  | 65%                                           |
+
+With five kingdoms on Normal, Regents win 79%, 67%, 48%, and 22% for 1 to 4 players, where a fair share is 80%, 60%, 40%, and 20%. Two neutral footmen in each empty city raise battles from 8 to 15 a game with three players, and from 9 to 18 with four.
+
+With 300 games, a percentage can be off by about 6 points. The simulated people don't learn a Regent's habits, so a real player should find it easier. How long a Regent's turn takes is unknown.
+
+**Next:** play two coronations once and fill in the timing log on `pace.typ`. Try a Regent on another night, so each game tests one change.
 
 Raw excerpts: `research/cache/risk-europe/`.

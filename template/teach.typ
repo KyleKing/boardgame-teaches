@@ -122,6 +122,7 @@
 #let official = [◆ official]
 #let fanmade = [◇ fan-made]
 #let housemade = [° house rule]
+#let ontrial = [°? house rule on trial]
 
 #let section(title) = {
   block(above: 12pt, below: 4pt, sticky: true, {
