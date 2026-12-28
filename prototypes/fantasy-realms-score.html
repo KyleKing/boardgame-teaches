@@ -64,7 +64,7 @@ const nm = (h, ...n) => h.filter(c => n.includes(c.n));
 const each = (k, what, L) => L.length ? [[k * L.length, `${k > 0 ? '+' : '−'}${Math.abs(k)} for each ${what}`, L]] : [];
 const once = (k, what, L) => L.length ? [[k, `with ${what}`, L]] : [];
 const other = s => (h, me) => each(15, `other ${s}`, of(h, me, s));
-const crown = mate => (h, me) => { const q = nm(h, mate); return each(q.length ? 20 : 5, `Army${q.length ? `, with the ${mate}` : ''}`, of(h, me, 'Army')).map(l => [l[0], l[1], [...l[2], ...q]]); };
+const crown = mate => (h, me) => { const q = nm(h, mate); return each(q.length ? 20 : 5, `Army${q.length ? `, with the ${mate}` : ''}`, of(h, 0, 'Army')).map(l => [l[0], l[1], [...l[2], ...q]]); };
 const RUN = [0, 0, 0, 10, 30, 60, 100, 150];
 function runs(h) {
   const left = [...h], out = [];
@@ -78,6 +78,7 @@ function runs(h) {
 }
 // bon: bonus lines. pen: penalty lines (army = false once the word Army is cleared).
 // blanks: does it blank target c. unless: a reason this card blanks itself. clears: whose penalty it clears.
+// "Each Army" includes the card itself if the Book of Changes made it one. Only "each other" leaves it out.
 // m: card names it mentions, used to look for the best wild card.
 const CARDS = [
   { n: 'Knights', s: 'Army', v: 20, pen: h => of(h, 0, 'Leader').length ? [] : [[-8, 'no Leader', []]] },
@@ -87,7 +88,7 @@ const CARDS = [
   { n: 'Rangers', s: 'Army', v: 5, bon: h => each(10, 'Land', of(h, 0, 'Land')) },
   { n: 'King', s: 'Leader', v: 8, bon: crown('Queen'), m: ['Queen'] },
   { n: 'Queen', s: 'Leader', v: 6, bon: crown('King'), m: ['King'] },
-  { n: 'Princess', s: 'Leader', v: 2, bon: (h, me) => each(8, 'Army, Wizard, and other Leader', of(h, me, 'Army', 'Wizard', 'Leader')) },
+  { n: 'Princess', s: 'Leader', v: 2, bon: (h, me) => each(8, 'Army, Wizard, and other Leader', [...of(h, 0, 'Army', 'Wizard'), ...of(h, me, 'Leader')]) },
   { n: 'Warlord', s: 'Leader', v: 4, bon: h => { const a = of(h, 0, 'Army'), t = a.reduce((x, c) => x + c.v, 0); return t ? [[t, 'base strength of every Army', a]] : []; } },
   { n: 'Empress', s: 'Leader', v: 15, bon: h => each(10, 'Army', of(h, 0, 'Army')), pen: (h, me) => each(-5, 'other Leader', of(h, me, 'Leader')) },
   { n: 'Collector', s: 'Wizard', v: 7, bon: h => SUITS.flatMap(s => {
@@ -95,10 +96,10 @@ const CARDS = [
     return k > 2 ? [[[10, 40, 100][k - 3], `${k} different ${s} cards`, [...seen.values()]]] : []; }) },
   { n: 'Beastmaster', s: 'Wizard', v: 9, bon: h => each(9, 'Beast', of(h, 0, 'Beast')), clears: c => c.s === 'Beast' },
   { n: 'Necromancer', s: 'Wizard', v: 3 },
-  { n: 'Warlock Lord', s: 'Wizard', v: 25, pen: (h, me) => each(-10, 'Leader and other Wizard', of(h, me, 'Leader', 'Wizard')) },
+  { n: 'Warlock Lord', s: 'Wizard', v: 25, pen: (h, me) => each(-10, 'Leader and other Wizard', [...of(h, 0, 'Leader'), ...of(h, me, 'Wizard')]) },
   { n: 'Enchantress', s: 'Wizard', v: 5, bon: h => each(5, 'Land, Weather, Flood, and Flame', of(h, 0, 'Land', 'Weather', 'Flood', 'Flame')) },
   { n: 'Unicorn', s: 'Beast', v: 9, m: ['Princess', 'Empress', 'Queen', 'Enchantress'], bon: h => { const p = nm(h, 'Princess'), q = nm(h, 'Empress', 'Queen', 'Enchantress'); return p.length ? once(30, 'the Princess', p) : once(15, q[0]?.n, q.slice(0, 1)); } },
-  { n: 'Basilisk', s: 'Beast', v: 35, blanks: (c, me, army) => c !== me && (c.s === 'Leader' || c.s === 'Beast' || (army && c.s === 'Army')) },
+  { n: 'Basilisk', s: 'Beast', v: 35, blanks: (c, me, army) => c.s === 'Leader' || (c !== me && c.s === 'Beast') || (army && c.s === 'Army') },
   { n: 'Warhorse', s: 'Beast', v: 6, bon: h => once(14, 'a Leader or Wizard', of(h, 0, 'Leader', 'Wizard').slice(0, 1)) },
   { n: 'Dragon', s: 'Beast', v: 30, pen: h => of(h, 0, 'Wizard').length ? [] : [[-40, 'no Wizard', []]] },
   { n: 'Hydra', s: 'Beast', v: 12, m: ['Swamp'], bon: h => once(28, 'the Swamp', nm(h, 'Swamp')) },
