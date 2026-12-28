@@ -49,7 +49,7 @@
 
   *Control buys denial as well as attacks.* The army you pay for this round is one your rival can't use on you. The coins stay in its treasury for whoever controls it next.
 
-  One review found the 2 and 3 player rules unsatisfying and recommends four (S5 in `sources.md`), so try it once before planning a night around it. The two-hour sheet (`pace.typ`) has a shorter version where the mercenaries only defend.
+  One review found the 2 and 3 player rules unsatisfying and recommends four (S5 in `sources.md`), so try it once before planning a night around it. The two-hour sheet (`pace.typ`) has a version with only two mercenary auctions a game.
 ]
 
 #section[#official Kingdom Missions]

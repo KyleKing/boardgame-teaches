@@ -21,7 +21,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 - New teaches: `sky-team` (with every module, Turbulence, and a flight table), `fantasy-realms` (with Cursed Hoard, promos, and Chaos Realms), and `unstoppable` (solo and two players). All were written from the full official rulebooks. A second reader then checked them against the rulebooks, and its fixes are in. None has been taught yet, so the Likert scores are blank
 - `forest-shuffle/all-expansions.typ`: removal counts for all four sets, what mixing does to deer and butterflies, two optional trims, and the publisher's Draft mode
 - `risk-europe/patches.typ`: 2 and 3 player setup, city bonuses, and battle odds
-- `risk-europe/pace.typ`: a two-hour version for 2 to 4 players with a playtest log, tuned with `scripts/risk-europe-sim.mjs`. Unplayed, so the first log should replace the minute guesses
+- `risk-europe/pace.typ`: two ways to end in two hours, the official race with a stop or two coronations, plus a playtest log. Chosen with `scripts/risk-europe-sim.mjs`, unplayed
 - `pax-pamir-2e`: corrections from a second rulebook check, plus `goal-cards.typ`, a printable set of six optional goals
 - `scripts/odds.mjs` computes every percentage and expected count on the Risk and Forest Shuffle sheets
 - `template/render.typ` now labels house rules as house rules. Before, anything not marked `fan` printed as official

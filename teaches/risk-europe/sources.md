@@ -19,6 +19,8 @@ Risk: Europe (Hasbro, 2015) is a 2 to 4 player medieval game with King's Orders 
 | S13 | https://boardgamegeek.com/thread/2283050/automatedbot-player-for-risk-europe                                  | thread                               | mercenary bidding can be unsatisfying                                    | opinion, search summary only         |
 | S14 | https://boardgamegeek.com/filepage/137627/empires-alternate-rules-for-2-or-3-players                          | fan rules page                       | replaces mercenaries because they are unpredictable                      | opinion, search summary only         |
 | S15 | https://fischpott.com/risiko-europa-brettspiel/                                                               | review (German)                      | three tax or spend turns, then five other orders before the next         | first-hand, read in full             |
+| S16 | https://parzivalsplace.blogspot.com/2020/01/i-resolve-to-conquer-europe-well-on.html                          | session report, 4 players, two games | game 1 won in about 3 rounds with no battle, by buying crowns; game 2 longer, won by taking Rome | first-hand, read in full |
+| S17 | https://bsgames.ca/family-game-review-risk-europe/                                                            | session report, 3 players            | a first game that finished, with the lead changing at the end            | first-hand, no times, read in full   |
 
 Reddit returned a network-policy block to curl. BGG returned 403, so the threads below appear only as search snippets.
 
@@ -47,7 +49,7 @@ Unread: BGG threads 1920853 (detailed review), 1814574 (Split Expand), 1686449 (
 
 ## Why the listed time is 45 to 180 minutes
 
-Researched 2026-12-28. Only three reports time actual play: S8 (3 players), S9 (3 and 4), and S10 (two mercenary armies, which is the 2-player setup). They run from 2.5 to 3.5 hours. No first-hand report of a 45-minute game turned up, and the fast claims (S12) don't say how many played.
+Researched 2026-12-28. Only three reports time actual play: S8 (3 players), S9 (3 and 4), and S10 (two mercenary armies, which is the 2-player setup). They run from 2.5 to 3.5 hours. S16 is the fast end: a first game over in about 3 rounds. It gives no minutes, and it seems to break the limit of one crown card a round.
 
 | Cause                          | Evidence                                                                                      | Strength                           |
 | ------------------------------ | --------------------------------------------------------------------------------------------- | ---------------------------------- |
@@ -66,24 +68,37 @@ With 3 players the target is 8. If the mercenaries hold only their two starting 
 
 ## Simulation
 
-`scripts/risk-europe-sim.mjs` plays whole games with simple bots on the real map. `pace.typ` shows the three-player results, 300 games a row.
+`scripts/risk-europe-sim.mjs` plays whole games on the real map. Bots try every pair of cards, look one round ahead, and choose with some error. Their priorities come from self-play (`scripts/risk-europe-tune.mjs`), and each table seats a random mix of four trained styles.
 
-| Players | Rules           | Rounds, 10th / 50th / 90th percentile | Minutes, same     | Reached the target |
-| ------- | --------------- | ------------------------------------- | ----------------- | ------------------ |
-| 2       | official        | 13 / 26 / 40, the simulation limit    | 166 / 306 / 484   | 74%                |
-| 2       | `pace.typ`      | 5 / 10 / 14                           | 49 / 80 / 102     | 73%                |
-| 3       | official        | 9 / 15 / 25                           | 114 / 176 / 303   | 98%                |
-| 3       | `pace.typ`      | 5 / 8 / 10                            | 57 / 85 / 102     | 84%                |
-| 4       | official        | 6 / 10 / 19                           | 79 / 119 / 218    | 100%               |
-| 4       | `pace.typ`      | 5 / 6 / 8                             | 65 / 85 / 105     | 67%                |
+**The first version was wrong.** Its bots hoarded coins, ignored empty cities, and never bought Siege Weapons, so official three-player games looked like 15 rounds. It led to a rule set (7 crowns, still mercenaries, stop at round 10) that better players finish in 3 to 5 rounds. That rule set is withdrawn.
 
-- **Against real play:** the three-player median of 176 minutes sits near S9's 3 hours. The four-player median of 119 is shorter than S9's 2.5 to 3.5 hours, so the bots or the minute guesses run fast there
-- **Without crown cards** three-player games usually had no winner by round 40, which matches the stall in S8
-- **Slow tables:** if every round takes 30% longer, the slowest tenth of `pace.typ` games pass 125 minutes, so the 1:35 cutoff is needed
-- **Limits:** the minutes per action are guesses, no source gives a round count, mercenary bids are random, Kiev's tax value is assumed to be 2, and the Berlin and Kiev bonuses, elimination, and buying castles are left out. "No luck" replaces each battle with a rough average result
+Three players, 200 games a cell. "Better player" is the share of wins for one careful player among careless ones, where 1 is even.
 
-**Rejected:** stopping after round 8 at the official target of 8. Only 6% of three-player games had a winner by then, 26% ended tied for most crowns, and the round-8 leader went on to win only 55% of the longer games.
+| Rules                                        | Rounds, all buy cards | Rounds, nobody buys | Tied        | Cities taken in battle | Better player |
+| -------------------------------------------- | --------------------- | ------------------- | ----------- | ---------------------- | ------------- |
+| official                                     | 5 / 6 / 8             | 18 / 25 / 25        | 10%, 24%    | 2.6, 10.5              | 1.40          |
+| official, stop after 8 (A)                   | 5 / 6 / 8             | 8 / 8 / 8           | 17%, 32%    | 2.5, 4.0               | 1.42          |
+| two coronations                              | 8 / 8 / 8             | 8 / 8 / 8           | 17%, 19%    | 3.9, 4.2               | 1.44          |
+| two coronations, second doubled              | 8 / 8 / 8             | 8 / 8 / 8           | 11%, 17%    | 3.9, 4.2               | 1.42          |
+| same, one mercenary auction per 4 rounds (B) | 8 / 8 / 8             | 8 / 8 / 8           | 13%, 12%    | 3.8, 4.0               | 1.36          |
+| same, mercenaries stand still                | 8 / 8 / 8             | 8 / 8 / 8           | 12%, 11%    | 3.5, 3.9               | 1.19          |
 
-**Next:** fill in the log on page 3 of `pace.typ` and replace the minute guesses.
+Rounds are the 10th, 50th, and 90th percentile, and 25 is the simulation limit. Pairs are "all buy, nobody buys". With 200 games, a percentage can be off by about 7 points and the better-player figure by 0.2.
+
+**Against real reports**
+
+| Report                                        | Simulation                                                        | Fit                                       |
+| --------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------- |
+| S8: no cards, unfinished at 5, 4, 3           | no cards, after round 8: 5.6, 4.5, 3.4. Mercenaries 2.1, not 4    | good for players, low for mercenaries     |
+| S16: 4 players, about 3 rounds, no battle     | fastest 4-player games end in round 3. Games with no battle: 1 in 80 | possible, but rare                     |
+| S9: longer when evenly matched                | stalls come from players stuck near 5 crowns                      | agrees                                    |
+| S9: about 3 hours with 3 players              | no round count reported                                           | can't be checked                          |
+| S10: 3.5 hours with two mercenary armies      | official 2-player games take 6 rounds, or stall without cards     | can't be checked                          |
+
+**Also tried, 60 games a cell, and dropped:** targets of 9 or 10 with a stop at 8 (up to 38% tied), a cap of two crown cards, cards at 15 coins, a permanent crown for taking a rival's city (the better player's edge mostly vanished), a crown for the largest kingdom, and winning by a lead of 2 at rounds 4, 8, or 12.
+
+**Limits:** no report gives rounds and minutes together, so the clock on `pace.typ` is a guess. Bots don't negotiate, bluff, or gang up. Bots were trained on the official rules, not the coronation rules. Mercenary bids are random, Kiev's tax value is assumed to be 2, and two city bonuses are left out.
+
+**Next:** play B once and fill in the log on `pace.typ`.
 
 Raw excerpts: `research/cache/risk-europe/`.

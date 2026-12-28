@@ -27,7 +27,7 @@
 
   #branch[4P][#say[Hold seven crowns at the end of any round and you win.]]
   #branch[2–3P][Mercenary armies fill the empty seats, and the target is 8 crowns for three players or 10 for two. Use the setup on the patch sheet.]
-  #branch[Two-hour night][Lower targets and a last round, at any player count. See the two-hour sheet.]
+  #branch[Two-hour night][Agree how the game ends first: the race, or two coronations. See the two-hour sheet.]
 ]
 
 #beat[Bid, then place kingdoms][
