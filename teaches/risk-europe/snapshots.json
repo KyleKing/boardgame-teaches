@@ -1,0 +1,1907 @@
+{
+ "places": [
+  {
+   "name": "Norway",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Sweden",
+    "Scotland"
+   ]
+  },
+  {
+   "name": "Sweden",
+   "city": "Stockholm",
+   "tax": 3,
+   "links": []
+  },
+  {
+   "name": "Scotland",
+   "city": null,
+   "tax": 0,
+   "links": []
+  },
+  {
+   "name": "Denmark",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Norway",
+    "Sweden",
+    "Friesland",
+    "Saxony"
+   ]
+  },
+  {
+   "name": "Finland",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Sweden",
+    "Novgorod"
+   ]
+  },
+  {
+   "name": "Estonia",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Finland",
+    "Novgorod",
+    "Lithuania",
+    "Smolensk"
+   ]
+  },
+  {
+   "name": "Novgorod",
+   "city": null,
+   "tax": 4,
+   "links": [
+    "Smolensk"
+   ]
+  },
+  {
+   "name": "England",
+   "city": "London",
+   "tax": 3,
+   "links": [
+    "Scotland",
+    "Wales",
+    "Lorraine",
+    "Normandy"
+   ]
+  },
+  {
+   "name": "Ireland",
+   "city": null,
+   "tax": 2,
+   "links": [
+    "Scotland",
+    "Wales"
+   ]
+  },
+  {
+   "name": "Wales",
+   "city": null,
+   "tax": 0,
+   "links": []
+  },
+  {
+   "name": "Lorraine",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Saxony",
+    "Swabia"
+   ]
+  },
+  {
+   "name": "Normandy",
+   "city": null,
+   "tax": 0,
+   "links": []
+  },
+  {
+   "name": "Brittany",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Ireland",
+    "Normandy",
+    "France",
+    "Leon"
+   ]
+  },
+  {
+   "name": "Lithuania",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Polotsk",
+    "Prussia",
+    "Pomerania"
+   ]
+  },
+  {
+   "name": "Smolensk",
+   "city": null,
+   "tax": 0,
+   "links": []
+  },
+  {
+   "name": "Polotsk",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Smolensk",
+    "Prussia",
+    "Rusland"
+   ]
+  },
+  {
+   "name": "Prussia",
+   "city": null,
+   "tax": 0,
+   "links": []
+  },
+  {
+   "name": "Pomerania",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Prussia",
+    "Saxony"
+   ]
+  },
+  {
+   "name": "Rusland",
+   "city": "Kiev",
+   "tax": 2,
+   "links": [
+    "Smolensk"
+   ]
+  },
+  {
+   "name": "Poland",
+   "city": null,
+   "tax": 2,
+   "links": [
+    "Polotsk",
+    "Prussia",
+    "Pomerania",
+    "Rusland"
+   ]
+  },
+  {
+   "name": "Saxony",
+   "city": "Berlin",
+   "tax": 4,
+   "links": []
+  },
+  {
+   "name": "Bohemia",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Pomerania",
+    "Saxony",
+    "Poland",
+    "Highlands",
+    "Franconia"
+   ]
+  },
+  {
+   "name": "Friesland",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Saxony",
+    "Lorraine"
+   ]
+  },
+  {
+   "name": "Franconia",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Saxony",
+    "Lorraine",
+    "Swabia"
+   ]
+  },
+  {
+   "name": "Highlands",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Poland",
+    "Hungary"
+   ]
+  },
+  {
+   "name": "Galicia",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Poland",
+    "Rusland",
+    "Highlands",
+    "Hungary"
+   ]
+  },
+  {
+   "name": "Hungary",
+   "city": null,
+   "tax": 3,
+   "links": [
+    "Venice",
+    "Serbia"
+   ]
+  },
+  {
+   "name": "Bulgaria",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Galicia",
+    "Hungary",
+    "Serbia",
+    "Greece",
+    "Turkey"
+   ]
+  },
+  {
+   "name": "Bavaria",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Highlands",
+    "Bohemia",
+    "Franconia",
+    "Swabia",
+    "Lombardy",
+    "Hungary",
+    "Venice"
+   ]
+  },
+  {
+   "name": "Swabia",
+   "city": null,
+   "tax": 2,
+   "links": []
+  },
+  {
+   "name": "Lombardy",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Swabia",
+    "Rome",
+    "Venice"
+   ]
+  },
+  {
+   "name": "Burgundy",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Swabia",
+    "Lorraine",
+    "France",
+    "Lombardy"
+   ]
+  },
+  {
+   "name": "Venice",
+   "city": null,
+   "tax": 0,
+   "links": []
+  },
+  {
+   "name": "France",
+   "city": "Paris",
+   "tax": 3,
+   "links": [
+    "Lorraine",
+    "Normandy",
+    "Navarre"
+   ]
+  },
+  {
+   "name": "Leon",
+   "city": "Madrid",
+   "tax": 3,
+   "links": [
+    "Navarre",
+    "Valencia",
+    "Portugal",
+    "Morocco"
+   ]
+  },
+  {
+   "name": "Navarre",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Valencia"
+   ]
+  },
+  {
+   "name": "Barcelona",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "France",
+    "Burgundy",
+    "Navarre",
+    "Valencia"
+   ]
+  },
+  {
+   "name": "Rome",
+   "city": "Rome",
+   "tax": 4,
+   "links": [
+    "Sicily",
+    "Sardinia"
+   ]
+  },
+  {
+   "name": "Sicily",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Venice"
+   ]
+  },
+  {
+   "name": "Sardinia",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Tunisia"
+   ]
+  },
+  {
+   "name": "Serbia",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Venice"
+   ]
+  },
+  {
+   "name": "Greece",
+   "city": null,
+   "tax": 2,
+   "links": [
+    "Serbia",
+    "Turkey",
+    "Tunisia"
+   ]
+  },
+  {
+   "name": "Turkey",
+   "city": "Constantinople",
+   "tax": 3,
+   "links": []
+  },
+  {
+   "name": "Tunisia",
+   "city": null,
+   "tax": 0,
+   "links": []
+  },
+  {
+   "name": "Valencia",
+   "city": null,
+   "tax": 0,
+   "links": []
+  },
+  {
+   "name": "Granada",
+   "city": null,
+   "tax": 0,
+   "links": [
+    "Leon",
+    "Valencia"
+   ]
+  },
+  {
+   "name": "Portugal",
+   "city": null,
+   "tax": 0,
+   "links": []
+  },
+  {
+   "name": "Morocco",
+   "city": null,
+   "tax": 0,
+   "links": []
+  },
+  {
+   "name": "Algeria",
+   "city": null,
+   "tax": 3,
+   "links": [
+    "Valencia",
+    "Morocco",
+    "Tunisia"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "players": 3,
+   "start": 3,
+   "after": 2,
+   "first": 0,
+   "crowns": [
+    5,
+    4,
+    6,
+    3
+   ],
+   "score": [
+    0,
+    0,
+    0
+   ],
+   "coins": [
+    4,
+    13,
+    7,
+    5
+   ],
+   "cards": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "supply": 5,
+   "hands": [
+    [
+     "econ",
+     "econ",
+     "split",
+     "split"
+    ],
+    [
+     "econ",
+     "fortify",
+     "siege",
+     "split"
+    ],
+    [
+     "econ",
+     "econ",
+     "siege",
+     "split"
+    ],
+    [
+     "econ",
+     "fortify",
+     "siege",
+     "split"
+    ]
+   ],
+   "boss": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "land": [
+    {
+     "name": "Norway",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Sweden",
+     "seat": 0,
+     "army": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Scotland",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Finland",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Novgorod",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "England",
+     "seat": 3,
+     "army": [
+      8,
+      2,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Ireland",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Wales",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Lorraine",
+     "seat": 1,
+     "army": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Brittany",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Pomerania",
+     "seat": 1,
+     "army": [
+      6,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Rusland",
+     "seat": 2,
+     "army": [
+      6,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Poland",
+     "seat": 2,
+     "army": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Saxony",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Galicia",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Hungary",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Bulgaria",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Swabia",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Burgundy",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "France",
+     "seat": 1,
+     "army": [
+      6,
+      0,
+      1,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Leon",
+     "seat": 0,
+     "army": [
+      11,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Rome",
+     "seat": 3,
+     "army": [
+      23,
+      0,
+      2,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Greece",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Turkey",
+     "seat": 2,
+     "army": [
+      3,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    }
+   ],
+   "out": 0
+  },
+  {
+   "players": 3,
+   "start": 7,
+   "after": 6,
+   "first": 1,
+   "crowns": [
+    6,
+    8,
+    7,
+    2
+   ],
+   "score": [
+    5,
+    7,
+    5
+   ],
+   "coins": [
+    15,
+    11,
+    8,
+    0
+   ],
+   "cards": [
+    2,
+    3,
+    2,
+    0
+   ],
+   "supply": 1,
+   "hands": [
+    [
+     "econ",
+     "fortify",
+     "siege",
+     "split"
+    ],
+    [
+     "fortify",
+     "siege",
+     "split",
+     "split"
+    ],
+    [
+     "econ",
+     "fortify",
+     "split",
+     "split"
+    ],
+    [
+     "econ",
+     "fortify",
+     "king",
+     "split"
+    ]
+   ],
+   "boss": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "land": [
+    {
+     "name": "Sweden",
+     "seat": 1,
+     "army": [
+      17,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Scotland",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Finland",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Novgorod",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "England",
+     "seat": 0,
+     "army": [
+      1,
+      4,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Ireland",
+     "seat": 3,
+     "army": [
+      3,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Wales",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Lorraine",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Normandy",
+     "seat": 0,
+     "army": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Brittany",
+     "seat": 2,
+     "army": [
+      10,
+      0,
+      1,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Lithuania",
+     "seat": 3,
+     "army": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Smolensk",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Polotsk",
+     "seat": 3,
+     "army": [
+      16,
+      0,
+      1,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Pomerania",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Rusland",
+     "seat": 3,
+     "army": [
+      8,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Poland",
+     "seat": 0,
+     "army": [
+      5,
+      0,
+      1,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Saxony",
+     "seat": 0,
+     "army": [
+      5,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Bohemia",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Highlands",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Galicia",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Hungary",
+     "seat": 1,
+     "army": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Bulgaria",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Bavaria",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Swabia",
+     "seat": 2,
+     "army": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Lombardy",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Burgundy",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "France",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Leon",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Navarre",
+     "seat": 0,
+     "army": [
+      5,
+      0,
+      2,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Rome",
+     "seat": 2,
+     "army": [
+      5,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Greece",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Turkey",
+     "seat": 1,
+     "army": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Valencia",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Algeria",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    }
+   ],
+   "out": 0
+  },
+  {
+   "players": 4,
+   "start": 3,
+   "after": 2,
+   "first": 0,
+   "crowns": [
+    4,
+    3,
+    4,
+    5
+   ],
+   "score": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "coins": [
+    12,
+    10,
+    8,
+    5
+   ],
+   "cards": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "supply": 4,
+   "hands": [
+    [
+     "econ",
+     "fortify",
+     "fortify",
+     "split"
+    ],
+    [
+     "econ",
+     "fortify",
+     "siege",
+     "split"
+    ],
+    [
+     "econ",
+     "fortify",
+     "siege",
+     "split"
+    ],
+    [
+     "econ",
+     "fortify",
+     "fortify",
+     "king"
+    ]
+   ],
+   "boss": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "land": [
+    {
+     "name": "Norway",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Sweden",
+     "seat": 1,
+     "army": [
+      9,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Denmark",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Finland",
+     "seat": 1,
+     "army": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Novgorod",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "England",
+     "seat": 0,
+     "army": [
+      1,
+      2,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Lorraine",
+     "seat": 0,
+     "army": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Poland",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Saxony",
+     "seat": 0,
+     "army": [
+      5,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Friesland",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Galicia",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Hungary",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Bulgaria",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Swabia",
+     "seat": 2,
+     "army": [
+      5,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Lombardy",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "France",
+     "seat": 0,
+     "army": [
+      7,
+      0,
+      1,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Rome",
+     "seat": 2,
+     "army": [
+      8,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Sicily",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Greece",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Turkey",
+     "seat": 3,
+     "army": [
+      5,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    }
+   ],
+   "out": 0
+  },
+  {
+   "players": 4,
+   "start": 7,
+   "after": 6,
+   "first": 1,
+   "crowns": [
+    6,
+    6,
+    6,
+    4
+   ],
+   "score": [
+    6,
+    6,
+    4,
+    5
+   ],
+   "coins": [
+    19,
+    16,
+    7,
+    14
+   ],
+   "cards": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "supply": 0,
+   "hands": [
+    [
+     "econ",
+     "econ",
+     "fortify",
+     "fortify"
+    ],
+    [
+     "econ",
+     "econ",
+     "fortify",
+     "split"
+    ],
+    [
+     "econ",
+     "king",
+     "split",
+     "split"
+    ],
+    [
+     "econ",
+     "econ",
+     "split",
+     "split"
+    ]
+   ],
+   "boss": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "land": [
+    {
+     "name": "Norway",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Sweden",
+     "seat": 2,
+     "army": [
+      7,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Scotland",
+     "seat": 0,
+     "army": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Denmark",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "England",
+     "seat": 0,
+     "army": [
+      8,
+      4,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Ireland",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Wales",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Lorraine",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Normandy",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Brittany",
+     "seat": 0,
+     "army": [
+      3,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Pomerania",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Rusland",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Poland",
+     "seat": 2,
+     "army": [
+      2,
+      0,
+      1,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Saxony",
+     "seat": 2,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Bohemia",
+     "seat": 2,
+     "army": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Franconia",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Galicia",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Hungary",
+     "seat": 3,
+     "army": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Bulgaria",
+     "seat": 3,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Bavaria",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Swabia",
+     "seat": 1,
+     "army": [
+      8,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Lombardy",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Burgundy",
+     "seat": 0,
+     "army": [
+      2,
+      0,
+      1,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "France",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Leon",
+     "seat": 0,
+     "army": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Navarre",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Barcelona",
+     "seat": 0,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Rome",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    },
+    {
+     "name": "Sicily",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Serbia",
+     "seat": 1,
+     "army": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Greece",
+     "seat": 1,
+     "army": [
+      8,
+      0,
+      0,
+      0
+     ],
+     "castle": false
+    },
+    {
+     "name": "Turkey",
+     "seat": 3,
+     "army": [
+      5,
+      0,
+      0,
+      0
+     ],
+     "castle": true
+    }
+   ],
+   "out": 0
+  }
+ ]
+}

@@ -69,6 +69,9 @@ The working principles:
   Its rules are tested with `node prototypes/teach-lab.test.mjs`
 - `scripts/odds.mjs` computes the odds and card counts printed on the Risk:
   Europe and Forest Shuffle sheets
+- `teaches/risk-europe/ideas.toml` tracks every house rule considered, kept or not.
+  `testkit.typ` prints it as a verdict page, and each `sim` line reruns its numbers
+  with `node scripts/risk-europe-sim.mjs try 3 300 <sim>`
 - `docs/scans-needed.md` lists the photos and pages the sheets still need
 - `HANDOFF.md` lists open questions and next steps
 - Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run export` copies them to iCloud Drive for Preview on the iPad
@@ -104,7 +107,7 @@ mise run spell            # typos
 | Looot                 | final, our own rulings marked °                                  |
 | Moon Colony Bloodbath | draft, gaps marked on the sheet                                  |
 | Pax Pamir 2e          | corrected against the rulebook, with optional goal cards         |
-| Risk: Europe          | final, with 2 and 3 player setup and battle odds                 |
+| Risk: Europe          | ready for a table test, with two-hour and solo versions on trial |
 | Set a Watch           | ready for a table test                                           |
 | Sky Team              | new, with every module and Turbulence                            |
 | Take Time             | draft, Mirage rules unread                                       |

@@ -49,7 +49,7 @@
 
   *Control buys denial as well as attacks.* The army you pay for this round is one your rival can't use on you. The coins stay in its treasury for whoever controls it next.
 
-  One review found the 2 and 3 player rules unsatisfying and recommends four (S5 in `sources.md`), so try it once before planning a night around it.
+  One review found the 2 and 3 player rules unsatisfying and recommends four (S5 in `sources.md`).
 ]
 
 #section[#official Kingdom Missions]
@@ -57,6 +57,18 @@
 #patch(
   "~4",
 )[Crown cards can't be bought. A King Me bonus lets you draw two crown cards and keep one as a secret mission. Complete it and reveal it for a permanent crown, and for its bonus from the next round on. A player with no cities survives only with a completed mission, not a held card.]
+
+#section[#ontrial Two coronations]
+
+#patch(
+  "=1",
+)[No target. Play eight rounds. Score your crowns after round 4, plus double your crowns after round 8. Highest total wins, then most crowns now, then the usual tie-breakers.]
+
+#patch(
+  "~4",
+)[Write down crowns after the battles of rounds 4 and 8. With three players, bid for the mercenaries only in rounds 1 and 5, and the winner runs them for four rounds.]
+
+Clock and log: `pace.typ`. Card-driven opponent: `regent.typ`.
 
 #section[City bonuses]
 
