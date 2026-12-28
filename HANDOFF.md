@@ -13,6 +13,14 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. **Clank! expansions.** Which ones do you own, if any?
 1. **Template ideas from chapter 7.** Which to build: `point`, `pitch`, `paths`, version stamp, debrief card
 
+## New on 2026-12-28
+
+- `veiled-fate/veiled-fate.typ` and `patches.typ`: a missing rule (two slots sharing one icon), every God Power cost, and rulings from the designer. Two gaps closed
+- `veiled-fate/practice.typ`: a scripted one-Quest demo, a rehearsal ladder, two-handed play, and eight questions for a listener
+- `veiled-fate/rivals.typ`: a card-driven solo opponent with a hidden Demi, and cut-out cards. Balanced in simulation, unplayed
+- `veiled-fate/testkit.typ` and `ideas.toml`: the same kit as Risk, with two boards to replay
+- `scripts/veiled-fate-sim.mjs`: whole games, with Hadria, Servants, and the Rivals. It guesses the mix of the Fate deck and stands in for 21 unread Quests
+
 ## New on 2026-12-27
 
 - `clank`: the Master Thief Edition, with Wandering Monsters, player counts, and a table for people who know the 2016 edition. Written from the full official rulebook, then checked by a second reader
@@ -32,6 +40,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 ## Next steps, in priority order
 
 1. Risk: Europe: work through `testkit.typ` from step 1. Copy each verdict into `ideas.toml`, add a `[[log]]` entry, and move a rule to a sheet only when its status becomes `trial`
+1. Veiled Fate: run the demo in `practice.typ` with the real cards, then record one take of the teach. Count the Fate cards while the box is open
 1. Teach one of the new sheets, score the 8 Likert items in its `sources.md`, and treat any item below 4 as a fix
 1. Pax Pamir: play once with the goal cards face up, then note whether new players said their choices were their own
 1. Paste or screenshot BGG threads, since BGG blocks automated reading. The most useful first:
@@ -43,7 +52,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. Work through `docs/scans-needed.md` as photos arrive, and tick each line when its `#gap` is closed
 1. Clank! house rules, once BGG can be read. Kyle remembers a conveyor belt for the row with two players, and discard rules that improve deck building. `teaches/clank/sources.md` lists what to extract. Then write each as a `°` patch with its price and its limit, and compare the dragon attacks per round before and after with a script like `scripts/odds.mjs`
 1. Check the 7 Wonders Duel Agora and Pantheon patches against Kyle's copies. Kyle plans to play both solo and with two
-1. Look for community house rules for Veiled Fate and Set a Watch once BGG text is available
+1. Look for community house rules for Veiled Fate and Set a Watch once BGG text is available, and for a fan solo mode for Veiled Fate
 1. Pilot the chosen template ideas on Moon Colony Bloodbath first, then Pax Pamir. Edit `template/teach.typ` and `docs/teach-format.md` together. Decide where images live before adding a labeled diagram
 1. Open the Wingspan, Cascadia, Azul, Heat, and Root Learn to Play PDFs in a viewer. The research tools could not read their layouts
 1. Tighten the Wavelength ladder if a one-page card matters. It spills about four bullets onto page 2

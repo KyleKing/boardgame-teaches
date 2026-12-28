@@ -17,7 +17,8 @@ That folder is not tracked, so scans stay off GitHub and never reach a cloud ses
 - [ ] **Long Shot, one player board.** The odds column, by horse and finish position
 - [ ] **Set a Watch, Camp board.** Which spaces carry a coin
 - [ ] **Set a Watch, all Item cards**, laid out in one photo. Costs
-- [ ] **Veiled Fate, the God Power cards**, base and any expansion copies side by side. Costs, which changed between printings
+- [ ] **Veiled Fate, the 96 Fate cards, counted by type:** Feather, Double Feather, Scorpion, Double Scorpion, and +2. No photo needed. The simulator guesses this
+- [ ] **Veiled Fate, all 36 Quest cards**, laid out in two or three photos. We have read 15, and need them for the simulator and the practice boards
 - [ ] **Moon Colony Bloodbath, bottom of the box.** Publisher and player count
 - [ ] **Moon Colony Bloodbath, the Event cards that lose people:** Flare, Accident, Airlock Test, Moonquake, and Power Failure. How many people each one loses
 - [ ] **Risk: Europe, all eight order cards of one color**, in one photo. Confirms the card counts on the player aid
@@ -29,7 +30,7 @@ That folder is not tracked, so scans stay off GitHub and never reach a cloud ses
 - [ ] **Take Time, whatever is inside the Rebirth sleeve.** The rule it adds, and whether it stacks with Mirage. This is a spoiler, so skip it if you haven't opened it
 - [ ] **Cavern Shuffle: Lair of the Lich, the whole rulebook.** The sheet still uses prototype rules. Needed: the final difficulty, where the Lich King turns around, "blocked", and reusing the flipped jar
 - [ ] **Cavern Shuffle, the final Lich King card and the Potion of Might**, if the box has one
-- [ ] **Veiled Fate: Tribunal, the rulebook pages on Favors and Rest.** Whether two Abyss to Pools moves force a Rest
+- [ ] **Veiled Fate, the 10 City cards and 12 Age cards.** Two City cards and one Age card (we think Vote of Favor) are unread
 - [ ] **Veiled Fate, the role cards added by expansions.** Which say 2 to 9 players, and which say 3 to 9
 - [ ] **Gather Your Party, the rulebook page listing expansion contents**, plus the Squire, Fighter, and Tactician cards
 

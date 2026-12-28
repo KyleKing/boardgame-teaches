@@ -72,6 +72,9 @@ The working principles:
 - `teaches/risk-europe/ideas.toml` tracks every house rule considered, kept or not.
   `testkit.typ` prints it as a verdict page, and each `sim` line reruns its numbers
   with `node scripts/risk-europe-sim.mjs try 3 300 <sim>`
+- `teaches/veiled-fate/` has the same kit: `practice.typ` to rehearse the teach,
+  `rivals.typ` for solo play, `testkit.typ`, `ideas.toml`, and
+  `node scripts/veiled-fate-sim.mjs`
 - `docs/scans-needed.md` lists the photos and pages the sheets still need
 - `HANDOFF.md` lists open questions and next steps
 - Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run export` copies them to iCloud Drive for Preview on the iPad
@@ -112,7 +115,7 @@ mise run spell            # typos
 | Sky Team              | new, with every module and Turbulence                            |
 | Take Time             | draft, Mirage rules unread                                       |
 | Unstoppable           | new, Harbinger only                                              |
-| Veiled Fate           | draft, card costs unconfirmed                                    |
+| Veiled Fate           | ready for a table test, with practice, solo, and Tribunal sheets |
 | Wavelength            | final, ready for a table test                                    |
 
 The original drafts are archived in `exports/`, from
