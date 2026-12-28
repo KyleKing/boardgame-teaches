@@ -26,8 +26,8 @@
   You're medieval monarchs. Crowns win the game: you get them by holding cities, taking other people's cities, or buying them outright.
 
   #branch[4P][#say[Hold seven crowns at the end of any round and you win.]]
-  #branch[2–3P][Mercenary armies fill the empty seats, and the target is 8 crowns for three players or 10 for two. Use the setup on the patch sheet.]
-  #branch[Two-hour night][Agree how the game ends first: the race, or two coronations. See the two-hour sheet.]
+  #branch[2–3P][Mercenary armies fill the empty seats, and the target is 8 crowns for three players or 10 for two (patch sheet). Or use Regents °?.]
+  #branch[°? Two coronations][No target. Eight rounds. Count crowns after round 4, then again after round 8 for double. Highest total wins.]
 ]
 
 #beat[Bid, then place kingdoms][
@@ -189,6 +189,8 @@ Undisturbed, this kingdom taxes for 10. With the middle disputed, you pick one s
 #exception[Unusable card][still discards at end of round]
 
 #section[Endgame]
+
+#exception[°? Two coronations][round 4 crowns plus double round 8 crowns; tied totals go to most crowns now, then the usual tie-breakers]
 
 #exception[Two players reach the crown target together][most territories wins, then most coins; the First Player Marker counts as 10 coins]
 #exception[Player loses all cities][one grace round to retake one if they hold a crown card, otherwise eliminated; no taxing meanwhile]

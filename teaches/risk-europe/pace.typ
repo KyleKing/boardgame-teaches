@@ -2,7 +2,7 @@
 
 #show: teach-sheet.with(
   title: [Risk: Europe in two hours],
-  meta: [pick one of two ways to end the game · our own rules marked °, on trial until we've played them · 2 to 4 players],
+  meta: [two house rules on trial °? · 2 to 4 players · use one, and say so before you start],
   legend: false,
 )
 
@@ -10,25 +10,17 @@
 
 #say[Ten coins buys a crown nobody can take back. You can buy one a round, and only three of your eight cards can Tax or Spend.]
 
-Tables that miss this can play for hours. Tables that use it usually finish.
+#section[°? Two coronations · try this one first]
 
-#section[A · The race (official, plus a stop)]
+There is no crown target. You always play eight rounds.
 
-Play to the official target: 7 crowns with four players, 8 with three, 10 with two. Expect 5 or 6 rounds, and not much fighting.
+#rule[1 · First coronation.][After the battles of round 4, write down everyone's crowns. Then take back all eight cards.]
 
-#rule[Stop after round 8 °][if nobody has won. Most crowns wins, then most territories, then most coins, with the First Player Marker worth 10.]
+#rule[2 · Second coronation.][After the battles of round 8, write down crowns again and double them.]
 
-#section[B · Two coronations (#housemade)]
+#rule[3 · Highest total wins.][Break ties by crowns now, then territories, then coins, with the First Player Marker worth 10.]
 
-Always eight rounds, with more fighting. There is no crown target.
-
-#rule[1 · First coronation.][After the battles of round 4, everyone writes down their crowns. Then take back all eight cards.]
-
-#rule[2 · Second coronation.][After the battles of round 8, write down your crowns again and double them.]
-
-#rule[3 · Highest total wins.][Break ties by crowns held now, then territories, then coins, as above.]
-
-#rule[4 · Three players: bid for the mercenaries twice.][Bid in rounds 1 and 5, after placing orders. The winner runs that army for four rounds. With two players, bid every round as normal.]
+#rule[4 · Three players: bid for the mercenaries in rounds 1 and 5 only.][Bid after placing orders. The winner runs that army for four rounds. With two players, bid every round as normal.]
 
 #table(
   columns: (1fr, auto, auto, auto),
@@ -38,11 +30,59 @@ Always eight rounds, with more fighting. There is no crown target.
   [Ben], [4], [7 #sym.times 2], [*18*],
 )
 
-#section[Clock]
+*Why:* games can stall for hours or end before anyone fights. *Drop it if* round 8 feels decided at round 4, or you miss the race.
 
-Teach done by 0:25, round 4 by 1:10, round 8 by 1:55. That is 11 minutes a round. If 1:35 passes, the next round to start is the last, and in B it is the second coronation. Use a one-minute timer for choosing cards.
+#section[°? The race, with a stop · closest to official]
 
-*Faster dice, same odds:* in a footmen-only battle, while the attacker has 5 or more and the defender 4 or more, roll two general attacks side by side in separate groups of 5 dice.
+Play to 7 crowns with four players, 8 with three, 10 with two. If nobody has won after round 8, stop. Most crowns wins, with the same tie-breakers. Expect 5 or 6 rounds and less fighting.
+
+*Why:* some tables never reach the target. *Drop it if* the stop often lands on a tie.
+
+#section[Keep it moving]
+
+- One-minute timer for choosing cards
+- If 1:35 passes, the next round to start is the last. With coronations, it is the second one
+- In a footmen-only battle, while the attacker has 5 or more and the defender 4 or more, roll two general attacks side by side in separate groups of 5 dice. The odds are the same
+
+#new-sheet[Timing log · one a night]
+
+#do[Start a stopwatch as the teach begins. Each round, write the time when cards are down, and again when the last battle ends. Target is a guess at 11 minutes a round.]
+
+#let blank = (columns, rows) => table(
+  columns: columns,
+  align: center,
+  stroke: hairline,
+  inset: 5pt,
+  ..rows.flatten()
+)
+
+#blank((auto, auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), (
+  ([*Round*], [*Target*], [*Cards down*], [*Round ends*], [*Battles*], [*A*], [*B*], [*C*], [*D*]),
+  ([Teach], [0:25], [], [], [], [], [], [], []),
+  ..range(1, 9).map(n => {
+    let m = 25 + 11 * n
+    let time = str(calc.quo(m, 60)) + ":" + if calc.rem(m, 60) < 10 { "0" } + str(calc.rem(m, 60))
+    let label = if n in (4, 8) { [*#n* ♛] } else { [#n] }
+    (label, [#time], [], [], [], [], [], [], [])
+  }),
+))
+
+A to D are crowns, and a mercenary army or Regent takes a column too. Tally battles as you roll them.
+
+#v(4pt)
+Date: #h(1fr) Players: #h(1fr) New to it: #h(1fr) \
+#v(4pt)
+#sym.ballot Two coronations #h(1fr) #sym.ballot Race with a stop #h(1fr) #sym.ballot Regents: #h(1fr) \
+#v(4pt)
+Crown cards bought: #h(1fr) Winner: #h(1fr) Totals: #h(1fr)
+
+#section[Then answer these]
+
++ What was slowest: choosing cards, taking turns, or battles?
++ Did it feel finished, or cut off?
++ Did the first coronation change what anyone did in rounds 5 to 8?
++ When did you know who would win?
++ Keep, change, or drop the rule? Change one thing at a time.
 
 #new-sheet[Why games run long · for the curious]
 
@@ -72,36 +112,10 @@ Teach done by 0:25, round 4 by 1:10, round 8 by 1:55. That is 11 minutes a round
 #table(
   columns: (1fr, auto, auto),
   align: (left, center, center),
-  [*Three players who buy crown cards*], [*A · Race*], [*B · Coronations*],
+  [*Three players who buy crown cards*], [*Race*], [*Coronations*],
   [Cities taken in battle, per game], [2.5], [3.8],
   [Tied on the final count], [17%], [13%],
   [Leader after round 4 goes on to win], [70%], [64%],
 )
 
 #text(size: 8pt, fill: muted)[200 games a cell from `scripts/risk-europe-sim.mjs`, so small gaps between columns may be chance. The players are bots that look one round ahead. Nothing here measures minutes. Reports and limits are in `sources.md`.]
-
-#new-sheet[Playtest log · fill in one a night]
-
-#do[Write the clock time when each round ends, then everyone's crowns. M is the mercenaries.]
-
-#let blank = (columns, rows) => table(
-  columns: columns,
-  stroke: hairline,
-  inset: 5pt,
-  ..rows.flatten()
-)
-
-#blank((auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1.4fr), (
-  ([*Round*], [*Time*], [*A*], [*B*], [*C*], [*D or M*], [*Cards sold*]),
-  ..range(1, 9).map(n => ([#n], [], [], [], [], [], [])),
-))
-
-#v(4pt)
-Players: #h(1fr) Teach ended: #h(1fr) Winner: #h(1fr)
-
-#section[Then answer these]
-
-+ Which version did you play, A or B, and did it feel finished or cut off?
-+ Which round felt slowest: planning, turns, or battles?
-+ In B, did the first coronation change what anyone did in rounds 5 to 8?
-+ Score the teach with the eight questions in the `write-teach` skill. Fix anything below 4.
