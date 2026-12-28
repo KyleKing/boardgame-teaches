@@ -1,77 +1,106 @@
 #import "../../template/teach.typ": *
 
 #show: teach-sheet.with(
-  title: [Risk: Europe, three players in two hours],
-  meta: [use with the three-player setup on the patch sheet · house rules marked °, on trial until we've played them],
+  title: [Risk: Europe in two hours],
+  meta: [our own rules marked °, on trial until we've played them · use with the 2 or 3 player setup on the patch sheet],
   legend: false,
 )
 
+#section[Pick your column (#housemade)]
+
+#table(
+  columns: (1fr, auto, auto, auto),
+  align: (left, center, center, center),
+  [], [*2 players*], [*3 players*], [*4 players*],
+  [Crowns to win, official], [10], [8], [7],
+  [*Crowns to win tonight*], [*9*], [*7*], [*6*],
+  [*Last round*], [*14*], [*10*], [*8*],
+  [Mercenaries], [stand still], [stand still], [none],
+)
+
+#rule[1 · A fixed end.][Stop after the last round in your column. If the clock passes 1:35 first, the next round to start is the last. Say so before anyone places orders.]
+
+#rule[2 · Most crowns wins at the end.][Break ties the official way: most territories, then most coins, with the First Player Marker worth 10.]
+
+#rule[3 · Mercenaries stand still.][Set up their cities, footmen, and castle as normal. They get no coins and no order deck, take no turns, and nobody bids for them. They defend when attacked, and still can't win.]
+
+#rule[4 · One minute to plan.][Everyone picks both cards at once. When the timer ends, place two cards and go.]
+
 #section[Say this before round one]
 
-#say[Round eight is the last round. Most crowns wins, or eight crowns wins sooner.]
+#say[Ten coins buys a crown nobody can take back. Only three of your eight cards can Tax or Spend, so plan for it.]
 
-#say[Ten coins buys a crown nobody can ever take back. If you can't take a city this round, that's how you score.]
-
-#section[Four changes (#housemade)]
-
-#rule[1 · A fixed end.][Play stops after round 8, which is twice through your order cards. If the clock reaches 1:35 first, the next round to start is the last. Announce the last round before anyone places orders.]
-
-#rule[2 · Most crowns wins.][Break ties the official way: most territories, then most coins, with the First Player Marker worth 10. The mercenaries still can't win.]
-
-#rule[3 · One minute to plan.][Everyone picks both cards at once. When the timer ends, anyone not ready places two cards without more thought.]
-
-#rule[4 · Bid on a count of three.][One bid each for the mercenaries, no table talk once hands are out. Ties roll off as normal.]
-
-#section[Clock]
+#section[Clock for three players]
 
 #table(
   columns: (auto, 1fr),
   [*By*], [*You should have finished*],
-  [0:25], [Teach, bids, and the two-city draft],
-  [0:45], [Round 2],
-  [1:05], [Round 4. Everyone takes back all eight cards],
-  [1:25], [Round 6],
-  [1:45], [Round 8, then count crowns],
+  [0:25], [Teach, bid, and the two-city draft],
+  [1:00], [Round 4. Everyone takes back all eight cards],
+  [1:25], [Round 7],
+  [1:50], [Round 10, then count crowns],
 )
-
-This allows ten minutes a round, and the 1:35 cutoff holds two hours if rounds stay under about 12. Behind at 1:05? Say so, and expect the clock to end it.
 
 #section[Roll big battles faster, same odds]
 
-Footmen against footmen only: while the attacker has 5 or more and the defender 4 or more, roll two general attacks side by side. Use 10 of the 12 dice in two separate groups. Ten against ten drops from about 8 throws to 5.
+Footmen against footmen only: while the attacker has 5 or more and the defender 4 or more, roll two general attacks side by side, in two separate groups of 5 dice. Ten against ten drops from about 8 throws to 5.
 
-#new-sheet[Why three-player games run long]
+#new-sheet[Why games run long · for the curious]
 
-#section[The crowns can run out before anyone wins]
-
-The board holds 16 crowns: 15 cities, with Rome worth two. The eight crown cards are the only others.
+#section[Three players, simulated]
 
 #table(
-  columns: (1fr, auto),
-  align: (left, center),
-  [*Three evenly matched players, target 8*], [*Crowns each*],
-  [Nobody buys crown cards], [4.7],
-  [All eight cards bought], [7.3],
-  [All eight bought, mercenaries wiped out], [8.0],
+  columns: (1fr, auto, auto, auto),
+  align: (left, center, center, center),
+  [*Rules*], [*Typical round it ends*], [*Slowest tenth*], [*Under 2 hours*],
+  [Official], [15], [25 or more], [16%],
+  [Nobody buys crown cards], [usually none by 40], [none by 40], [0%],
+  [Everyone hits the leader], [15], [29 or more], [14%],
+  [No luck in battles], [16], [29 or more], [16%],
+  [One extra Tax or Spend card], [10], [20 or more], [42%],
+  [Play to 7], [10], [17 or more], [44%],
+  [Mercenaries stand still], [11], [21 or more], [61%],
+  [*All of tonight's rules*], [*8*], [*10, the last*], [*100%*],
 )
 
-The first two rows assume the mercenaries keep only the two cities they start with. Unless the mercenaries are wiped out, an even game leaves nobody at 8, so cities change hands until someone breaks away. One family stopped after two and a half hours at 5, 4, and 3 crowns, with 4 for the mercenaries. They had bought no crown cards.
+#section[What it means]
 
-#section[What stretches a game, and what answers it]
+#exception[Crown cards are the engine][the board holds 16 crowns, so three even players get about 5 each. Without cards, cities just change hands]
+#exception[Your deck rations the economy][three Tax or Spend cards in every four rounds. Waste one and a crown slips a whole cycle]
+#exception[Mercenaries cost time twice][two extra turns and an auction each round, and they undo progress. Standing still saves about 3 minutes a round]
+#exception[Bad dice hardly matter][one battle hurts, but luck doesn't make the game longer]
+#exception[A stop alone isn't enough][at 8 crowns, only 6% of games are won by round 8. Lowering the target is what lets someone win outright]
 
-#exception[Even players][crowns move between you and the total doesn't grow. Buy crown cards, and stop at round 8]
-#exception[Everyone hits the leader][expect it at 6 or 7 crowns. A purchased crown survives it, a city may not]
-#exception[Mercenaries used as a wrecking ball][whoever pays can undo a round of someone else's work. The fixed end limits how often]
-#exception[Slow planning][a first game is worst. Read the cards before round one, then use the timer]
-#exception[Big footman stacks][more throws per battle. Roll in pairs, or mix in archers and cavalry]
+#section[Limits]
 
-#section[What this costs you]
+With tonight's rules, 84% of simulated three-player games reach 7 crowns by the end of round 10. That falls to 57% if people rarely buy crown cards.
 
-A fixed end means the last round is a scramble, and more games are decided on crowns held than on reaching 8. If that keeps happening, try a target of 7 before adding rounds.
+#text(size: 8pt, fill: muted)[300 games a row from `scripts/risk-europe-sim.mjs`. The players are simple bots and the minutes are guesses, so trust the order of the rows more than the numbers. Real play reports are in `sources.md`.]
 
-Leave Kingdom Missions out of a timed game. That variant removes the crown purchase, which is the steadiest way to finish.
+#new-sheet[Playtest log · fill in one a night]
 
-#text(
-  size: 8pt,
-  fill: muted,
-)[Play reports and links are in `sources.md`. Crown shares and throw counts come from `scripts/odds.mjs`. The minutes are a target, not measurements.]
+#do[Write the clock time when each round ends, then everyone's crowns. M is the mercenaries.]
+
+#let blank = (columns, rows) => table(
+  columns: columns,
+  stroke: hairline,
+  inset: 5pt,
+  ..rows.flatten()
+)
+
+#blank((auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1.4fr), (
+  ([*Round*], [*Time*], [*A*], [*B*], [*C*], [*D or M*], [*Cards sold*]),
+  ..range(1, 15).map(n => ([#n], [], [], [], [], [], [])),
+))
+
+#v(4pt)
+Players: #h(1fr) Teach ended: #h(1fr) Won by: target / last round #h(1fr)
+
+#section[Then answer these]
+
++ Which round felt slowest, and was it planning, turns, or battles?
++ Did the last round feel like a finish or a cutoff?
++ Did anyone miss bidding for the mercenaries?
++ Score the teach with the eight questions in the `write-teach` skill. Fix anything below 4.
+
+If two games in a row hit the last round, lower the target by 1. If one ends by round 5, raise it by 1.

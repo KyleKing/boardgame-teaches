@@ -18,6 +18,7 @@ Risk: Europe (Hasbro, 2015) is a 2 to 4 player medieval game with King's Orders 
 | S12 | https://letsplayriskonline.com/risk-board-games/risk-europe/                                                  | review                               | "normally" 60 to 90 minutes, player count not given                      | opinion, read in full                |
 | S13 | https://boardgamegeek.com/thread/2283050/automatedbot-player-for-risk-europe                                  | thread                               | mercenary bidding can be unsatisfying                                    | opinion, search summary only         |
 | S14 | https://boardgamegeek.com/filepage/137627/empires-alternate-rules-for-2-or-3-players                          | fan rules page                       | replaces mercenaries because they are unpredictable                      | opinion, search summary only         |
+| S15 | https://fischpott.com/risiko-europa-brettspiel/                                                               | review (German)                      | three tax or spend turns, then five other orders before the next         | first-hand, read in full             |
 
 Reddit returned a network-policy block to curl. BGG returned 403, so the threads below appear only as search snippets.
 
@@ -61,6 +62,28 @@ Researched 2026-12-28. Only three reports time actual play: S8 (3 players), S9 (
 
 With 3 players the target is 8. If the mercenaries hold only their two starting cities, an even split gives 4.7 crowns each without cards and 7.3 with all eight.
 
-**Pace targets.** Ten minutes a round and the 1:35 cutoff on `pace.typ` are guesses. No source gives a round count or minutes per round. Write down when each round ends in the first game, then change them.
+**Order deck.** Three Tax or Spend cards (one with King Me), two Expand or Manoeuvre with Fortify, one with Siege Assault, and two Split Expand or Manoeuvre. The card types are pictured in S1 (p. 10 to 13). The counts come from a search summary of S9, and S15 agrees on three and five. Count a real deck to close the `#gap` on the player aid.
+
+## Simulation
+
+`scripts/risk-europe-sim.mjs` plays whole games with simple bots on the real map. `pace.typ` shows the three-player results, 300 games a row.
+
+| Players | Rules           | Rounds, 10th / 50th / 90th percentile | Minutes, same     | Reached the target |
+| ------- | --------------- | ------------------------------------- | ----------------- | ------------------ |
+| 2       | official        | 13 / 26 / 40, the simulation limit    | 166 / 306 / 484   | 74%                |
+| 2       | `pace.typ`      | 5 / 10 / 14                           | 49 / 80 / 102     | 73%                |
+| 3       | official        | 9 / 15 / 25                           | 114 / 176 / 303   | 98%                |
+| 3       | `pace.typ`      | 5 / 8 / 10                            | 57 / 85 / 102     | 84%                |
+| 4       | official        | 6 / 10 / 19                           | 79 / 119 / 218    | 100%               |
+| 4       | `pace.typ`      | 5 / 6 / 8                             | 65 / 85 / 105     | 67%                |
+
+- **Against real play:** the three-player median of 176 minutes sits near S9's 3 hours. The four-player median of 119 is shorter than S9's 2.5 to 3.5 hours, so the bots or the minute guesses run fast there
+- **Without crown cards** three-player games usually had no winner by round 40, which matches the stall in S8
+- **Slow tables:** if every round takes 30% longer, the slowest tenth of `pace.typ` games pass 125 minutes, so the 1:35 cutoff is needed
+- **Limits:** the minutes per action are guesses, no source gives a round count, mercenary bids are random, Kiev's tax value is assumed to be 2, and the Berlin and Kiev bonuses, elimination, and buying castles are left out. "No luck" replaces each battle with a rough average result
+
+**Rejected:** stopping after round 8 at the official target of 8. Only 6% of three-player games had a winner by then, 26% ended tied for most crowns, and the round-8 leader went on to win only 55% of the longer games.
+
+**Next:** fill in the log on page 3 of `pace.typ` and replace the minute guesses.
 
 Raw excerpts: `research/cache/risk-europe/`.
