@@ -25,6 +25,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 - `risk-europe/pace.typ`: two house rules on trial, two coronations or the race with a stop, plus a timing log. Chosen with `scripts/risk-europe-sim.mjs`, unplayed
 - `risk-europe/regent.typ`: a card-driven opponent for solo play or empty seats, cut-out cards, and uses for a second Risk box. Balanced in simulation, unplayed
 - `risk-europe/ideas.toml`: every house rule considered, with its status, reason, and drop rule. Retired ideas stay, so nobody tests them twice
+- `risk-europe/tonight.typ`: a three-player evening on the iPad, official rules plus the round 8 stop, with picture pages for battles and movement. The art is in `risk-europe/art/`
 - `risk-europe/testkit.typ`: letter pages to annotate on the iPad, with a battle bench, four mid-game boards, a game log, and a verdict page printed from `ideas.toml`
 - `pax-pamir-2e`: corrections from a second rulebook check, plus `goal-cards.typ`, a printable set of six optional goals
 - `scripts/odds.mjs` computes every percentage and expected count on the Risk and Forest Shuffle sheets
@@ -32,7 +33,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 
 ## Next steps, in priority order
 
-1. Risk: Europe: work through `testkit.typ` from step 1. Copy each verdict into `ideas.toml`, add a `[[log]]` entry, and move a rule to a sheet only when its status becomes `trial`
+1. Risk: Europe: play `tonight.typ` and keep its score page. Then work through `testkit.typ` from step 1. Copy each verdict into `ideas.toml`, add a `[[log]]` entry, and move a rule to a sheet only when its status becomes `trial`
 1. Teach one of the new sheets, score the 8 Likert items in its `sources.md`, and treat any item below 4 as a fix
 1. Pax Pamir: play once with the goal cards face up, then note whether new players said their choices were their own
 1. Paste or screenshot BGG threads, since BGG blocks automated reading. The most useful first:
