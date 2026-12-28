@@ -1,6 +1,9 @@
 // Simulates whole games of Risk: Europe to compare house rules.
 //   node scripts/risk-europe-sim.mjs [games] [players]
 //   node scripts/risk-europe-sim.mjs [games] regents [players]
+//   node scripts/risk-europe-sim.mjs try [players] [games] retreat=0.25 plunder=1
+//   node scripts/risk-europe-sim.mjs snapshots > teaches/risk-europe/snapshots.json
+// `try` compares any RULES below with the printed house rules.
 // Players look one round ahead: they try each pair of cards, score the board that
 // results, and pick the best with some error. WEIGHTS came from self-play
 // (scripts/risk-europe-tune.mjs). Compare rows. Don't read a row as a forecast.
@@ -46,7 +49,6 @@ const CROWN = NAMES.map((n) => (n === "Rome" ? 2 : TAX[id[n]] ? 1 : 0));
 const { England, France, Leon, Saxony, Sweden, Turkey } = id;
 
 const HAND = ["econ", "econ", "king", "fortify", "fortify", "siege", "split", "split"];
-const COST = [1, 2, 3, 10];
 const CAP = [35, 12, 12, 4];
 const MIGHT = [1, 1.6, 2.3, 2.5];
 
@@ -72,10 +74,18 @@ export const RULES = {
   lead: null, // [every, by]: win by leading by that much at the end of every nth round
   coronation: 0, // score crowns at the end of every nth round, highest total wins at the cap
   finale: 1, // how many times the last coronation counts
+  retreat: 0, // after each pass, a side whose chance is below this withdraws
+  rear: 1, // units lost when withdrawing
+  plunder: 0, // times the tax value paid for taking a city in battle
+  conqueror: 0, // crowns at each coronation for taking the most rival cities, ties to nobody
+  passes: 99, // most passes before the attacker must withdraw
+  bounty: 0, // coins for holding a territory
+  siege: 10, // Siege Weapon price
   trophy: false, // taking a rival's city in battle earns a permanent crown, once a round
   realm: false, // the largest connected kingdom is worth one crown, ties to nobody
   harvest: false, // everyone taxes for free whenever cards return to hand
   purse: 0, // extra starting coins
+  snap: null, // [rounds]: also return the board after these rounds
   luck: true, // false: battles go to the likelier winner
   noise: 0.3, // how badly players judge a plan, or one value per player
   regents: 0, // card-driven opponents that replace the mercenaries (regent.typ)
@@ -134,6 +144,9 @@ const copy = (S) => ({ ...S, owner: [...S.owner], army: [...S.army], castle: [..
 
 export function play(options, seed, minds) {
   const o = { ...RULES, ...options };
+  const COST = [1, 2, 3, o.siege];
+  const sacked = Array(6).fill(0);
+  const conquers = (x) => { const m = Math.max(...sacked); return m > 0 && sacked[x] === m && sacked.filter((y) => y === m).length === 1; };
   const rnd = rngFrom(seed);
   const die = () => 1 + Math.floor(rnd() * 6);
   const pick = (list) => list[Math.floor(rnd() * list.length)];
@@ -150,7 +163,7 @@ export function play(options, seed, minds) {
   const base = o.target ?? { 5: 7, 4: 7, 3: 8, 2: 10 }[C] ?? 7;
   const mind = Array.from({ length: P }, (_, i) => minds?.[i] ?? pick(STYLES));
   const shy = Array.from({ length: P }, (_, i) => i < o.novices);
-  const count = { orders: 0, bids: 0, battles: 0, throws: 0, taken: 0 };
+  const count = { orders: 0, bids: 0, attackWins: 0, fled: 0, battles: 0, throws: 0, taken: 0 };
   let round = 1, first = 0, planned = false;
   const spentRound = Array(6).fill(false); // one crown card a round, even with two Spend orders
   const target = () => (o.sink && round >= o.sink[0] ? o.sink[1] : base);
@@ -247,7 +260,7 @@ export function play(options, seed, minds) {
   const value = (Q, s) => {
     const w = mind[s];
     const c = [...Q.cards];
-    let army = 0, threat = 0, reach = 0, land = 0;
+    let taking = 0, loot = 0, army = 0, threat = 0, reach = 0, land = 0;
     for (let t = 0; t < N; t++) {
       const own = Q.owner[t];
       if (own < 0) continue;
@@ -258,7 +271,7 @@ export function play(options, seed, minds) {
         c[own] += CROWN[t] * (1 - p);
         c[f.s] += CROWN[t] * p + (o.trophy && CROWN[t] && own < C ? p : 0);
         if (own === s) army += mine * (1 - p);
-        if (f.s === s) army += might(f.army) * p;
+        if (f.s === s) army += might(f.army) * p, loot += p * o.plunder * TAX[t], taking += CROWN[t] && own < C ? p : 0;
         continue;
       }
       c[own] += CROWN[t];
@@ -287,8 +300,9 @@ export function play(options, seed, minds) {
     const T = target();
     const coins = Q.coins[s], p = price();
     const bank = shy[s] || Q.buys[s] >= o.limit || !Q.supply ? 0 : Math.min(coins, 2 * p) / p;
-    let v = w.crown * c[s] + w.income * kingdoms(Q, s).income + w.coin * Math.min(coins, 20) + w.idle * Math.max(0, coins - 20) +
+    let v = w.crown * c[s] + w.income * kingdoms(Q, s).income + w.coin * Math.min(coins, 20) + Math.max(w.coin, 0.3) * loot * 2 + w.idle * Math.max(0, coins - 20) +
       w.card * bank + w.army * army - w.threat * w.crown * threat * 0.5 + w.reach * reach + w.land * land - w.rival * rival;
+    if (o.conqueror) v += w.crown * o.conqueror * 0.5 * taking;
     if (!o.coronation) {
       if (c[s] >= T) v += 60 * Math.min(1, c[s] - T + 1);
       if (rival > T - 1) v -= w.danger * 5 * Math.min(1, rival - T + 1);
@@ -518,7 +532,23 @@ export function play(options, seed, minds) {
       const left = lose(w, Math.min(size(w) - 1, Math.round(((size(w) * might(l)) / might(w)) * 0.8)));
       p > 0.5 ? ((a = left), (d = [0, 0, 0, 0])) : ((d = left), (a = [0, 0, 0, 0]));
     }
+    let pass = 0;
+    const haven = (x) => ADJ[t].filter((n) => S.owner[n] === x && !S.foe[n]).sort((p, q) => TAX[q] - TAX[p])[0];
+    const flee = (x, army) => {
+      const h = haven(x);
+      if (h === undefined) return false;
+      const left = lose(army, o.rear);
+      if (size(left)) (S.army[h] = join(S.army[h], left));
+      count.fled++;
+      return true;
+    };
     while (size(a) && size(d)) {
+      if (pass >= 1 && o.retreat) {
+        const p = chance(might(a), might(d), S.castle[t]);
+        if (p < o.retreat && flee(s, a)) { a = [0, 0, 0, 0]; break; }
+        if (1 - p < o.retreat && flee(was, d)) { d = [0, 0, 0, 0]; break; }
+      }
+      if (pass++ >= o.passes && flee(s, a)) { a = [0, 0, 0, 0]; break; }
       let reroll = S.castle[t];
       for (const [i, dice, need] of [[3, 2, 3], [1, 1, 5], [2, 1, 3]]) {
         if (!a[i] && !d[i]) continue;
@@ -551,11 +581,14 @@ export function play(options, seed, minds) {
       if (S.owner[Sweden] === s && !(s >= P && s < C)) S.coins[s] += 4;
       S.owner[t] = s;
       S.army[t] = a;
+      count.attackWins++;
       if (CROWN[t]) {
+        S.coins[s] += o.plunder * TAX[t];
+        if (was < C && s < C && was >= 0) sacked[s]++;
         count.taken++;
         if (o.trophy && was < C && s < C && !won.has(s)) won.add(s), S.cards[s]++;
       }
-    } else if (size(d)) S.army[t] = d;
+    } else if (size(d)) (S.army[t] = d), (S.coins[was] += o.bounty);
     else (S.owner[t] = -1), (S.army[t] = null);
   };
   const won = new Set();
@@ -621,7 +654,7 @@ export function play(options, seed, minds) {
   const out = Array(6).fill(false), grace = Array(6).fill(false);
   const boss = [0, 1, 2, 3, 4, 5];
   const seats = P === 2 && SEATS === 4 ? [0, 2, 1, 3] : [...Array(SEATS).keys()];
-  const history = [], log = [];
+  const history = [], log = [], boards = [];
   const rank = () => {
     const c = crowns(S);
     const land = (s) => S.owner.filter((x) => x === s).length;
@@ -690,14 +723,19 @@ export function play(options, seed, minds) {
     }
     const c = crowns(S);
     if (isCount()) for (let s = 0; s < C; s++) glory[s] += c[s] * (round >= o.cap ? o.finale : 1);
+    if (isCount()) { if (o.conqueror) for (let s = 0; s < C; s++) if (conquers(s)) glory[s] += o.conqueror * (round >= o.cap ? o.finale : 1); sacked.fill(0); }
     const r = rank();
+    if (o.snap?.includes(round)) boards.push({
+      after: round, first, crowns: c.slice(0, SEATS), score: glory.map((x) => x), coins: S.coins.slice(0, SEATS), cards: S.cards.slice(0, SEATS), supply: S.supply, hands: hands.slice(0, SEATS).map((h) => [...h].sort()), boss: boss.slice(0, SEATS),
+      land: NAMES.flatMap((name, t) => (S.owner[t] < 0 ? [] : [{ name, seat: S.owner[t], army: S.army[t], castle: S.castle[t] }])), out: out.filter(Boolean).length,
+    });
     history.push(r[0]);
     log.push({ crowns: c.slice(0, C), sorted: c.slice(0, C).sort((x, y) => y - x), merc: c.slice(C).reduce((x, y) => x + y, 0), taken: count.taken, coins: S.coins.slice(0, P), sold: 8 - S.supply,
       free: S.owner.filter((x, t) => x < 0 && TAX[t]).length, orders: count.orders, bids: count.bids, battles: count.battles, throws: count.throws, siege: S.army.reduce((n, a) => n + (a ? a[3] : 0), 0) });
     const main = (s) => (o.coronation ? glory[s] : c[s]);
     const gap = r.length > 1 ? main(r[0]) - main(r[1]) : 99;
     const reached = !o.coronation && (c[r[0]] >= target() || (o.lead && round % o.lead[0] === 0 && gap >= o.lead[1]));
-    if (reached || r.length < 2 || round >= o.cap) return { round, reached: !!reached || r.length < 2, winner: r[0], gap, history, log, out: out.filter(Boolean).length, sold: 8 - S.supply, ...count };
+    if (reached || r.length < 2 || round >= o.cap) return { round, reached: !!reached || r.length < 2, winner: r[0], gap, history, log, boards, out: out.filter(Boolean).length, sold: 8 - S.supply, ...count };
   }
 }
 
@@ -756,11 +794,50 @@ const regents = (games, players) => {
   line("with 2 neutral footmen per city", { ...cycle, garrison: 2 });
 };
 
-if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[3] === "regents") {
+// Try any mix of RULES against the printed house rules:
+const trial = (players, games, changes) => {
+  const opt = Object.fromEntries(changes.map((x) => {
+    const [k, v] = x.split("=");
+    assert.ok(k in RULES, `unknown rule ${k}, pick from ${Object.keys(RULES).join(" ")}`);
+    return [k, v === undefined ? true : Number.isNaN(Number(v)) ? (v === "true" ? true : v === "false" ? false : v) : Number(v)];
+  }));
+  const base = { players, ...CORONATION, ...(players === 3 ? { mercenaries: "cycle" } : {}) };
+  const pct = (x) => `${Math.round(100 * x)}%`;
+  console.log(`${players} players, ${games} games a row\nrounds | battles | rolls a battle | cities taken | attacker wins | withdrawals | tied | leader after round 4 wins | better player's share of wins (even is 1)`);
+  for (const [name, o] of [["now", base], [changes.join(" ") || "same", { ...base, ...opt }]]) {
+    const g = Array.from({ length: games }, (_, i) => play(o, i + 1));
+    const skill = Array.from({ length: games }, (_, i) => play({ ...o, noise: [0.1, 1.5, 1.5, 1.5] }, i + 9001));
+    const m = (f) => mean(g, f);
+    console.log([m((x) => x.round).toFixed(1), m((x) => x.battles).toFixed(1), (m((x) => x.throws) / m((x) => x.battles)).toFixed(1), m((x) => x.taken).toFixed(1), pct(m((x) => x.attackWins) / m((x) => x.battles)), m((x) => x.fled).toFixed(1), pct(m((x) => x.gap === 0)), pct(m((x) => x.history[3] === x.winner)), (mean(skill, (x) => x.winner === 0) * players).toFixed(2)].join(" | "), " ", name);
+  }
+};
+
+// The most ordinary board out of many games, for the test kit.
+const CITY = { England: "London", France: "Paris", Leon: "Madrid", Saxony: "Berlin", Rome: "Rome", Sweden: "Stockholm", Rusland: "Kiev", Turkey: "Constantinople" };
+const snapshots = (games = 300) => {
+  const list = [];
+  for (const players of [3, 4]) for (const after of [2, 6]) {
+    const boards = Array.from({ length: games }, (_, i) => play({ players, ...CORONATION, ...(players === 3 ? { mercenaries: "cycle" } : {}), snap: [after] }, i + 1).boards[0]).filter((b) => b && !b.out);
+    const shape = (b) => {
+      const by = [...Array(players).keys()].sort((x, y) => b.score[y] + 2 * b.crowns[y] - b.score[x] - 2 * b.crowns[x]);
+      const men = by.map((s) => b.land.filter((t) => t.seat === s).reduce((n, t) => n + size(t.army), 0));
+      return [...by.map((s) => b.score[s] + 2 * b.crowns[s]), ...by.map((s) => b.coins[s] / 3), ...men.map((x) => x / 4), b.land.length / 3];
+    };
+    const all = boards.map(shape), avg = all[0].map((_, i) => mean(all, (x) => x[i]));
+    const best = boards.map((b, i) => [all[i].reduce((n, x, k) => n + (x - avg[k]) ** 2, 0), b]).sort((a, b) => a[0] - b[0])[0][1];
+    list.push({ players, start: after + 1, ...best });
+  }
+  return { places: NAMES.map((name) => ({ name, city: CITY[name] ?? null, tax: TAX[id[name]], links: [...MAP[name]].filter((x) => x > name) })), boards: list };
+};
+
+const isMain = process.argv[1] === fileURLToPath(import.meta.url);
+if (isMain && process.argv[2] === "try") trial(+process.argv[3], +process.argv[4], process.argv.slice(5));
+else if (isMain && process.argv[2] === "snapshots") console.log(JSON.stringify(snapshots(), null, 1));
+else if (isMain && process.argv[3] === "regents") {
   const [, me, games, , players] = process.argv;
   if (players) regents(+games, +players);
   else for (const n of [1, 2, 3, 4]) spawn(process.execPath, [me, games, "regents", n], { stdio: "inherit" });
-} else if (process.argv[1] === fileURLToPath(import.meta.url)) {
+} else if (isMain) {
   const [games = 100, players] = process.argv.slice(2).map(Number);
   if (players) report(players, games);
   else for (const n of [4, 3, 2]) spawn(process.execPath, [process.argv[1], games, n], { stdio: "inherit" });
