@@ -11,6 +11,13 @@ Risk: Europe (Hasbro, 2015) is a 2 to 4 player medieval game with King's Orders 
 | S5  | http://notesfromthefallen.blogspot.com/2017/10/risk-europe.html                                               | review                               | 2P and 3P rules feel weaker, recommends 4P                               | opinion                              |
 | S6  | https://www.youtube.com/watch?v=kMNGGrBMqPA                                                                   | video (Hasbro official instructions) | three ways to win crowns, tie-break order                                | official                             |
 | S7  | https://www.youtube.com/watch?v=V1uhow7etQo                                                                   | video (combat tutorial)              | transcript fetched, nothing beyond S3 used                               | fan                                  |
+| S8  | https://rockymountainnavy.com/2017/10/08/to-be-king-riskeurope-hasbro-2015-gamenight/                         | session report, 3 players            | 2.5 hours, unfinished, crowns 5, 4, 3 and 4 mercenary, no cards bought   | first-hand, one game, read in full   |
+| S9  | https://boardgamegeek.com/thread/1920853/risk-europe-a-detailed-review                                        | review                               | about 3 hours with 3, 2.5 to 3.5 with 4, longer when evenly matched      | first-hand, search summary only      |
+| S10 | https://boardgamegeek.com/video/122834/risk-europe/risk-europe-time-lapse-of-full-game                        | video                                | one 3.5 hour game with two mercenary armies                              | first-hand, search summary only      |
+| S11 | https://spieletest.at/gesellschaftsspiel/24013/Risiko-Europa                                                  | review (German)                      | a player left alone can win quickly without winning battles              | opinion, read in full                |
+| S12 | https://letsplayriskonline.com/risk-board-games/risk-europe/                                                  | review                               | "normally" 60 to 90 minutes, player count not given                      | opinion, read in full                |
+| S13 | https://boardgamegeek.com/thread/2283050/automatedbot-player-for-risk-europe                                  | thread                               | mercenary bidding can be unsatisfying                                    | opinion, search summary only         |
+| S14 | https://boardgamegeek.com/filepage/137627/empires-alternate-rules-for-2-or-3-players                          | fan rules page                       | replaces mercenaries because they are unpredictable                      | opinion, search summary only         |
 
 Reddit returned a network-policy block to curl. BGG returned 403, so the threads below appear only as search snippets.
 
@@ -18,7 +25,7 @@ Reddit returned a network-policy block to curl. BGG returned 403, so the threads
 
 **House rules**
 
-- None found. Search hits showed no tested house rule for the base game. The Kingdom Missions and Mercenary rules are official variants (S4), not house rules. The teach has no `°` markers.
+- None found in play reports. The Kingdom Missions and Mercenary rules are official variants (S4), not house rules. The only `°` rules are our own, on `pace.typ`, and none has been played.
 - The one recurring opinion is that 2 and 3 players play worse than 4 (S5). It is an opinion, not a rule change.
 
 **Common confusions**
@@ -31,10 +38,29 @@ Reddit returned a network-policy block to curl. BGG returned 403, so the threads
 
 **Fixed claims.** The teach carried `#gap` for the 3-player crown target and said 2-player rules were on the rulebook's back page. The target is 8 for 3 players and 10 for 2 players, using mercenary armies (S2, S4), and the Mercenaries section is on page 20 (S1 contents). The English rulebook's page images confirm both (S1).
 
-Unread: BGG threads 1920853 (detailed review), 1814574 (Split Expand), 1686449 (Hasbro mission and mercenary clarification), 1850964 (2-player setup), 3249602 (review series), the BGG files page and condensed rules, the Event Cards expansion rules on Scribd, video u_mo8nNq66o (YouTube 429).
+Unread: BGG threads 1920853 (detailed review), 1814574 (Split Expand), 1686449 (Hasbro mission and mercenary clarification), 1850964 (2-player setup), 3249602 (review series), 3542295 (why it is a favorite), the BGG files page and condensed rules, the Event Cards expansion rules on Scribd, video u_mo8nNq66o (YouTube 429).
 
 **Strategy claim corrected, 2026-12-27.** The teach said new players overbuy specialists. Exact odds from `scripts/odds.mjs` say the reverse for a mixed army: 6 footmen with 2 cavalry beats 10 footmen 92% of the time, against 72% for the same 12 silver in footmen. Specialists with no footmen in front do worse. The model assumes each side loses its cheapest units first, and leaves out castles.
 
 **City bonuses.** The crib shortens each tile. London, Paris, and Madrid all trigger when you collect that city's tax (S2 for Paris and Madrid).
+
+## Why the listed time is 45 to 180 minutes
+
+Researched 2026-12-28. Only three reports time actual play: S8 (3 players), S9 (3 and 4), and S10 (two mercenary armies, which is the 2-player setup). They run from 2.5 to 3.5 hours. No first-hand report of a 45-minute game turned up, and the fast claims (S12) don't say how many played.
+
+| Cause                          | Evidence                                                                                      | Strength                           |
+| ------------------------------ | --------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Evenly matched players         | S9 says so. S8 stalled at 5, 4, 3, and 4 for the mercenaries                                  | two reports                        |
+| Nobody buys crown cards        | S8 bought none. Its crowns add up to 16, every crown on the board                             | one report, plus arithmetic        |
+| No built-in timer              | S9 contrasts classic Risk, where card sets pay out more over time                             | one report                         |
+| Leader gets attacked           | S9, which adds that buying crown cards softens it                                             | one report                         |
+| Mercenaries swing              | S8 used them to batter a rival. S13 and S14 dislike the variant                               | three opinions, no timing evidence |
+| Slow planning in a first game  | S8 names analysis paralysis                                                                   | one report                         |
+| Large footman battles          | `scripts/odds.mjs`: 10 against 10 averages 8.2 throws                                         | computed, share of play unknown    |
+| A quick win by a neglected player | S11                                                                                        | one opinion, explains the short end |
+
+With 3 players the target is 8. If the mercenaries hold only their two starting cities, an even split gives 4.7 crowns each without cards and 7.3 with all eight.
+
+**Pace targets.** Ten minutes a round and the 1:35 cutoff on `pace.typ` are guesses. No source gives a round count or minutes per round. Write down when each round ends in the first game, then change them.
 
 Raw excerpts: `research/cache/risk-europe/`.
