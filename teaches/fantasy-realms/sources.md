@@ -2,12 +2,12 @@
 
 WizKids, 2022, Bruce Glassco. The box holds the original game, The Cursed Hoard, and two promo cards. Read 2026-12-27.
 
-| id  | URL                                                                                                      | type                          | supported                                              | trust         |
-| --- | -------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------ | ------------- |
-| S1  | https://wizkids.com/posters/repository/wizkids/Fantasy-Realms-Deluxe---Rulebook-WEB-2023-01-03.pdf       | rulebook (Deluxe, 2023-01-03) | every rule on both sheets                              | official      |
-| S2  | https://docs.google.com/document/d/16XMDX3uVZtR7CO6cD0OLowSF7Kb96217/export?format=pdf                   | rules summary, author unnamed | cross-check of end counts by mode                      | fan           |
-| S3  | https://www.boardgameblob.com/en/game/fantasy-realms                                                     | rules Q&A with rulebook pages | common mistakes, 2 to 6 players                        | fan, cites S1 |
-| S4  | https://fantasy-realms.github.io/index.html (from wizkids.io/FRApp, the link in S1 p. 5)                 | publisher scoring page        | the page loads and has toggles for both modules        | official      |
+| id  | URL                                                                                                | type                          | supported                                       | trust         |
+| --- | -------------------------------------------------------------------------------------------------- | ----------------------------- | ----------------------------------------------- | ------------- |
+| S1  | https://wizkids.com/posters/repository/wizkids/Fantasy-Realms-Deluxe---Rulebook-WEB-2023-01-03.pdf | rulebook (Deluxe, 2023-01-03) | every rule on both sheets                       | official      |
+| S2  | https://docs.google.com/document/d/16XMDX3uVZtR7CO6cD0OLowSF7Kb96217/export?format=pdf             | rules summary, author unnamed | cross-check of end counts by mode               | fan           |
+| S3  | https://www.boardgameblob.com/en/game/fantasy-realms                                               | rules Q&A with rulebook pages | common mistakes, 2 to 6 players                 | fan, cites S1 |
+| S4  | https://fantasy-realms.github.io/index.html (from wizkids.io/FRApp, the link in S1 p. 5)           | publisher scoring page        | the page loads and has toggles for both modules | official      |
 
 S1 was read in full. The scoring page loaded on 2026-12-27, but nobody has scored a hand with it here.
 
@@ -16,6 +16,7 @@ S1 was read in full. The scoring page loaded on 2026-12-27, but nobody has score
 - "Only deck draws move the clock." A deck turn adds one card to the middle. A turn that takes from the middle removes one and adds one. So the game ends on the tenth deck draw, or the twelfth with Extra Suits. This holds from three players up, unless a Cursed Item says otherwise
 
 - "Part two is often short" (`two-players.typ`). Filling a hand takes each player seven turns. A deck turn adds one card to the middle and a middle turn removes one, so the middle holds 14 cards minus two for each card taken from it. S1 p. 11 ends the game at 12 or more once both hands are full
+
 - The Dragon, Magic Wand, and Beastmaster values in `two-players.typ` come from the card text on S4, not from printed cards
 
 ## House rules and common confusions
