@@ -20,6 +20,7 @@ That folder is not tracked, so scans stay off GitHub and never reach a cloud ses
 - [ ] **Veiled Fate, the God Power cards**, base and any expansion copies side by side. Costs, which changed between printings
 - [ ] **Moon Colony Bloodbath, bottom of the box.** Publisher and player count
 - [ ] **Moon Colony Bloodbath, the Event cards that lose people:** Flare, Accident, Airlock Test, Moonquake, and Power Failure. How many people each one loses
+- [ ] **Risk: Europe, all eight order cards of one color**, in one photo. Confirms the card counts on the player aid
 
 ## Second: a few rulebook pages
 
@@ -58,5 +59,5 @@ That folder is not tracked, so scans stay off GitHub and never reach a cloud ses
 
 ## Not needed
 
-Clank! (Master Thief Edition), Sky Team, Fantasy Realms Deluxe, Forest Shuffle, Risk: Europe, Pax Pamir 2e, and Looot.
+Clank! (Master Thief Edition), Sky Team, Fantasy Realms Deluxe, Forest Shuffle, Pax Pamir 2e, and Looot.
 The full official rules were read online.
