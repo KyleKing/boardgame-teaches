@@ -12,13 +12,14 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. **The `°` mark.** It renders as a tiny tick that reads like an apostrophe. Changing it in `template/teach.typ` affects every teach
 1. **Clank! expansions.** Which ones do you own, if any?
 1. **Template ideas from chapter 7.** Which to build: `point`, `pitch`, `paths`, version stamp, debrief card
+1. **Scoring app.** The five decisions at the end of `docs/scoring-app.md`
 
 ## New on 2026-12-27
 
 - `clank`: the Master Thief Edition, with Wandering Monsters, player counts, and a table for people who know the 2016 edition. Written from the full official rulebook, then checked by a second reader
 - `docs/scans-needed.md`: every photo or page a sheet still needs, by priority
 - Looot: your rulings adopted, in their own `°` section. Harmonies was removed, since the game is leaving the collection. Git history has the three spikes and the notes
-- New teaches: `sky-team` (with every module, Turbulence, and a flight table), `fantasy-realms` (with Cursed Hoard, promos, and Chaos Realms), and `unstoppable` (solo and two players). All were written from the full official rulebooks. A second reader then checked them against the rulebooks, and its fixes are in. None has been taught yet, so the Likert scores are blank
+- New teaches: `sky-team` (with every module, Turbulence, and a flight table), `fantasy-realms` (with Cursed Hoard, promos, and Chaos Realms, now in `archive/`), and `unstoppable` (solo and two players). All were written from the full official rulebooks. A second reader then checked them against the rulebooks, and its fixes are in. None has been taught yet, so the Likert scores are blank
 - `forest-shuffle/all-expansions.typ`: removal counts for all four sets, what mixing does to deer and butterflies, two optional trims, and the publisher's Draft mode
 - `risk-europe/patches.typ`: 2 and 3 player setup, city bonuses, and battle odds
 - `risk-europe/pace.typ`: two house rules on trial, two coronations or the race with a stop, plus a timing log. Chosen with `scripts/risk-europe-sim.mjs`, unplayed
@@ -53,7 +54,7 @@ The branch `claude/hopeful-lamport-rxww6c` holds an earlier Long Shot teach and 
 ## Constraints
 
 - Kyle commits. Do not stage, commit, or push unless Kyle authorizes it. Messages are Conventional Commits, one subject line, no body, no AI references. A cloud session loses its files when it ends, so it commits to its own `claude/` branch
-- Run `mise run format`, `mise run spell`, and `mise run build` before a commit. `scripts/build.sh` globs `teaches/*/*.typ`, so files in deeper folders are not built
+- Run `mise run format`, `mise run spell`, and `mise run build` before a commit. `scripts/build.sh` globs `teaches/*/*.typ` and `archive/*/*.typ`, so files in deeper folders are not built
 - Do not bypass the BGG Cloudflare check. Ask Kyle to paste threads instead
 - Label anything not in the official rulebook as a house rule or interpretation, and mark unverified values with `#gap`
 - Confirm game titles before naming files, because Kyle may mistype them

@@ -36,6 +36,11 @@ assert.equal(scoreHand(["Basilisk", "Doppelgänger", "Protection Rune"], two, o)
 assert.deepEqual(active(scoreHand(["Rangers", "Knights", "Wildfire"], {}, o)), ["Wildfire"]);
 assert.equal(active(scoreHand(["Rangers", "Knights", "Great Flood"], {}, o)).length, 3);
 
+// "For each Army" counts the card itself once the Book of Changes makes it an Army.
+assert.equal(scoreHand(["King", "Book of Changes", "Knights"], { book: "King|Army" }, o).total, 8 + 10 + 3 + 12);
+assert.equal(scoreHand(["Princess", "Book of Changes"], { book: "Princess|Army" }, o).total, 2 + 8 + 3);
+assert.equal(scoreHand(["Princess", "Book of Changes"], {}, o).total, 2 + 3);
+
 // Rulebook p. 2: lower base strength wins a tie.
 assert.equal(winner({ total: 90, base: 60 }, { total: 90, base: 50 }), 1);
 assert.equal(winner({ total: 90, base: 50 }, { total: 90, base: 50 }), -1);
