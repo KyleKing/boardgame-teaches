@@ -196,16 +196,6 @@
   tone: tone,
 )
 
-// A lost unit: greyed, with a cross through it.
-#let lost(kind, side: "atk", size: 17pt) = box(width: size, height: size, {
-  place(top + left, unit(kind, side: side, size: size, tone: if side == "atk" {
-    luma(60%)
-  } else {
-    luma(50%)
-  }))
-  place(top + left, nope(size: size))
-})
-
 // ---------- dice ----------
 
 #let _pips = (
@@ -322,13 +312,7 @@
 #let army(..groups, side: "atk", size: 17pt, gap: 1pt, per-row: 6) = {
   let all = groups
     .pos()
-    .map(g => range(g.at(1)).map(_ => {
-      if g.at(2, default: none) == "lost" {
-        lost(g.at(0), side: side, size: size)
-      } else {
-        unit(g.at(0), side: side, size: size)
-      }
-    }))
+    .map(((kind, n)) => range(n).map(_ => unit(kind, side: side, size: size)))
     .flatten()
   grid(columns: calc.min(per-row, calc.max(1, all.len())), gutter: gap, ..all)
 }
@@ -358,7 +342,7 @@
   ))
 }
 
-// Barred circle: not allowed. The red cross stays reserved for dead units.
+// Barred circle: not allowed. The red cross stays reserved for losses.
 #let barred(size: 22pt) = box(width: size, height: size, {
   let t = size * 0.13
   let r = size / 2 - t / 2

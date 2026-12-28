@@ -141,9 +141,10 @@ Inis rules were read in full in the [official rulebook](https://gamers-hq.de/med
 
 ## Tonight's guide
 
-`tonight.typ` is for three players on an iPad. Everything on it was checked against S1 page images (p. 6 to 21) by two readers. The round 8 stop is the only house rule.
+`tonight.typ` is for three players on an iPad. Everything on it was checked against S1 page images (p. 6 to 22, and p. 24). The round 8 stop is the only house rule.
 
-- **Inferred:** Expand across dashed sea lines. S1 names sea lines for Manoeuvre and Tax (p. 11 and 24) and bars only Siege Assault from crossing them (p. 13), but no line states Expand
+- **Inferred:** Expand across dashed sea lines. S1 names sea lines for Manoeuvre and Tax (p. 11 and 24) and bars only Siege Assault from crossing them (p. 13), but no line states Expand. The page says so
+- **Also inferred:** bidding stops once the mercenaries are out
 - **Corrected on the arbitration sheet:** Expand always leaves 1 unit (p. 10), an unowned castle needs no Siege Weapon (p. 14), a new castle can go in any territory you control (p. 14), and the holder of the First Player Marker after both cards picks the battle order (p. 15)
 
 **Icons.** From [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recolored and placed on shields: swordman by Cathelineau, bowman, queen-crown, and crossed-swords by Lorc, mounted-knight by Skoll, and catapult by HeavenlyDog. The castle, dice, and marks are ours.

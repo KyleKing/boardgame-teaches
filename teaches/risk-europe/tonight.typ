@@ -1,17 +1,19 @@
 // One evening, three players, read from an iPad. Everything is official except
 // the round 8 stop. Pages are 3:4, so one page fills the screen.
-#import "../../template/teach.typ": accent, hairline, muted
-#import "art/art.typ": castle, crown, figure-of
-#import "art/panels.typ": battle-loop, moves-map, moves-rulings
+#import "../../template/teach.typ": hairline, muted
+#import "art/art.typ": badge, castle, crown, figure-of, hot
+#import "art/panels.typ": (
+  battle-loop, moves-map, siege-row, start-cities, tax-map,
+)
 
 #let pages = (
-  ([Start], <start>),
   ([Setup], <setup>),
   ([Teach], <teach>),
-  ([Orders], <orders>),
-  ([Battle], <battle>),
+  ([Round], <round>),
+  ([Coins], <coins>),
   ([Moves], <moves>),
-  ([Rulings], <rulings>),
+  ([Bonuses], <bonuses>),
+  ([Battle], <battle>),
   ([Score], <score>),
 )
 
@@ -19,245 +21,273 @@
 #set page(
   width: 6in,
   height: 8in,
-  margin: (x: 0.4in, top: 0.35in, bottom: 0.55in),
-  footer: {
-    set text(size: 10pt)
+  margin: (x: 0.4in, top: 0.32in, bottom: 0.55in),
+  // The tab for the open page is red and bold.
+  footer: context {
+    set text(size: 10.5pt)
     grid(
       columns: (1fr,) * pages.len(),
-      ..pages.map(((name, to)) => link(to, box(
-        width: 100%,
-        inset: (y: 5pt),
-        stroke: (top: hairline),
-        align(center, name),
-      )))
+      ..pages.map(((name, to)) => {
+        let open = locate(to).page() == here().page()
+        link(to, box(
+          width: 100%,
+          inset: (y: 6pt),
+          stroke: (top: if open { 2pt + hot } else { hairline }),
+          align(center, if open {
+            text(fill: hot, strong(name))
+          } else {
+            name
+          }),
+        ))
+      })
     )
   },
 )
 #set text(font: "Libertinus Serif", size: 12.5pt)
-#set par(justify: false, leading: 0.55em)
+#set par(justify: false, leading: 0.55em, spacing: 0.85em)
 #set enum(spacing: 0.75em)
-#set list(spacing: 0.6em)
+#set list(spacing: 0.65em)
 #set table(
   stroke: (x, y) => if y > 0 { (top: hairline) },
-  inset: (
-    x: 4pt,
-    y: 5pt,
-  ),
+  inset: (x, y) => (left: if x == 0 { 0pt } else { 8pt }, right: 0pt, y: 5pt),
 )
-#show heading.where(level: 1): it => block(below: 8pt, {
-  text(size: 19pt, it.body)
-  v(-6pt)
-  line(length: 100%, stroke: hairline)
-})
-#show heading.where(level: 2): it => block(above: 13pt, below: 7pt, text(
-  size: 13pt,
+#show heading.where(level: 1): it => block(below: 15pt, text(
+  size: 20pt,
+  it.body,
+))
+#show heading.where(level: 2): it => block(above: 15pt, below: 7pt, text(
+  size: 14pt,
   it.body,
 ))
 #let next(body) = pagebreak(weak: true) + body
-#let card(body, weight: 0.6pt) = block(
-  width: 100%,
-  inset: 10pt,
-  radius: 4pt,
-  stroke: weight + accent,
-  body,
+
+= Risk: Europe for three players <setup>
+
+== The host lays this out
++ Set out the reserve (crowns, crown cards, castles, coins, and dice)
++ Give each player an army, its war banner, reminder card, and 8 King's Orders cards, plus 5 coins and 1 castle
++ The fourth army is the mercenaries. Draw 2 city bonus tiles at random, and put 1 crown and 10 footmen in each of those cities. The first one drawn also gets a castle
++ Give the mercenaries 5 coins plus the tax values of both cities, and shuffle their 8 cards into a face-down deck
+
+Now read the #link(<teach>)[*Teach page*] aloud, so everyone knows what a crown is for before they pick a city.
+
+== Everyone picks two cities
++ Bid to go first by hiding coins in your fist and revealing together. The highest bid goes to the reserve, and that player takes the First Player Marker. Everyone else keeps their coins. Ties roll off
++ The mercenary deck goes to the right of the first player and stays there all game
++ In turn order, everyone picks a gold-crown city. Then go around again
+
+#start-cities()
+
+#enum(
+  start: 4,
+  [Take the bonus tile and the tax value in coins for both of your cities],
+  [Set your war banner to 2 crowns, or 3 if you picked Rome],
 )
-#let say(body) = block(
-  inset: (left: 10pt, y: 2pt),
-  stroke: (left: 1.5pt + accent),
-  text(style: "italic")["#body"],
-)
-#let small = text.with(size: 10pt, fill: muted)
 
-= Risk: Europe tonight <start>
-#small[Three players and one mercenary army. Official rules with one safety net.]
+Every other city is still empty, and the first to claim one gets a crown and its tax value in coins.
 
-#card(weight: 1.4pt)[
-  #text(size: 16pt)[*Hold 8 crowns at the end of a round to win.*]
+#next[= Read this aloud <teach>]
 
-  Three ways to get one:
-  + *Claim* an empty city, and collect its tax value in coins right away
-  + *Take* someone's city in battle
-  + *Buy* a crown card for 10 coins, one a round
+#[
+  #set text(size: 13pt)
+  #set par(spacing: 0.95em)
+  *We're rival monarchs, and whoever has eight crowns at the end of a round wins.* If nobody's got there by the end of round eight, we stop and most crowns wins.
+
+  Most crowns come from cities. You can claim an empty one or fight somebody for theirs. You can also buy a crown card for ten coins, and nobody can ever take that away from you. The game drags if nobody buys those.
+
+  We all have the same eight order cards. Each round you pick two in secret and stack them face down. We go around playing the top cards, then go around again for the bottom ones. After that, those two are gone until you've used all eight.
+
+  Every card has two orders on it, and you do one of them. Some are tax or spend, and the rest are expand or manoeuvre. Expand is how you attack or claim new land. Manoeuvre moves your army around land you already have.
+
+  You can't swap your cards once they're down, so if you want to tax and then spend that money, tax has to be on top.
+
+  When you attack someone, you just move in and wait. We fight all the battles at the end of the round.
+
+  That extra army is the mercenaries. After we've picked our cards we bid for them, and whoever wins plays for them that round.
+
+  Look through your cards and ask me about anything that isn't clear.
 ]
 
-#card[
-  *Our one change °.* If nobody has 8 after round 8, stop there. *Most crowns wins.* Ties go to most territories, then most coins. The First Player Marker counts as 10 coins. The mercenaries can't win.
-]
+== After you've read it
+- Pick cities, and use the #link(<bonuses>)[*Bonuses page*] to see what each one gives you
+- Play round 1 for real and talk through each card
+- Don't explain battles until you have one, then open the #link(<battle>)[*Battle page*]
+- If it's getting late after round 4, remind people that crown cards end the game faster
 
-== One round
+#next[= One round <round>]
 
-#let step(n, name, what) = box(
-  width: 100%,
-  height: 62pt,
-  inset: 6pt,
-  radius: 4pt,
-  stroke: 0.6pt + accent,
-  align(center + horizon)[*#n · #name* \ #text(size: 10pt, what)],
+#let step(n, name, what) = (
+  badge(n, size: 24pt),
+  [#text(size: 14pt, strong(name)) \ #what],
 )
 #grid(
-  columns: (1fr,) * 5,
-  gutter: 5pt,
-  step(1, [Plan], [2 cards down, secret]),
-  step(2, [Bid], [for the mercenaries]),
-  step(3, [Orders], [all top cards, then all bottom]),
-  step(4, [Battles], [marker holder picks the order]),
-  step(5, [Count], [8 crowns wins]),
+  columns: (24pt, 1fr),
+  column-gutter: 12pt,
+  row-gutter: 11pt,
+  ..step(
+    1,
+    [Pick two cards],
+    [Stack them face down, with the one you want to play first on top.],
+  ),
+  ..step(
+    2,
+    [Bid for the mercenaries],
+    [Hide coins in your fist and reveal together. The winner pays the mercenaries. Everyone else keeps their coins. Ties roll off.],
+  ),
+  ..step(
+    3,
+    [Play the top cards],
+    [Whoever has the First Player Marker starts, then go clockwise. Do one of the two orders, plus the bonus if your card has one.],
+  ),
+  ..step(
+    4,
+    [Play the bottom cards],
+    [Go around in the same order, even if the marker has moved.],
+  ),
+  ..step(
+    5,
+    [Fight the battles],
+    [Whoever has the marker now picks what order to fight them in. Move your war banners if a city changes hands.],
+  ),
+  ..step(
+    6,
+    [Count crowns],
+    [Eight or more wins. If nobody has that many, go again. After round 4, everyone takes their eight cards back.],
+  ),
 )
 
 == The mercenaries' turn
+Whoever won the bid turns over the top card of the mercenary deck and plays it, using the mercenaries' own coins and units. Shuffle the deck again when it runs out. The mercenaries can't win the game.
 
-Bid in secret once your cards are down. Ties roll off. The winning bid goes to the mercenary army, and the losers keep theirs. On its turn, the winner flips its top card and plays it with *its* coins and units. Reshuffle when the deck runs out.
+== How the game ends
+- If two players tie with 8 or more crowns, most territories wins, then most coins. The First Player Marker counts as 10 coins
+- If nobody has 8 after round 8, stop there. Most crowns wins, with the same tie-break. This is our only house rule
+- If you have no cities at the end of a round, you're out, unless you own a crown card. Then you get one more round to take a city back, but you can't tax until you do
+- If the mercenaries lose their last city, they're out and the bidding stops
 
-== Say this before you start
+#next[= Tax and spend <coins>]
 
-#say[Ten coins buys a crown nobody can take back. If nobody buys them, this game drags.]
+== Tax
+Pick one of your cities. Collect its tax value, the tax value of every city connected to it, and 1 coin for each other territory connected to it. Your land is connected when it touches or a dashed sea line joins it.
 
-#small[° A house rule. In simulated games where everyone bought crown cards, most ended in round 5 to 8. Tap a name below to jump to that page.]
+#tax-map()
 
-#next[= Setup, three players <setup>]
+A disputed territory has a battle waiting. It pays nothing and breaks the connection, so here you'd choose which side to tax.
 
-*Reserve:* put crowns, crown cards, castles, coins, and dice beside the board.
+The first player to claim an empty city collects its tax value right away, without a Tax card. Taking a city in battle doesn't pay.
 
-== The mercenaries first
-+ Pick the spare army. Draw *2 city bonus tiles* at random
-+ In each of those cities: *1 crown and 10 footmen*. The castle goes in the first city drawn
-+ Give the army *5 coins plus the tax values* of both cities
-+ Shuffle its 8 order cards, face down
-
-== Then the three of you
-+ Each take a color, war banner, reminder card, 8 order cards, *5 coins, and 1 castle*
-+ *Bid to go first.* Hide coins in your fist and reveal together. Highest pays the reserve and takes the First Player Marker. Everyone else keeps their coins. Ties roll off
-+ Put the mercenary deck to the *right* of the first player. It keeps that seat all game
-+ *Pick a gold-crown city,* in turn order. Place *1 crown, your castle, and 5 footmen,* split between the city and one neighboring non-city territory
-+ *Pick a second gold-crown city,* in turn order again. Same again, but *no castle*
-+ Take both bonus tiles and *collect both tax values* in coins
-+ Set your war banner to your crowns: *2, or 3 with Rome*
-
-#card[
-  *Check before round 1.* Each player has 2 cities, 10 footmen, 1 castle, and usually 4 territories. All eight gold cities are taken. The smaller cities are still empty, and *those are the first crowns to run for.*
+== Spend
+Buy as much as you can afford.
+#let price(icon, n, what) = align(center)[
+  #box(icon) \
+  #text(size: 19pt, strong(str(n))) \
+  #text(size: 11.5pt, what)
 ]
-
-#next[= Teach it in five minutes <teach>]
-
-+ #say[We're monarchs. Crowns win. Hold eight at the end of a round and it's over.]
-+ #say[Each round you pick two of your eight cards and stack them face down. The top one happens first. You can't swap them.]
-+ #say[Used cards are gone until you've played all eight, so after four rounds you get them all back.]
-+ #say[Every card gives you a choice of two orders. Tax or spend. Expand or manoeuvre.]
-+ #say[Expand is how you attack or claim. Manoeuvre moves you around land you already hold.]
-+ #say[Attacks don't fight right away. All battles wait until everyone's cards are done.]
-+ #say[Tax needs to go on top if you want to spend the money this round.]
-+ #say[After we've all planned, we bid for the mercenaries. Whoever wins plays their cards this round.]
-
-== Then do this
-- Everyone reads their own eight cards. Answer questions
-- Play round 1 for real, out loud
-- *Leave battles until the first one happens,* then open the Battle page together
-
-== Keep it moving
-- One minute to pick cards
-- Whoever isn't fighting can set up the dice for the next battle
-- Check the clock after round 4. Crown cards are the quickest way to finish
-
-#next[= Orders and prices <orders>]
-
-#table(
-  columns: (auto, 1fr),
-  [*Tax*],
-  [Pick a city. Collect its value, the value of every city linked to it, and 1 for each other linked territory. Disputed land pays nothing and breaks the link],
-
-  [*Spend*],
-  [Buy anything below. Units go in your cities and castle territories. A castle goes in any land you hold, one each. Nothing you buy goes in a dispute],
-
-  [*Expand*],
-  [Move into *one* neighbor that is empty or an enemy's. Leave 1 behind. Entering an enemy starts a dispute. An enemy castle needs a Siege Weapon],
-
-  [*Split Expand*], [The same, into up to *two* neighbors],
-  [*Manoeuvre*],
-  [Move up to *2 steps* through your own land, to your own land or into your dispute. Leave 1 in a city or castle],
-)
-
-== Prices · one crown card a round, 8 in the game
-
-#let price(icon, n, what) = box(
-  width: 100%,
-  inset: (y: 7pt),
-  stroke: hairline,
-  radius: 3pt,
-  align(center)[#box(icon) \ #text(size: 17pt)[*#n*] \ #text(size: 10pt, what)],
-)
 #grid(
-  columns: (1fr,) * 6,
-  gutter: 4pt,
-  price(figure-of("footman", size: 26pt), 1, [Footman]),
-  price(figure-of("archer", size: 26pt), 2, [Archer]),
-  price(figure-of("cavalry", size: 26pt), 3, [Cavalry]),
-  price(figure-of("siege", size: 26pt), 10, [Siege]),
-  price(castle(size: 26pt), 12, [Castle]),
-  price(crown(size: 26pt), 10, [*Crown card*]),
+  columns: (1fr, 1fr, 1fr, 1.3fr, 1.2fr, 1fr),
+  price(figure-of("footman", size: 30pt), 1, [Footman]),
+  price(figure-of("archer", size: 30pt), 2, [Archer]),
+  price(figure-of("cavalry", size: 30pt), 3, [Cavalry]),
+  price(figure-of("siege", size: 30pt), 10, [Siege Weapon]),
+  price(crown(size: 30pt), 10, [Crown card]),
+  price(castle(size: 30pt), 12, [Castle]),
 )
-
-== Bonus at the top of a card · before or after your order
-
-#table(
-  columns: (auto, 1fr),
-  [*King Me*],
-  [Take the First Player Marker. Whoever holds it after all cards starts next round],
-
-  [*Fortify*],
-  [Add 3 footmen to your city, or 4 to your castle territory. In a dispute, only if you're the defender],
-
-  [*Siege Assault*],
-  [The Siege Weapons in one territory hit one enemy neighbor by land. 2 dice each, 3 or more removes a unit, no reply. Not from or into a dispute],
-)
-
-
-#next[= Settle a battle <battle>]
-#battle-loop()
+#v(4pt)
+- New units go in your cities and castle territories
+- A castle can go in any territory you control, one per territory
+- Nothing you buy can go into a dispute
+- You can only buy one crown card a round, even with two Spend orders. There are 8 in the game
 
 #next[= Can I move there? <moves>]
 #moves-map()
 
-#next[= Rulings people miss <rulings>]
-#moves-rulings()
+#next[= Bonuses <bonuses>]
 
-#next[= Score and clock <score>]
+== At the top of your card
+You get this as well as your order, before it or after it.
 
-#small[Write on this page. Crowns are counted after the last battle of each round.]
+#[
+  #set text(size: 12pt)
+  #set table(inset: (x, y) => (
+    left: if x == 0 { 0pt } else { 8pt },
+    right: 0pt,
+    y: 5pt,
+  ))
+  #table(
+    columns: (82pt, 1fr),
+    [*King Me*],
+    [Take the First Player Marker. If nobody takes it from you, you pick the order of battles and start the next round],
 
+    [*Fortify*],
+    [Add 3 footmen to one of your cities, or 4 to one of your castle territories. In a dispute, only the defender can],
+
+    [*Siege Assault*],
+    [#siege-row()
+      Roll for all the Siege Weapons in one of your territories against one enemy neighbor. That player doesn't roll, but picks which units to lose. You can't do this across the sea, from a dispute, or into one],
+  )
+
+  == On your city bonus tiles
+  #text(size: 12.5pt)[A tile you win during the game works from your next turn.]
+
+  #table(
+    columns: (82pt, 1fr),
+    [*London*], [2 free archers in London each time you collect its tax],
+    [*Paris*],
+    [1 free cavalry and 1 free footman in Paris each time you collect its tax],
+
+    [*Madrid*], [4 free footmen in Madrid each time you collect its tax],
+    [*Stockholm*],
+    [4 coins each time you attack and win the battle (a Siege Assault doesn't count)],
+
+    [*Berlin*],
+    [Castles cost you 9. After an Expand or Split Expand, you can Manoeuvre once the rest of your card is done],
+
+    [*Constantinople*], [4 free footmen with each Siege Weapon you buy],
+    [*Kiev*],
+    [New units can go in any territory of yours connected to Kiev, unless it's in dispute],
+
+    [*Rome*], [Counts as 2 crowns],
+  )
+]
+
+#next[= Fight a battle <battle>]
+#battle-loop()
+
+#next[= Score <score>]
+
+Names go across the top. Count crowns after each round's last battle.
+
+#let round(n, note) = [#n \ #text(size: 10pt, fill: muted, note)]
 #table(
-  columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr),
+  columns: (70pt, 1fr, 1fr, 1fr, 1fr, 1fr),
+  rows: 30pt,
   align: center + horizon,
-  inset: (x: 4pt, y: 8pt),
+  inset: 3pt,
   stroke: hairline,
-  [*Round*], [*Time*], [*Player 1*], [*Player 2*], [*Player 3*], [*Battles*],
-  [Start], [], [], [], [], [],
-  ..range(1, 9)
-    .map(n => (
-      if n == 4 {
-        [4 · *cards back*]
-      } else if n == 8 {
-        [8 · *stop*]
-      } else {
-        [#n]
-      },
-      [],
-      [],
-      [],
-      [],
-      [],
-    ))
+  [Round], [Time], [], [], [], [Battles],
+  ..(
+    [Start],
+    [1],
+    [2],
+    [3],
+    round(4, [take cards back]),
+    [5],
+    [6],
+    [7],
+    round(8, [last round]),
+  )
+    .map(n => (n, [], [], [], [], []))
     .flatten(),
 )
 
-== Ending the game
-- *Two people tied at 8 or more:* most territories wins, then most coins. The First Player Marker counts as 10 coins
-- *You lose your last city:* with a crown card you get one more round to retake one, and you can't tax. Without one you're out
-- *Mercenaries lose their last city:* they're gone, and nobody bids for them again
-
-== One minute at the end
-#set par(leading: 1.4em)
-Slowest part: cards / turns / battles #h(1fr) Would you play again? yes / no \
-Change next time:
+== Before everyone leaves
+#grid(
+  columns: (165pt, auto),
+  row-gutter: 11pt,
+  [What was the slowest part?], [cards #h(14pt) turns #h(14pt) battles],
+  [Would you play it again?], [yes #h(14pt) no],
+  [What would you change?],
+)
 
 #v(1fr)
 #text(
