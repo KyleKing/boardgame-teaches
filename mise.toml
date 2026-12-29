@@ -1,5 +1,5 @@
 [tasks.build]
-description = "Compile every teach sheet to out/ as print-ready PDFs"
+description = "Compile changed teach sheets to out/ as print-ready PDFs, or every sheet with --all"
 run = "scripts/build.sh"
 
 [tasks.format]
