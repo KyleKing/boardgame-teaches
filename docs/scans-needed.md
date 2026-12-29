@@ -20,6 +20,7 @@ That folder is not tracked, so scans stay off GitHub and never reach a cloud ses
 - [ ] **Veiled Fate, the God Power cards**, base and any expansion copies side by side. Costs, which changed between printings
 - [ ] **Moon Colony Bloodbath, bottom of the box.** Publisher and player count
 - [ ] **Moon Colony Bloodbath, the Event cards that lose people:** Flare, Accident, Airlock Test, Moonquake, and Power Failure. How many people each one loses
+- [ ] **Risk: Europe, the backs of all eight crown cards**, in one photo. The missions and bonuses, to judge the official variant
 - [ ] **Risk: Europe, all eight order cards of one color**, in one photo. Confirms the card counts on the player aid
 
 ## Second: a few rulebook pages

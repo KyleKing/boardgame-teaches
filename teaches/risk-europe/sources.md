@@ -175,6 +175,29 @@ The last row is the exception. A guarded gold city needs more than 5 footmen.
 
 Simulated players never attack castles, so the castle rule is judged only by the battle odds. They also don't know a raid is coming, which a real table will.
 
+## The player nobody fights
+
+At the first game, two sides fought over the middle and the third player did as they liked. The simulator shows the same thing. "Fights least" is the player with the fewest battles against other players, when one player clearly has the fewest. A fair share is 33%.
+
+Three players, 300 games a row:
+
+| Rules                                           | Rounds | Battles | Between people | Fights least and wins | Level on crowns | Better player |
+| ----------------------------------------------- | ------ | ------- | -------------- | --------------------- | --------------- | ------------- |
+| official, stop after 8                          | 5.9    | 5.2     | 4.0            | 42%                   | 16%             |               |
+| free cities, as printed                         | 5.4    | 6.7     | 3.8            | 50%                   | 25%             | 1.49          |
+| and a dealt second city                         | 5.4    | 6.7     | 3.6            | 46%                   | 25%             |               |
+| and fight to buy                                | 5.8    | 10.2    | 7.1            | 45%                   | 25%             | 1.25          |
+| and Conquest crown, target 8                    | 4.6    | 6.6     | 4.0            | 32%                   | 12%             | 1.33          |
+| and Conquest crown, target 9                    | 5.5    | 8.1     | 5.0            | 37%                   | 18%             | 1.46          |
+| and Conquest crown, target 9, dealt second city | 5.4    | 8.2     | 4.9            | 29%                   | 15%             | 1.40          |
+| the same, with mixed armies and a Siege Weapon  | 5.2    | 8.1     | 4.8            | 35%                   | 14%             | 1.30          |
+
+A percentage in the "fights least" column can be off by about 6 points, so the last four rows can't be ranked among themselves. Winning may also cause peace, not only the reverse. The free cities rules probably made this problem a little worse, since guards soak up attacks that would have gone at people.
+
+**What designers say.** [Skeleton Code Machine](https://www.skeletoncodemachine.com/p/three-player-problem) names the problem as "The player who doesn't fight will win" and has no single fix. Its [area control essay](https://www.skeletoncodemachine.com/p/area-control-needs) points to games that force contact: Blood Rage destroys part of the map each round, and Eclipse raises what you need so that growing means taking from others. A shrinking map is untested here.
+
+Pages still to read are in `docs/chrome-reading-list.md`.
+
 ## Tonight's guide
 
 `tonight.typ` is for three players on an iPad. Its text is in `art/guide.typ`, shared with `free-cities.typ`. Everything on it was checked against S1 page images (p. 6 to 22, and p. 24). The round 8 stop is the only house rule.

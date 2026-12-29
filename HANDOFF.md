@@ -34,9 +34,10 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 
 ## Next steps, in priority order
 
-1. Risk: Europe: the first game ran 24 minutes a round. Play `free-cities.typ` next, and write down the time after each round. Then work through `testkit.typ` from step 1. Copy each verdict into `ideas.toml`, add a `[[log]]` entry, and move a rule to a sheet only when its status becomes `trial`
+1. Risk: Europe: the first game ran 24 minutes a round. Decide whether to add the Conquest crown and a dealt second city from `ideas.toml`, then play `free-cities.typ` next, and write down the time after each round. Then work through `testkit.typ` from step 1. Copy each verdict into `ideas.toml`, add a `[[log]]` entry, and move a rule to a sheet only when its status becomes `trial`
 1. Teach one of the new sheets, score the 8 Likert items in its `sources.md`, and treat any item below 4 as a fix
 1. Pax Pamir: play once with the goal cards face up, then note whether new players said their choices were their own
+1. Read the Risk pages in `docs/chrome-reading-list.md` with Claude in Chrome, starting with Empires and House rules 2018
 1. Paste or screenshot BGG threads, since BGG blocks automated reading. The most useful first:
    - Forest Shuffle 3250577 and 3173973 (deer and wolves), and file 281986 (goal cards)
    - Clank! 1666488 ("Lack of trashing mechanics and thoughts on buying variant", if it is about Clank!), and the variants forum for the Dungeon Row

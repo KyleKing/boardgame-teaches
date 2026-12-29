@@ -77,6 +77,7 @@ The working principles:
   `testkit.typ` prints it as a verdict page, and each `sim` line reruns its numbers
   with `node scripts/risk-europe-sim.mjs try 3 300 <sim>`
 - `docs/scans-needed.md` lists the photos and pages the sheets still need
+- `docs/chrome-reading-list.md` lists BGG pages that need a real browser
 - `HANDOFF.md` lists open questions and next steps
 - Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run export` copies them to iCloud Drive for Preview on the iPad
 
