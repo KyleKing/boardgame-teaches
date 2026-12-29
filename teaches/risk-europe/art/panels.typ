@@ -173,8 +173,8 @@
 
 // ---------- battle loop ----------
 
-#let battle-loop(double: false) = panel({
-  let many = if double { 2 } else { 1 }
+// free: the house rules, with archers next door and a 4 against 3 General Attack.
+#let battle-loop(free: false) = panel({
   let x0 = 34pt
   let bw = W - x0 - 1pt
   let (roll, hit) = (x0 + 152pt, x0 + 208pt)
@@ -224,7 +224,7 @@
     dash: "dashed",
   )))
   mid(x0 + bw / 2 - 11pt, 48pt, box(
-    if double [#t[If nobody can roll in ranks 1 to 3, go to]] else [#t[If both sides only have footmen, go straight to]],
+    if free [#t[If nobody can roll in ranks 1 to 3, go to]] else [#t[If both sides only have footmen, go straight to]],
   ))
   mid(x0 + bw / 2 + 111pt, 48pt, badge(4, size: 16pt))
 
@@ -232,14 +232,14 @@
   mid(roll + 18pt, 68pt, dim[Roll])
   mid(hit + 64pt, 68pt, dim[Each hit removes one unit])
 
-  station(77pt, 1, "siege", [Siege], 2 * many, 3)
+  station(77pt, 1, "siege", [Siege], 2, 3)
   down(122pt)
-  station(138pt, 2, "archer", [Archers], many, 5)
+  station(138pt, 2, "archer", [Archers], 1, 5)
   down(183pt)
-  if double {
+  if free {
     at(hit - 24pt, 186pt, link(<archers>, t[*Archers next door* can roll too]))
   }
-  station(199pt, 3, "cavalry", [Cavalry], many, 3)
+  station(199pt, 3, "cavalry", [Cavalry], 1, 3)
   down(244pt)
 
   // rank 4
@@ -255,8 +255,8 @@
       at(x + 84pt, y + 24.5pt + i * 14.5pt, blanks(n, size: 14.4pt))
     }
   }
-  if double {
-    for (x, side, n) in ((19pt, "atk", 6), (189pt, "def", 4)) {
+  if free {
+    for (x, side, n) in ((19pt, "atk", 4), (189pt, "def", 3)) {
       at(x0 + x, y + 29pt, footman(side: side, size: 32pt))
       at(x0 + x + 39pt, y + 30pt, t[1 die a unit, up to #n])
       at(x0 + x + 39pt, y + 45pt, blanks(n, size: 14.4pt))
@@ -310,7 +310,7 @@
     32pt,
     444pt,
     184pt,
-  )[With a castle, the defender can reroll #if double [any] else [all] of their dice in one rank, once each time through ranks 1 to 4.]
+  )[With a castle, the defender can reroll all of their dice in one rank, once each time through ranks 1 to 4.]
   mid(231pt, 457pt, figure-of("crown", size: 22pt, tone: faint))
   mid(231pt, 457pt, nope(size: 24pt))
   wide(
@@ -383,12 +383,12 @@
     0pt,
     119pt,
     176pt,
-  )[*4 dice.* 2 footmen in the battle let 2 archers roll. The third can't.]
+  )[*2 dice.* 2 footmen in the battle let 2 archers roll. The third can't.]
   wide(
     198pt,
     119pt,
     176pt,
-  )[*2 dice.* 1 archer rolls, and the footman stays out of it.]
+  )[*1 die.* 1 archer rolls, and the footman stays out of it.]
 })
 
 #let moves-map() = panel({

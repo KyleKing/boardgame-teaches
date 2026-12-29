@@ -58,22 +58,22 @@ sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 s
 [[ideas]]
 id = "double-dice"
 name = "Double dice"
-status = "trial"
+status = "retired"
 rule = "In battle, Siege Weapons roll 4 dice, archers and cavalry roll 2, and the General Attack is up to 6 dice against 4."
 why = "Long battles are many small rolls."
 drop_if = "Battles feel decided by one roll."
-evidence = "10 footmen against 10 takes 4.3 rolls, down from 8.2, at the same 57%. Bigger mixed armies stay close to the official odds, but 5 footmen against 3 footmen and 1 cavalry drop from 32% to 13%."
+evidence = "10 footmen against 10 takes 4.3 rolls, down from 8.2, at the same 57%. Bigger mixed armies stay close to the official odds, but 5 footmen against 3 footmen and 1 cavalry drop from 32% to 13%. Retired because it can need more than the 12 dice in the box."
 source = "Kyle"
 sim = "lines=2 volley=2"
 
 [[ideas]]
 id = "castle-choice"
 name = "Castles reroll any dice"
-status = "trial"
+status = "retired"
 rule = "With a castle, the defender picks which dice to reroll in one rank each pass."
 why = "Double dice halve the passes, which halves the castle rerolls."
 drop_if = "Nobody attacks a castle all game."
-evidence = "8 footmen and a Siege Weapon against 12 footmen in a castle: 78% officially, 87% with double dice alone, 72% with this too."
+evidence = "8 footmen and a Siege Weapon against 12 footmen in a castle: 78% officially, 87% with double dice alone, 72% with this too. With 4 dice against 3 it falls to 40%, so castles went back to the official rule."
 source = "Kyle"
 sim = "castle=miss lines=2 volley=2"
 
@@ -211,7 +211,7 @@ status = "trial"
 rule = "Your archers in a territory touching a battle can roll in it, up to 1 for each of your units in the battle. You can lose them in place of units in the battle. You lose once you have no units in the battle itself. Each archer helps in one battle a round, and 1 unit always stays behind in their territory."
 why = "Archers get a job cavalry can't do, and they stop taking up room in small cities."
 drop_if = "Working out who can shoot slows battles down."
-evidence = "With double dice, 3 archers next door help 6 footmen hold off 12 footmen 59% of the time, up from 7%. Attacking, they add about as much as 6 more footmen, and less than archers in the battle. Without the limit, 1 footman and 6 archers beat 8 footmen every time. With it, 31%. Whole games barely change."
+evidence = "With double dice, 3 archers next door help 6 footmen hold off 12 footmen 59% of the time, up from 7%. Attacking, they add about as much as 6 more footmen, and less than archers in the battle. Without the limit, 1 footman and 6 archers beat 8 footmen every time. With it, 31%. With 4 dice against 3, 49%, up from 11%. Whole games barely change."
 source = "Kyle"
 sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 trophy target=9 draft=deal start=4/1/1/0 gift=0/0/0/1 cover=stay absorb backing=1"
 
@@ -236,6 +236,37 @@ drop_if = "Nobody can defend their edges."
 evidence = "Battles between people go from 4.9 to 5.3 a game, which could be chance."
 source = "ours"
 sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 trophy target=9 draft=deal start=4/1/1/0 gift=0/0/0/1 gallop"
+
+[[ideas]]
+id = "four-against-three"
+name = "Four dice against three"
+status = "trial"
+rule = "The General Attack is up to 4 dice against 3. Siege Weapons, archers, cavalry, and castles go back to the official rules."
+why = "Double dice may need more dice than the box has, and a bigger army should still get more out of its size."
+drop_if = "Attackers stop attacking, or battles still drag."
+evidence = "12 footmen against 12 take 6.8 rolls, between 10.0 officially and 5.1 with double dice, and the attacker wins 47% instead of 60%. 8 footmen and a Siege Weapon beat 12 footmen in a castle 56% of the time, against 78% officially. With castles rerolling any dice, that drops to 40%."
+source = "Kyle"
+sim = "mercenaries=none guards coronation=0 cap=6 spare=2 trophy target=9 draft=deal start=4/1/1/0 gift=0/0/0/1 cover=stay absorb backing=1 front=4/3"
+
+[[ideas]]
+id = "string"
+name = "String to a pile beside the map"
+status = "trial"
+rule = "If an army doesn't fit, leave 1 unit in the territory, stand the rest beside the board, and run a string between them."
+why = "Armies didn't fit the smaller territories, and a string shows where a pile belongs with nothing to look up."
+drop_if = "Strings cross and get knocked around."
+evidence = "Not tested. Wikki Stix, 8 inch waxed yarn that sticks and comes off, cost about $7 to $14 for 48."
+source = "Kyle"
+
+[[ideas]]
+id = "army-boxes"
+name = "Army boxes"
+status = "idea"
+rule = "If an army doesn't fit on the map, leave 1 unit there and stand the rest in that city's box on a printed sheet."
+why = "Armies didn't fit the smaller territories, and marking them with dice uses up dice."
+drop_if = "People forget to look at the sheet before they attack."
+evidence = "Not tested. The sheet is army-boxes.typ. Axis & Allies players do the same with a box off the map."
+source = "Kyle"
 
 [[ideas]]
 id = "withdraw"

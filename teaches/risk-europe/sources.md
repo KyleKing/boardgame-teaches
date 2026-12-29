@@ -220,6 +220,24 @@ On defense, 6 footmen hold off 12 footmen 7% of the time, or 59% with 3 archers 
 
 In 200 simulated three-player games a rule, none of the new rules changed length or the number of battles by much. Whoever fights least won 42% with archers next door, against 35% without. That could be chance, but it's worth watching. `free-cities.typ` uses archers next door, with the limit.
 
+## Fewer dice
+
+[Walmart's listing](https://www.walmart.com/ip/Winning-Moves-Games-Risk-Europe/770189291) says the box has 12 red dice, and Kyle confirmed 12. Attacker's chance and rolls a battle, 6,000 battles each:
+
+| Attack                   | Official, 3 against 2 | Double dice, 6 against 4 | 4 against 3 |
+| ------------------------ | --------------------- | ------------------------ | ----------- |
+| 5 footmen v 5            | 52%, 3.9              | 42%, 2.5                 | 45%, 2.8    |
+| 8 footmen v 5            | 81%, 4.7              | 78%, 2.8                 | 76%, 3.4    |
+| 12 footmen v 8           | 84%, 7.4              | 83%, 4.0                 | 76%, 5.3    |
+| 12 footmen v 12          | 60%, 10.0             | 60%, 5.1                 | 47%, 6.8    |
+| 6 footmen, 2 cavalry v 8 | 97%, 6.8              | 97%, 3.7                 | 88%, 5.9    |
+
+With 4 against 3, 3 archers next door help 6 footmen hold off 12 footmen 49% of the time, up from 11%. Rolling 6 against 4 without doubling the other ranks makes cavalry worth no more than footmen, so that's out.
+
+In 200 simulated three-player games, a battle takes 3.4 rolls with 4 against 3, 3.6 officially, and 2.4 with double dice. Most simulated battles are small, so the savings only show in big ones.
+
+`free-cities.typ` uses 4 against 3, with the official dice in every other rank and the official castle reroll. The tables above this section used double dice.
+
 ## Tonight's guide
 
 `tonight.typ` is for three players on an iPad. Its text is in `art/guide.typ`, shared with `free-cities.typ`. Everything on it was checked against S1 page images (p. 6 to 22, and p. 24). The round 8 stop is the only house rule.
