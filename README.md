@@ -110,7 +110,7 @@ mise run spell            # typos
 | Looot                 | final, our own rulings marked °                                  |
 | Moon Colony Bloodbath | draft, gaps marked on the sheet                                  |
 | Pax Pamir 2e          | corrected against the rulebook, with optional goal cards         |
-| Risk: Europe          | `tonight.typ` ready to play, two-hour and solo versions on trial |
+| Risk: Europe          | `tonight.typ` played once, `free-cities.typ` up next             |
 | Set a Watch           | ready for a table test                                           |
 | Sky Team              | new, with every module and Turbulence                            |
 | Take Time             | draft, Mirage rules unread                                       |

@@ -139,9 +139,45 @@ Inis rules were read in full in the [official rulebook](https://gamers-hq.de/med
 
 **Next:** play `tonight.typ`, then run `testkit.typ` from step 1.
 
+## The first game, and free cities
+
+Reported 2026-12-29: three players, five rounds in about two hours with `tonight.typ`, including rule checks. That is about 24 minutes a round. The old guess that eight rounds would fit in two hours is wrong for a first game. `free-cities.typ` answers what came up, and nobody has played it.
+
+**What other people recommend.** No source has a fix for archers, crowding, or battle length. Most advice is about player count:
+
+- S5 says the 2 and 3 player rules "aren't satisfying" and to play with 4
+- S14 (Empires) replaces the mercenaries with guarded empires, plus optional camps of 2 footmen and 2 archers. One player there wanted 8 or 9 crowns because it ended as the fighting started. Known from search summaries, since the PDF could not be read
+- S17 calls the three-player map "a bit sparse", and says the pieces hid a border
+
+**Archers are fairly priced.** Behind the same 6 footmen, 3 archers and 2 cavalry both cost 6 coins and win 90% and 92% against 10 footmen. Twelve footmen for the same 12 coins win 72%. An archer still hits only one time in three, so it feels weak, and cavalry packs more into a small territory.
+
+**Double dice.** Attacker's chance and rolls per battle, 8,000 battles each:
+
+| Attack against defense                                  | Official  | General Attack only | Every rank |
+| ------------------------------------------------------- | --------- | ------------------- | ---------- |
+| 10 footmen against 10 footmen                           | 57%, 8.2  | 57%, 4.3            | 57%, 4.3   |
+| 6 footmen and 3 archers against 10 footmen              | 90%, 9.9  | 74%, 6.5            | 90%, 5.2   |
+| 6 footmen and 2 cavalry against 10 footmen              | 92%, 8.4  | 74%, 5.8            | 91%, 4.5   |
+| 6 footmen and 2 cavalry against the same                | 49%, 5.9  | 52%, 4.4            | 43%, 3.1   |
+| 12 footmen against 6 footmen and 2 cavalry              | 20%, 10.2 | 48%, 6.7            | 19%, 5.3   |
+| 5 footmen against a gold city's 3 footmen and 1 cavalry | 32%, 5.4  | 29%, 3.4            | 13%, 2.9   |
+
+The last row is the exception. A guarded gold city needs more than 5 footmen.
+
+**Whole games, six rounds, 200 to 300 a row**
+
+| Players | Rules       | Rounds | Battles | Cities taken | From rivals | Level on crowns |
+| ------- | ----------- | ------ | ------- | ------------ | ----------- | --------------- |
+| 3       | mercenaries | 5.5    | 5.0     | 2.6          | 2.1         | 27%             |
+| 3       | free cities | 5.4    | 6.8     | 3.2          | 1.8         | 23%             |
+| 2       | mercenaries | 5.8    | 3.1     | 1.7          | 1.0         | 19%             |
+| 2       | free cities | 5.6    | 5.0     | 2.5          | 0.8         | 17%             |
+
+Simulated players never attack castles, so the castle rule is judged only by the battle odds. They also don't know a raid is coming, which a real table will.
+
 ## Tonight's guide
 
-`tonight.typ` is for three players on an iPad. Everything on it was checked against S1 page images (p. 6 to 22, and p. 24). The round 8 stop is the only house rule.
+`tonight.typ` is for three players on an iPad. Its text is in `art/guide.typ`, shared with `free-cities.typ`. Everything on it was checked against S1 page images (p. 6 to 22, and p. 24). The round 8 stop is the only house rule.
 
 - **Inferred:** Expand across dashed sea lines. S1 names sea lines for Manoeuvre and Tax (p. 11 and 24) and bars only Siege Assault from crossing them (p. 13), but no line states Expand. The page says so
 - **Also inferred:** bidding stops once the mercenaries are out
