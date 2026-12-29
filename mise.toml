@@ -1,18 +1,18 @@
 [tasks.build]
 description = "Compile every teach sheet to out/ as print-ready PDFs"
 run = "scripts/build.sh"
-sources = ['teaches/**/*.typ', 'template/*.typ', 'scripts/build.sh']
-outputs = ['out/*.pdf']
+sources = ['teaches/**/*.typ', 'archive/**/*.typ', 'template/*.typ', 'scripts/build.sh']
+outputs = ['out/*.pdf', 'out/archive/*.pdf']
 
 [tasks.export]
 depends = ["build"]
 description = "Copy PDFs to iCloud Drive for Files and Preview, e.g. mise run export or mise run export ~/other/dir"
-run = 'dest="{{arg(name="dest", default="$HOME/Library/Mobile Documents/com~apple~CloudDocs/boardgame-teaches")}}" && mkdir -p "$dest" && cp out/*.pdf "$dest/"'
+run = 'dest="{{arg(name="dest", default="$HOME/Library/Mobile Documents/com~apple~CloudDocs/boardgame-teaches")}}" && mkdir -p "$dest" && cp out/*.pdf "$dest/" && cp -R out/archive "$dest/"'
 
 [tasks.format]
 description = "Format Typst, markdown, and TOML sources"
 run = [
-  "typstyle -i teaches template",
+  "typstyle -i teaches archive template",
   "uvx --with mdformat-footnote --with mdformat-gfm --with mdformat-toc mdformat README.md docs",
   "taplo format mise.toml 'teaches/*/*.toml'",
 ]
@@ -27,7 +27,7 @@ run = "typos"
 
 [tasks.watch]
 description = "Watch one game and recompile on save, e.g. mise run watch wavelength"
-run = 'game="{{arg(name="game")}}" && typst watch --root . "teaches/$game/$game.typ" "out/$game.pdf"'
+run = 'game="{{arg(name="game")}}" && for d in teaches archive; do if [ -d "$d/$game" ]; then [ "$d" = archive ] && o=out/archive || o=out; mkdir -p "$o"; exec typst watch --root . "$d/$game/$game.typ" "$o/$game.pdf"; fi; done; echo "no game called $game" >&2; exit 1'
 
 [tools]
 taplo = "latest"

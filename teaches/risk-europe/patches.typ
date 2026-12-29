@@ -45,7 +45,7 @@
 )[Hold two bids a round, one per army. The player with the First Player Marker picks which army is bid on first. One player may win both.]
 
 #strategy[
-  *All eight gold cities are taken before round one* at 2 and 3 players, so there is no free crown to run for. Crowns come from battles and crown cards.
+  *All eight gold cities are taken before round one* at 2 and 3 players. The seven black-crown cities start empty, and they are the only free crowns. After that, crowns come from battles and crown cards.
 
   *Control buys denial as well as attacks.* The army you pay for this round is one your rival can't use on you. The coins stay in its treasury for whoever controls it next.
 
