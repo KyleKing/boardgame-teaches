@@ -3,7 +3,7 @@
 #import "../../../template/teach.typ": hairline, muted
 #import "art.typ": (
   at, badge, castle, crown, figure-of, gold, hit-faces, hot, ink, mid, paper,
-  wash,
+  swords, unit, wash,
 )
 #import "panels.typ": (
   archers-map, battle-loop, blanks, moves-map, raid-map, start-cities, tax-map,
@@ -15,9 +15,9 @@
 #let body-w = page-w - outer - inner
 
 #let topics = (
-  start: ([Start], rgb("#5b4a3a"), 2),
+  start: ([Setup], rgb("#5b4a3a"), 2),
   orders: ([Orders], gold, 4),
-  battle: ([Battle], hot, 6),
+  battle: ([Battles], hot, 6),
   map: ([Map], rgb("#3f6b4f"), 8),
   crowns: ([Crowns], rgb("#4c4f7d"), 10),
 )
@@ -105,34 +105,54 @@
   [#text(size: 14.5pt, strong(name)) \ #what],
 )
 
+#let units(..groups, size: 23pt) = box(baseline: 30%, {
+  let all = groups
+    .pos()
+    .map(((kind, n)) => range(n).map(_ => figure-of(kind, size: size)))
+    .flatten()
+  grid(columns: all.len(), column-gutter: 1pt, ..all)
+})
+#let coins-of(n) = box(baseline: 30%, circle(
+  radius: 11pt,
+  fill: rgb("#f7dd93"),
+  stroke: 1.1pt + gold,
+  align(center + horizon, text(size: 13pt, number-type: "lining", strong(n))),
+))
+// A crown on a gold tile is one nobody can take back.
+#let kept(size: 25pt) = box(
+  baseline: 30%,
+  width: size,
+  height: size,
+  radius: 4pt,
+  fill: gold,
+  align(center + horizon, crown(size: size * 0.8, tone: paper)),
+)
+#let lost(size: 25pt) = box(baseline: 30%, crown(size: size))
+
 #let front = box(width: page-w, height: page-h, {
   at(inner, 0.4in, box(width: body-w, height: page-h - 0.8in, {
     align(center, {
-      v(14pt)
-      text(size: 34pt, strong[Risk: Europe])
+      v(38pt)
+      text(size: 38pt, strong[Risk: Europe])
       v(-20pt)
-      text(size: 17pt, fill: gold, strong[with free cities])
-      v(2pt)
-      crown(size: 118pt)
-      v(-8pt)
-      text(size: 20pt, strong[First to 9 crowns wins])
+      text(size: 17pt, fill: gold, strong[House rules for 2 or 3 players])
+      v(14pt)
+      crown(size: 150pt)
+      v(0pt)
+      text(size: 21pt, strong[Get 9 crowns to win])
       v(-10pt)
-      text(size: 12pt)[11 with two players. After round 6, most crowns wins.]
+      text(size: 13pt)[or 11 with two players]
+      v(22pt)
+      grid(
+        columns: 5,
+        column-gutter: 14pt,
+        ..("footman", "archer", "cavalry", "siege").map(k => unit(
+          k,
+          size: 42pt,
+        )),
+        castle(size: 40pt),
+      )
     })
-    v(8pt)
-    line(length: 100%, stroke: hairline)
-    v(2pt)
-    text(size: 14pt, strong[Four ways to get a crown])
-    v(-3pt)
-    table(
-      columns: (auto, 1fr),
-      [*Claim*], [Move into an empty city],
-      [*Beat guards*], [Win a battle for a free city],
-      [*Conquer*],
-      [Take a player's city. You also keep an extra crown for good, up to one a round],
-
-      [*Buy*], [A crown card for 10 coins, up to one a round],
-    )
     v(1fr)
     grid(
       columns: (1fr,) * topics.len(),
@@ -152,78 +172,119 @@
   }))
 })
 
-#let setup = sheet(2, "start", [Set up])[
-  #h[Lay out the box]
-  + Set out the reserve (crowns, crown cards, castles, coins, and dice)
-  + Give each player an army, its war banner, reminder card, and 8 order cards, plus 5 coins and 1 castle
-  + Shuffle the 8 order cards of a spare army face down. That army guards the free cities
+#let setup = sheet(2, "start", [Setup])[
+  #h[Pieces]
+  + Put the crowns, crown cards, castles, coins, and dice where everyone can reach them
+  + Give each player an army with its war banner, reminder card, and 8 order cards, plus 5 coins and a castle
+  + Shuffle the order cards of a spare army and put them face down. That army guards the free cities
+  + Read page 3 aloud
 
-  Now read the next page aloud, before anyone picks a city.
-
-  #h[Everyone gets two cities]
-  + Hide coins in your fist and reveal together. The highest bid pays, takes the First Player Marker, and goes first. Everyone else keeps their coins. Ties roll off
-  + In turn order, pick one gold-crown city each
-  + Shuffle the bonus tiles of the other gold-crown cities and deal everyone 1. They get that city too
+  #h[Cities]
+  + Everyone hides some coins in a fist and reveals them together. The highest bidder pays, takes the First Player Marker, and goes first. Roll dice to break a tie
+  + In turn order, each player picks a city with a gold crown. Page 11 has their bonuses
+  + Shuffle the bonus tiles of the other gold-crown cities and deal one to each player, who gets that city too
 
   #shrink(start-cities(mixed: true))
 
   #enum(
     start: 4,
-    [Take the bonus tile and the tax value in coins for each of your cities],
-    [Set your war banner to your crowns. Rome counts as 2],
-    [Put 3 footmen and 1 cavalry of the spare army in each gold-crown city nobody got. Black-crown cities start empty],
+    [Take the bonus tile and the tax value in coins for both cities],
+    [Move your war banner up for each crown. Rome has two],
+    [Put #units(("footman", 3), ("cavalry", 1), size: 17pt) from the spare army in every other gold-crown city. Cities with a black crown start empty],
   )
 
-  #note[*Two players:* get three cities each, so deal 2 tiles. Take 2 castles for your first two cities. The fourth army stays in the box.]
+  #note[*With two players,* deal two tiles each. Take two castles, one for the city you picked and one for a city you were dealt.]
 ]
 
 #let aloud = sheet(3, "start", [Read this aloud])[
   #set text(size: 13pt)
   #set par(spacing: 0.95em)
-  *We're rival monarchs, and whoever has nine crowns at the end of a round wins.* With two of us it's eleven. If nobody's got there by the end of round six, we stop and most crowns wins.
+  *We're rival monarchs, and you win by having nine crowns at the end of a round,* or eleven if it's just two of us. If nobody has that many by the end of round six, whoever has the most wins.
 
-  Most crowns come from cities. You can claim an empty one or fight somebody for theirs. If you take a city from one of us in battle, you also keep an extra crown for good. You can also buy a crown card for ten coins, and nobody can ever take that away from you.
+  Most crowns come from cities. Some are empty and you can walk right in, and the rest you have to fight for. If you take a city from another player, you also get a crown that you keep even if you lose the city. You can buy crowns for ten coins too, and nobody can take those from you either.
 
-  We all have the same eight order cards. Each round you pick two in secret and stack them face down. We go around playing the top cards, then go around again for the bottom ones. After that, those two are gone until we take our cards back after round three.
+  We all have the same eight order cards. Every round we each pick two in secret and stack them face down. We go around the table playing our top cards, and then around again for the bottom ones. You get your cards back after round three.
 
-  Every card has two orders on it, and you do one of them. Some are tax or spend, and the rest are expand or manoeuvre. Expand is how you attack or claim new land. Manoeuvre moves your army around land you already have.
+  Each card gives you a choice of two orders. Three of the cards let you tax or spend, and the others move your army. Expand takes you into new land, and Manoeuvre moves you around land you already have.
 
-  You can't swap your cards once they're down, so if you want to tax and then spend that money, tax has to be on top.
+  You can't switch your cards once they're down, so if you want to tax and then spend that money, put tax on top.
 
-  When you attack someone, you just move in and wait. We fight all the battles at the end of the round.
+  To attack someone, you just move in. The fighting waits until the end of the round, so you both have time to send help.
 
-  That extra army guards the cities nobody owns. We turn over its card before we pick ours, so you'll see a raid on the leader coming.
+  The cities nobody owns have guards, and they get a card too. We turn it over before we pick ours, so you'll know if they're about to raid whoever's winning.
 
-  #note[Next, pick cities. Page 11 shows what each one gives you. Play round 1 for real, and don't explain battles until you have one.]
+  #v(1fr)
+  #text(
+    size: 8pt,
+    fill: muted,
+  )[Icons: game-icons.net, CC BY 3.0, by Lorc, Cathelineau, Skoll, and HeavenlyDog, changed]
 ]
 
-#let orders = sheet(4, "orders", [Your eight cards])[
-  Pick two a round. Do one order on each, plus the bonus if it has one, before or after the order.
+// One order card as it looks in your hand: the bonus on top, then the two orders.
+#let order-card(count, bonus, first, second) = align(center, {
+  box(width: 100%, height: 84pt, radius: 5pt, stroke: 1.1pt + ink, clip: true, {
+    place(top, box(
+      width: 100%,
+      height: 24pt,
+      fill: if bonus != none { gold } else { wash },
+      align(center + horizon, text(size: 9.5pt, fill: paper, strong(bonus))),
+    ))
+    place(top, dy: 24pt, box(width: 100%, height: 60pt, inset: 2pt, align(
+      center + horizon,
+      {
+        set par(leading: 0.35em, spacing: 0.35em)
+        set text(size: 10pt)
+        strong(first)
+        parbreak()
+        text(size: 9pt, fill: muted)[or]
+        parbreak()
+        strong(second)
+      },
+    )))
+  })
+  v(-7pt)
+  text(size: 13pt, strong[× #count])
+})
 
-  #table(
-    columns: (20pt, 1fr, auto),
-    table.header([], [*Do one*], [*And the bonus*]),
-    [*2*], [Tax or Spend], [],
-    [*1*], [Tax or Spend], [King Me],
-    [*2*], [Expand or Manoeuvre], [Fortify],
-    [*1*], [Expand or Manoeuvre], [Siege Assault],
-    [*2*], [Split Expand or Manoeuvre], [],
+#let orders = sheet(4, "orders", [Order cards])[
+  Choose one of the two orders on your card. If there's a bonus at the top, you get that too, before or after the order.
+
+  #grid(
+    columns: (1fr,) * 5,
+    column-gutter: 5pt,
+    order-card(2, none, [Tax], [Spend]),
+    order-card(1, [King Me], [Tax], [Spend]),
+    order-card(2, [Fortify], [Expand], [Manoeuvre]),
+    order-card(1, [Siege Assault], [Expand], [Manoeuvre]),
+    order-card(2, none, [Split Expand], [Manoeuvre]),
   )
 
   #h[King Me]
-  Take the First Player Marker. If nobody takes it from you, you pick the order of battles and start the next round.
+  Take the First Player Marker. Whoever has it at the end of the round chooses the order of battles and starts the next round.
 
   #h[Fortify]
-  Add 3 footmen to one of your cities, or 4 to one of your castle territories. In a dispute, only the defender can.
+  #grid(
+    columns: (auto, auto, auto, 1fr, auto, auto, auto),
+    column-gutter: 5pt,
+    align: horizon,
+    crown(size: 22pt),
+    [city],
+    units(("footman", 3)),
+    align(center)[or],
+    castle(size: 22pt),
+    [castle],
+    units(("footman", 4)),
+  )
+  Add footmen to one of your cities or castles, but not one you're attacking.
 
   #h[Siege Assault]
-  Fire from one of your territories at one enemy neighbor, with all the Siege Weapons there *or* all the archers.
+  Choose a territory of yours and an enemy territory next to it. Fire all your Siege Weapons there, or all your archers. The other player removes a unit for each hit and doesn't fire back.
 
   #let row(kind, name, n, need) = (
-    figure-of(kind, size: 28pt),
+    figure-of(kind, size: 27pt),
     name,
-    blanks(n, size: 20pt),
-    hit-faces(need, size: 20pt, gap: 1.5pt),
+    blanks(n, size: 19pt),
+    hit-faces(need, size: 19pt, gap: 1.5pt),
   )
   #grid(
     columns: (30pt, 1fr, auto, auto),
@@ -234,191 +295,206 @@
     ..row("archer", [*Archers* \ 1 die each], 1, 5),
   )
 
-  - Each hit removes a unit. That player doesn't roll, but picks what to lose
-  - You can't fire across the sea, from a dispute, or into one
-  - Whoever fired can still fight this round
+  You can't fire across the sea, or if either territory is in dispute. Units that fire can still fight this round.
 ]
 
-#let coins = sheet(5, "orders", [Tax and spend])[
+#let coins = sheet(5, "orders", [Tax and Spend])[
   #h[Tax]
-  Pick one of your cities. Collect its tax value, the tax value of every city connected to it, and 1 coin for each other connected territory. Touching land and dashed sea lines connect.
+  Choose a city and collect its tax value, plus the tax value of every city connected to it and 1 coin for every other connected territory. Land borders and dashed sea lines both connect.
 
   #shrink(tax-map())
 
-  A disputed territory pays nothing and breaks the connection, so here you'd choose which side to tax.
+  A disputed territory has a battle in it. It pays nothing and blocks the connection, so here you'd tax one side or the other.
 
   #h[Spend]
   #let price(icon, n, what) = align(center)[
     #box(icon) \
-    #text(size: 19pt, strong(str(n))) \
+    #coins-of(str(n)) \
     #text(size: 10.5pt, what)
   ]
   #grid(
-    columns: (1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
-    price(figure-of("footman", size: 30pt), 1, [Footman]),
-    price(figure-of("archer", size: 30pt), 2, [Archer]),
-    price(figure-of("cavalry", size: 30pt), 3, [Cavalry]),
-    price(figure-of("siege", size: 30pt), 10, [Siege]),
-    price(crown(size: 30pt), 10, [Crown card]),
-    price(castle(size: 30pt), 12, [Castle]),
+    columns: (1fr,) * 6,
+    price(figure-of("footman", size: 32pt), 1, [Footman]),
+    price(figure-of("archer", size: 32pt), 2, [Archer]),
+    price(figure-of("cavalry", size: 32pt), 3, [Cavalry]),
+    price(figure-of("siege", size: 32pt), 10, [Siege]),
+    price(crown(size: 32pt), 10, [Crown card]),
+    price(castle(size: 32pt), 12, [Castle]),
   )
 
-  - Buy as much as you can afford, but only one crown card a round
-  - New units go in your cities and castle territories
-  - A castle can go in any territory you control, one per territory
-  - Nothing you buy can go into a dispute
+  Buy anything you can afford, but only one crown card a round. New units go in your cities, or in territories where you have a castle. A castle can go in any territory you control that doesn't have one. Nothing you buy can go into a disputed territory.
 
-  #note[*Army doesn't fit?* Leave 1 unit there, stand the rest beside the board, and run a cord between them.]
+  #note[If an army doesn't fit on the map, leave one unit there and put the rest next to the board, with a cord between them.]
 ]
 
-#let battle = sheet(6, "battle", [Fight a battle])[
+#let battle = sheet(6, "battle", [Battles])[
   #v(4pt)
   #shrink(battle-loop(free: true))
 
-  #note[*Short on dice?* Roll a rank in batches, but remove losses only after both sides finish that rank.]
+  #note[If you run out of dice, roll in batches, and don't remove any losses until both sides have finished that rank.]
 ]
 
-#let archers = sheet(7, "battle", [Archers next door])[
-  Your archers can roll in a battle from a territory of yours that touches it. A dashed sea line counts as touching.
+#let archers = sheet(7, "battle", [Supporting archers])[
+  Your archers can roll in a battle from a territory next to it. They can also support across a dashed sea line.
 
   #v(4pt)
   #shrink(archers-map())
 
-  #h[Who can roll]
-  - 1 archer next door for each of your units in the battle. Count again each time you reach rank 2
-  - They roll 1 die each and hit on 5 or more, like any archer
-  - Each archer helps in one battle a round, and can't help if their own territory has a battle in it
-  - At least 1 unit in their territory stays out of it
+  #h[Who can support]
+  - You can have one supporting archer for each of your units in the battle, so you can use fewer as you lose units
+  - Each territory they support from has to keep at least one unit out of the fight
+  - An archer can only support one battle a round, and none if their own territory is in dispute
 
-  #h[Who takes the hits]
-  - When you take a hit in any rank, you can lose an archer who's helping in place of a unit in the battle
-  - Archers next door don't count in the General Attack
-
-  #h[When it ends]
-  - The battle ends once a side has no units in the battle itself, even if it has archers next door
-  - Archers next door don't move in if you win
+  #h[During the battle]
+  - They roll with the archers in rank 2, but not in the General Attack
+  - When you take a hit, you can remove a supporting archer in place of a unit in the battle
+  - You lose once you have no units left in the battle, even if you still have supporting archers
+  - If you win, they stay where they are
 ]
 
-#let moves = sheet(8, "map", [Move your army])[
+#let moves = sheet(8, "map", [Expand and Manoeuvre])[
   #v(4pt)
   #shrink(moves-map())
 ]
 
 #let cities = sheet(9, "map", [Free cities])[
-  A free city is one that no player owns. The spare army guards it but never taxes, buys, or scores. Its card does this:
+  Nobody owns a free city. The guards there do what their card says, after everyone has played both of theirs.
 
   #table(
-    columns: (92pt, 1fr),
-    [*Tax or Spend*], [Every free city gets 2 footmen, up to 4 units in all],
-    [*Fortify*], [Every free city under 4 units gets 1 cavalry],
-    [*Split Expand* or *Siege Assault*],
-    [Raid whoever has the most crowns. If they can't, do the first line],
+    columns: (92pt, 56pt, 1fr),
+    align: horizon,
+    [*Tax or Spend*], units(("footman", 2)), [in each free city, up to 4 units],
+
+    [*Fortify*], units(("cavalry", 1)), [in each one with under 4 units],
+
+    [*Split Expand* or \ *Siege Assault*],
+    align(center, swords(size: 25pt)),
+    [They raid the leader. If they can't, add 2 footmen as above],
   )
 
-  Empty cities fill up too. Skip any city with a battle in it.
+  Empty cities get units too, but cities in dispute don't.
 
-  #h[How a raid works]
-  + Find the player with the most crowns. If it's tied, most coins
-  + Look for guards next to that player's land. All but 1 of them move, and only if the movers outnumber the units there
-  + They can't raid a castle or a territory that already has a battle
-  + Only one army raids. If several could go, send the biggest army. Then prefer a city, then the weakest target
-  + Fight it with the other battles. A player who isn't in it rolls for the guards, who lose footmen first
+  #h[Raids]
+  The leader has the most crowns, or the most coins if that's tied. Guards raid when they'd outnumber the units next to them, after leaving one guard behind.
 
-  #v(3pt)
+  #v(2pt)
   #shrink(raid-map())
+  #v(-4pt)
+
+  - They can't raid a castle or a disputed territory
+  - Only one city raids. If more than one could, choose the biggest raid, then a raid on a city, then the weakest defense
+  - Fight the raid with the other battles. Someone who isn't in it rolls for the guards, who lose footmen first
 ]
 
-#let winning = sheet(10, "crowns", [Win and lose cities])[
-  #h[Take a free city]
-  - If it's empty, move in and claim it. If it's guarded, fight for it at the end of the round
-  - Either way, you get a crown, its tax value in coins, and any bonus tile
+#let winning = sheet(10, "crowns", [Crowns])[
+  #h[Getting crowns]
+  #table(
+    columns: (1fr, auto, auto),
+    align: (left + horizon, center + horizon, center + horizon),
+    column-gutter: 0pt,
+    [Move into an empty city], lost(), coins-of([+]),
+    [Beat the guards in a free city], lost(), coins-of([+]),
+    [Take a city from a player], [#lost() #kept()], [no coins],
+    [Buy a crown card], kept(), [#coins-of([10])],
+  )
+  #grid(
+    columns: (auto, 1fr),
+    column-gutter: 8pt,
+    row-gutter: 6pt,
+    align: horizon,
+    lost(), [comes with the city. Rome has two],
+    kept(),
+    [is permanent. You can get one a round by taking a city, and one by buying a card],
 
-  #h[Take a player's city]
-  - Win it in battle, and you get its crown and any bonus tile, but no coins
-  - You also gain a permanent crown, up to one a round. Move your war banner 1 extra space, and keep one of their spare footmen to mark it. Nobody can take it back
+    coins-of([+]), [is the tax value of the city],
+  )
 
-  #h[Lose a city]
-  - Your war banner moves back, by 2 for Rome
-  - If raiders take it, its crown and tile go to the reserve
-  - If you have no cities at the end of a round, you're out, unless you own a crown card or a permanent crown. Then you get one more round to take a city back, but you can't tax until you do
+  Move your war banner up for every crown, and take the city's bonus tile if it has one. When you get a permanent crown for a city, keep one of the other player's spare footmen to remember it.
 
-  #h[End the game]
-  - Nine or more crowns at the end of a round wins, or eleven with two players
-  - If nobody has won after round 6, most crowns wins
-  - If it's tied, most territories wins, then most coins. The First Player Marker counts as 10 coins
+  #h[Losing a city]
+  Move your war banner back. The crown and bonus tile go to the player who took the city, or to the reserve if it was a raid.
+
+  If you end a round with no cities, you're out. If you have a permanent crown, you get one more round to take a city, but you can't tax until you do.
+
+  #h[Winning]
+  You win with nine crowns at the end of a round, or eleven with two players. After round 6, the most crowns wins. If that's tied, count territories and then coins, with the First Player Marker worth 10 coins.
 ]
 
 #let bonuses = sheet(11, "crowns", [City bonuses])[
-  A tile you win during the game works from your next turn.
+  A city's bonus starts on the turn after you take it.
 
+  #let gain(city, what) = ([*#city*], what)
+  #h[Free units in the city when you tax it]
   #table(
-    columns: (86pt, 1fr),
-    [*London*], [2 free archers in London each time you collect its tax],
-    [*Paris*],
-    [1 free cavalry and 1 free footman in Paris each time you collect its tax],
-
-    [*Madrid*], [4 free footmen in Madrid each time you collect its tax],
-    [*Stockholm*],
-    [4 coins each time you attack and win the battle. A Siege Assault doesn't count],
-
-    [*Berlin*],
-    [Castles cost you 9. After an Expand or Split Expand, you can Manoeuvre once the rest of your card is done],
-
-    [*Constantinople*], [4 free footmen with each Siege Weapon you buy],
-    [*Kiev*],
-    [New units can go in any territory of yours connected to Kiev, unless it's in dispute],
-
-    [*Rome*], [Counts as 2 crowns],
+    columns: (92pt, 1fr),
+    align: horizon,
+    ..gain([London], units(("archer", 2))),
+    ..gain([Paris], units(("cavalry", 1), ("footman", 1))),
+    ..gain([Madrid], units(("footman", 4))),
   )
 
-  #h[What we changed]
-  Free cities, permanent crowns, dealt cities, mixed starting armies, archers next door, archers in a Siege Assault, 5 dice against 3, cards back after round 3, 9 or 11 crowns, and stopping after round 6 are house rules nobody has tried yet. The rest is official.
+  #h[When you do something else]
+  #table(
+    columns: (92pt, 1fr, auto),
+    align: horizon,
+    [*Stockholm*], [Attack and win a battle], coins-of([4]),
+    [*Constantinople*], [Buy a Siege Weapon], units(("footman", 4)),
+    [*Berlin*], [Buy a castle for 9 coins], castle(size: 23pt),
+    [], table.cell(colspan: 2)[Manoeuvre after an Expand or Split Expand],
+  )
+
+  #h[All the time]
+  #table(
+    columns: (92pt, 1fr),
+    align: horizon,
+    [*Kiev*],
+    [New units can go in any territory connected to Kiev that isn't in dispute],
+
+    [*Rome*], [#lost() #lost()],
+  )
 
   #v(1fr)
-  #text(
-    size: 8pt,
-    fill: muted,
-  )[Icons: game-icons.net, CC BY 3.0, by Lorc, Cathelineau, Skoll, and HeavenlyDog, changed]
+  #note[*House rules we haven't tried yet:* free cities, permanent crowns, dealt cities, the starting armies, supporting archers, archers in a Siege Assault, 5 dice against 3, cards back after round 3, 9 or 11 crowns, and 6 rounds.]
 ]
 
 #let back = box(width: page-w, height: page-h, {
   at(outer, 0.4in, box(width: body-w, height: page-h - 0.8in, {
-    text(size: 25pt, strong[One round])
+    text(size: 25pt, strong[The round])
     v(2pt)
     grid(
       columns: (22pt, 1fr),
       column-gutter: 11pt,
-      row-gutter: 17pt,
+      row-gutter: 19pt,
       ..step(
         1,
-        [Turn over the free cities' card],
-        [Everyone sees it before picking. You do it in step 5.],
+        [Turn over a card for the free cities],
+        [It happens in step 5, so you can plan around it.],
       ),
       ..step(
         2,
-        [Pick two cards],
-        [Stack them face down, with the one you want to play first on top.],
+        [Choose two order cards],
+        [Stack them face down, with the one you'll play first on top.],
       ),
       ..step(
         3,
         [Play the top cards],
-        [Whoever has the First Player Marker starts, then go clockwise. Do one of the two orders, plus any bonus.],
+        [Start with the First Player Marker and go clockwise.],
       ),
       ..step(
         4,
         [Play the bottom cards],
-        [Go around in the same order, even if the marker has moved.],
+        [Keep the same order, even if the marker moved.],
       ),
-      ..step(5, [Do the free cities' card], [Page 9 says what it does.]),
+      ..step(5, [Follow the free cities' card], [See page 9.]),
       ..step(
         6,
         [Fight the battles],
-        [Whoever has the marker now picks the order. Page 6 shows how. Move your war banners if a city changes hands.],
+        [Whoever has the marker chooses the order. See page 6.],
       ),
       ..step(
         7,
         [Count crowns],
-        [Nine or more wins, or eleven with two players.],
+        [Nine wins the game, or eleven with two players.],
       ),
     )
     v(1fr)
@@ -459,7 +535,7 @@
 
 // folded: two pages to a side, ordered so 3 sheets nest into one booklet.
 #let booklet(folded: false) = {
-  set document(title: "Risk: Europe with free cities")
+  set document(title: "Risk: Europe house rules")
   set page(
     width: if folded { 2 * page-w } else { page-w },
     height: page-h,
