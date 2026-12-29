@@ -14,6 +14,8 @@ The 2024 card-crafting game by John D. Clair, Renegade Game Studios, 1 to 2 play
 
 S1 was read in full. The Harbinger rules come from its boss mat and Order cards, which S1 pictures at readable size.
 
+**Art.** Every picture in `two-players.typ` is cropped from S1 by `art.sh` at build time. The crops are Renegade's, so git ignores them and only the script is committed.
+
 ## House rules and common confusions
 
 **House rules**

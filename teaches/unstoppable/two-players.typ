@@ -2,92 +2,72 @@
 
 #show: teach-sheet.with(
   title: [Unstoppable for two],
-  meta: [The Harbinger, Normal difficulty · setup, the round, and which cards to play · full rules and keywords in `unstoppable.pdf`],
+  meta: [The Harbinger, Normal difficulty · setup, the round, which cards to play, reading a card, keywords · full rules in `unstoppable.pdf`],
 )
 
-#let slot(body, w: 1fr, dash: none) = box(
-  width: w,
-  height: 26pt,
-  inset: 2pt,
-  stroke: (paint: luma(40%), thickness: 0.6pt, dash: dash),
-  align(center + horizon, text(size: 7pt, body)),
-)
-#let slots(
-  columns,
-  ..cells,
-) = grid(columns: columns, column-gutter: 3pt, ..cells)
-#let label(body) = block(above: 6pt, below: 3pt, text(
-  size: 7.5pt,
-  fill: muted,
+#let art(name, ..size) = image("art/" + name + ".jpg", ..size)
+#let icon(name, height: 13pt) = box(baseline: 25%, art(name, height: height))
+#let label(body) = block(above: 7pt, below: 3pt, text(
+  size: 8pt,
+  weight: "bold",
   body,
+))
+#let caption(body) = text(size: 7.5pt, fill: muted, body)
+#let captions(columns, ..cells) = block(above: 2pt, below: 0pt, grid(
+  columns: columns,
+  align: center,
+  ..cells.pos().map(caption),
 ))
 
 #section[Setup]
 
-#label[SHARED, IN THE MIDDLE]
-#slots(
-  (1.5fr, ..(1fr,) * 6),
-  slot[*Threat deck* \ threats hidden],
-  slot[*Level 1* \ all 4 discs],
-  ..range(2, 7).map(n => slot[*Level #n*]),
+#label[Shared, in the middle]
+#art("core-row", width: 100%)
+#captions(
+  (1fr,) * 7,
+  [threat deck],
+  [level 1],
+  [2],
+  [3],
+  [4],
+  [5],
+  [6, face up],
 )
 #v(3pt)
-#slots(
-  (1.5fr, 6.15fr, 1.4fr, 1.4fr),
-  slot[*Upgrade deck* \ face down],
-  slot[*Market:* 6 upgrades face up],
-  slot[*Boss mat* \ marker on first 0],
-  slot[*Boss deck* \ Order cards],
+#art("market-row", width: 100%)
+#captions((1fr, 6fr), [upgrade deck], [market: 6 upgrades, face up])
+
+#label[Each of you: mat, draw deck on it, and 3 threats in front]
+#art("two-boards", width: 100%)
+
+#v(4pt)
+#grid(
+  columns: (1fr, 58pt),
+  column-gutter: 8pt,
+  [
+    + *Shared.* Shuffle each core deck. Shuffle the upgrades and reveal 6
+    + *Your 10 cards.* 6 Strikes, 1 Spare Credits, 3 character cards. Shuffle them, enemy side up
+    + *Hand first.* Draw 3 and turn them to the friendly side
+    + *Then 3 threats,* enemy side up. A Fast one doesn't count, so add another
+    + *Then the boss.* Follow the back of the Harbinger mat. *Shuffle 2 Order cards into what is left of your draw deck,* so 4 cards become 6
+    + *Tokens.* 10 health, 0 armor, 3 credits. Both your level discs on level 1. The danger marker on the first 0
+  ],
+  align(center)[
+    #art("order-card", width: 54pt)
+    #caption[Order card. Never in your first hand or first threats]
+  ],
 )
-
-#label[EACH OF YOU, ON YOUR OWN SIDE]
-#slots(
-  (1.7fr, 1fr, 1fr, 1fr, 1fr, 0.2fr, 1.6fr),
-  slot[*Mat* \ 10 health, 0 armor],
-  slot[*Draw deck* \ enemies up],
-  slot[*Threat*],
-  slot[*Threat*],
-  slot[*Threat*],
-  [],
-  slot(dash: "dashed")[*Hand of 3* \ friendly side],
-)
-
-+ *Shared.* Shuffle each core deck and set it face up, levels 1 to 6. Shuffle the upgrades and reveal 6
-+ *Each player.* Take your 10 sleeved cards: 6 Strikes, 1 Spare Credits, and your 3 character cards. Shuffle them, enemies up
-+ *Hand first.* Draw 3 and turn them to the friendly side
-+ *Then threats.* Put the next 3 in front of you, enemy side up. A Fast one doesn't count toward the 3, so add another
-+ *Then the boss.* Turn the Harbinger mat over and follow its back. Two _Order_ cards get shuffled into what is left of the draw deck, so a deck of 4 becomes 6
-+ *Tokens.* 3 credits each. Both of your level discs sit on level 1. Action points wait for your first Upkeep
-
-*Easy to miss:* the Order cards go in _after_ the hand and threats are dealt, so none can start in your hand or in front of you.
 
 #gap[the mat's back for two players: the videos show 2 Order cards for one player, and 2 _each_ is our reading]
-
-#say[24 boss damage between us, in 14 rounds. Either of us at zero health loses it for both.]
-
-#section[The 14 rounds on Normal]
-
-#table(
-  columns: (auto, ..(1fr,) * 5),
-  align: (left, ..(center,) * 5),
-  [*Round*], [1–2],
-  [3–5], [6–8],
-  [9–11], [12–14],
-  [*Skull is worth*], [0],
-  [1], [2],
-  [3], [4],
-)
-
-The skull adds to attack or defence wherever a threat shows it. You lose when the marker leaves the last 4, at the end of round 14.
 
 #pagebreak()
 
 #section[One round, together]
 
-+ *Upkeep, both at once.* 3 action points each. Stand your allies up
++ *Upkeep, both at once.* 3 action points #icon("i-action") each. Stand your allies up
 + *Draft, both at once.* Each reveals *2* cards (solo reveals 3) from the deck under their own small disc. Talk, then each keep 1, one from each pair. Bottom the rest. Sleeve yours with the top threat, unseen, and take it in hand
 + *Main, in any order.* Swap back and forth as you like. Finish one action before the next one starts
-+ *Threats, both at once.* You take damage only from your own three. The on-deck card doesn't attack
++ *Threats, both at once.* You take damage only from your own board. The on-deck card doesn't attack
 + *Cleanup, both at once.* Discard tactics, lose spare action points and armor, refill to 3. Danger moves *1 in total*
 
 #section[Whose is it?]
@@ -125,43 +105,170 @@ The skull adds to attack or defence wherever a threat shows it. You lose when th
 
 #new-sheet[Which cards to play]
 
-#section[Where each card goes]
+#let kind(name, title, body) = grid(
+  columns: (62pt, 1fr),
+  column-gutter: 7pt,
+  art(name, width: 62pt), [*#title* \ #body],
+)
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 10pt,
+  kind(
+    "tactic",
+    [Tactic, gold label],
+    [Works once, now. Sits in front of you until Cleanup, then discard.
 
-#table(
-  columns: (1fr, 1.5fr),
-  [*Drafted or defeated card*], [Your hand, and you can play it this turn],
+      *Best when its damage finishes a threat,* because that replaces the card you spent],
+  ),
+  kind(
+    "ally",
+    [Ally, blue label],
+    [Pay once. Turn it sideways #icon("i-exhaust") for free, once a round, until _you_ level up.
 
-  [*Tactic you play*], [In front of you until Cleanup, then discard],
-  [*Ally you play*],
-  [Stays out, once each round, until _you_ level up. Then discard],
-
-  [*Card you don't play*],
-  [Stays in hand. There is no hand limit and no new hand. Only levelling up trims you to 3],
-
-  [*Order card*],
-  [Never played. It deals 1 boss damage on reaching your hand, then goes to discard],
+      *Best early in a deck.* With the deck nearly empty you may get one use],
+  ),
 )
 
 #section[Before you spend an action point]
 
-+ *Use the allies already out.* Turning one sideways is free, and the kills may bring better cards
-+ *Play what costs 0.* Then count your credits
++ *Use the allies already out.* It's free, and the kills may bring better cards
++ *Play what costs 0.* Then count your credits #icon("i-credit")
 + *Buy the upgrade before you play the card it goes on.* Upgrades cost credits, not action points
-+ *Look for Taunt,* on the table and on deck. It has to be hit first
++ *Look for* #icon("k-taunt", height: 11pt) on the table and on deck. It has to be hit first
 + *Now read your hand again.* It has probably changed
 
-#section[Spend on it, or hold it?]
+#section[Play it or hold it?]
 
 #strategy[
-  *Allies pay back over rounds.* You pay once and use them every round until you level up. Early in a deck that is many uses. With the deck nearly empty it may be one.
+  *Holding is free.* Unplayed cards stay in hand, with no limit until levelling up trims you to 3. You get no new hand, so a card played badly is not replaced.
 
-  *Tactics pay back now.* One is strongest when its damage finishes a threat, because that replaces the card you spent. Damage past the kill is lost.
+  *Armor* #icon("i-armor") *with nothing attacking is wasted,* and so are extra action points with nothing to buy. Both are as good next round.
 
-  *Holding is free.* Armor with nothing attacking is wasted, and so are extra action points with nothing to buy. Both are as good next round.
+  *Damage past the kill is lost.* Damage short of the kill stays on the threat.
 
-  *A mostly allied table has a cost.* Levelling up discards all of it at once, and you go on with 3 cards in hand.
+  *A table full of allies has a cost.* Levelling up discards all of them at once.
 ]
+
+#rule[Defeated and drafted cards go to your hand,][and you can play them this turn.]
 
 #rule[Hand and table both count for factions.][Playing a card doesn't switch off Conspire, Focus, or Unite for the next one.]
 
 #rule[Levelling up can come mid-turn.][If your deck is empty and your last threat falls, it happens at once. Use your allies and the cards past your best 3 before that kill.]
+
+#new-sheet[Reading a card]
+
+#let anatomy(name, width, title, body) = block(above: 6pt, below: 6pt, grid(
+  columns: (width, 1fr),
+  column-gutter: 9pt,
+  align: horizon,
+  art(name, width: width), [*#title* \ #body],
+))
+
+#anatomy("card-core", 112pt, [Friendly side])[
+  *1* action points to play it \
+  *2* faction \
+  *3* tactic or ally \
+  *4* what it does. After #icon("i-exhaust") means each time you turn it sideways \
+  *5* the core deck it came from
+]
+#anatomy("card-threat", 146pt, [Enemy side])[
+  *1* attack: what it deals you each round \
+  *2* defence: attack + defence = its health \
+  *3* bonus for the player who kills it \
+  *4* keyword
+]
+#anatomy("card-upgrade", 112pt, [Upgrade])[
+  *1* cost in credits \
+  *2a* what your side gains \
+  *2b* what the enemy side gains \
+  *3* goes on a tactic, an ally, or either \
+  *4* discount for one faction
+
+  One top and one bottom upgrade per card
+]
+
+#block(above: 8pt, grid(
+  columns: (auto, 1fr, auto, 1fr),
+  column-gutter: 6pt,
+  row-gutter: 5pt,
+  align: horizon,
+  icon("i-damage", height: 18pt),
+  [Damage. Each icon hits one threat],
+  icon("i-credit", height: 18pt),
+  [Credits],
+
+  icon("i-action", height: 18pt),
+  [Action points, 6 at most],
+  icon("i-armor", height: 18pt),
+  [Armor, gone at Cleanup],
+
+  icon("i-health", height: 18pt),
+  [Health, 10 at most],
+  icon("i-train", height: 18pt),
+  [Train: small disc up 1, for the next draft],
+
+  icon("i-eliminate", height: 18pt),
+  [Remove a card from the game],
+  icon("i-boss", height: 18pt),
+  [Boss damage],
+))
+
+#new-sheet[Threats and the clock]
+
+#section[Keywords on threats]
+
+#table(
+  columns: (auto, 1fr),
+  align: horizon,
+  icon("k-taunt", height: 15pt), [Hit this one first. Counts on deck too],
+  icon("k-fast", height: 15pt),
+  [Doesn't count toward the 3, so another comes out],
+
+  icon("k-rage", height: 15pt),
+  [In the threat phase, discard 1 ally. So kill it, or lose an ally],
+
+  icon("k-terror", height: 15pt),
+  [Each time you target it with damage, lose 1 action point. Free if you have none left],
+
+  icon("k-crazed", height: 15pt),
+  [When revealed, takes 2 damage if your health is X or less],
+)
+
+#section[14 rounds to deal 24 boss damage]
+
+#grid(
+  columns: (134pt, 1fr),
+  column-gutter: 12pt,
+  art("boss-mat", width: 134pt),
+  [
+    #table(
+      columns: (1fr, 1fr),
+      align: center,
+      [*Round*], [*Skull* #icon("i-skull", height: 15pt)],
+      [1–2], [0],
+      [3–5], [1],
+      [6–8], [2],
+      [9–11], [3],
+      [12–14], [4],
+    )
+    The skull adds to attack or defence wherever a threat shows it.
+
+    On Normal, skip the two green spaces. You lose at the end of round 14, or when either of you hits zero health.
+  ],
+)
+
+#block(above: 10pt, grid(
+  columns: (auto, 1fr),
+  column-gutter: 8pt,
+  row-gutter: 6pt,
+  align: horizon,
+  icon("i-cycle", height: 24pt),
+  [When the marker lands here, you may bottom any market upgrades and refill. Once, not once each],
+
+  icon("i-pay-eliminate", height: 24pt),
+  [You may pay 1 credit to remove a card in your hand, discard, or play from the game],
+))
+
+#section[Hurting the Harbinger]
+
+Defeat an Order card on either board and it deals 1 boss damage, then goes to that player's discard. Each level up adds another Order card to your deck.
