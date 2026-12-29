@@ -2,7 +2,9 @@
 // stop. free: true is the house rules on trial. Pages are 3:4, so one fills the screen.
 #import "../../../template/teach.typ": hairline, muted
 #import "art.typ": badge, castle, crown, figure-of, hot
-#import "panels.typ": battle-loop, moves-map, siege-row, start-cities, tax-map
+#import "panels.typ": (
+  archers-map, battle-loop, moves-map, siege-row, start-cities, tax-map,
+)
 
 #let guide(free: false) = [
   #let pages = (
@@ -32,7 +34,13 @@
       grid(
         columns: (1fr,) * pages.len(),
         ..pages.map(((name, to)) => {
-          let open = locate(to).page() == here().page()
+          // The archers page belongs to the Battle tab.
+          let shown = if free and to == <battle> {
+            (to, <archers>)
+          } else {
+            (to,)
+          }
+          let open = shown.any(x => locate(x).page() == here().page())
           link(to, box(
             width: 100%,
             inset: (y: 6pt),
@@ -343,6 +351,29 @@
   #next[= Fight a battle <battle>]
   #battle-loop(double: free)
 
+  #if free [
+    #next[= Archers next door <archers>]
+
+    Your archers can roll in a battle from a territory of yours that touches it. A dashed sea line counts as touching.
+
+    #archers-map()
+
+    == Who can roll
+    - Up to 1 archer next door for each of your units in the battle. Count again each time you reach rank 2
+    - They roll like any other archer, 2 dice each and 5 or more to hit
+    - Each archer helps in one battle a round, and can't help if their own territory has a battle in it
+    - At least 1 unit in their territory stays out of it
+
+    == Who takes the hits
+    - When you take a hit in any rank, you can lose an archer who's helping in place of a unit in the battle
+    - Archers next door don't count in the General Attack
+
+    == When it ends
+    - The battle ends once a side has no units in the battle itself, even if it has archers next door
+    - Archers next door don't move in if you win
+    - They can't help with a Siege Assault, because that isn't a battle
+  ]
+
   #next[= Score <score>]
 
   Names go across the top. Count crowns after each round's last battle.
@@ -390,7 +421,7 @@
 
   #if free [
     == What we changed
-    The free cities, permanent crowns, dealt cities, mixed starting armies, and double dice are house rules nobody has tried yet. So are rerolling any dice with a castle, taking cards back after round 3, racing to 9 or 11, and stopping after round 6. The rest is official.
+    The free cities, permanent crowns, dealt cities, mixed starting armies, archers next door, and double dice are house rules nobody has tried yet. So are rerolling any dice with a castle, taking cards back after round 3, racing to 9 or 11, and stopping after round 6. The rest is official.
   ]
 
   #v(1fr)

@@ -224,7 +224,7 @@
     dash: "dashed",
   )))
   mid(x0 + bw / 2 - 11pt, 48pt, box(
-    t[If both sides only have footmen, go straight to],
+    if double [#t[If nobody can roll in ranks 1 to 3, go to]] else [#t[If both sides only have footmen, go straight to]],
   ))
   mid(x0 + bw / 2 + 111pt, 48pt, badge(4, size: 16pt))
 
@@ -236,6 +236,9 @@
   down(122pt)
   station(138pt, 2, "archer", [Archers], many, 5)
   down(183pt)
+  if double {
+    at(hit - 24pt, 186pt, link(<archers>, t[*Archers next door* can roll too]))
+  }
   station(199pt, 3, "cavalry", [Cavalry], many, 3)
   down(244pt)
 
@@ -318,6 +321,75 @@
 })
 
 // ---------- moves ----------
+
+// Archers beside a battle: two may help the attacker, one the defender.
+#let archers-map() = panel(tall: 146pt, {
+  land(
+    "yours",
+    (1, 8),
+    (60, 2),
+    (124, 7),
+    (118, 60),
+    (126, 104),
+    (62, 110),
+    (4, 103),
+  )
+  land(
+    "dispute",
+    (124, 7),
+    (190, 1),
+    (252, 8),
+    (257, 56),
+    (250, 105),
+    (188, 110),
+    (126, 104),
+    (118, 60),
+  )
+  land(
+    "other",
+    (252, 8),
+    (314, 2),
+    (373, 9),
+    (369, 58),
+    (372, 104),
+    (310, 110),
+    (250, 105),
+    (257, 56),
+  )
+  tag(62pt, 18pt, [attacker's land])
+  tag(188pt, 18pt, [the battle])
+  tag(312pt, 18pt, [defender's land])
+  at(14pt, 34pt, army(
+    ("footman", 1),
+    ("archer", 3),
+    size: 25pt,
+    per-row: 2,
+    gap: 2pt,
+  ))
+  at(140pt, 46pt, men(2, 1, size: 25pt, gap: 2pt))
+  at(212pt, 46pt, men(2, 1, side: "def", size: 25pt, gap: 2pt))
+  mid(188pt, 72pt, swords(size: 20pt))
+  at(334pt, 34pt, army(
+    ("footman", 1),
+    ("archer", 1),
+    side: "def",
+    size: 25pt,
+    per-row: 1,
+    gap: 2pt,
+  ))
+  block-arrow((74pt, 60pt), (134pt, 60pt), hollow: true)
+  block-arrow((326pt, 60pt), (243pt, 60pt), hollow: true)
+  wide(
+    0pt,
+    119pt,
+    176pt,
+  )[*4 dice.* 2 footmen in the battle let 2 archers roll. The third can't.]
+  wide(
+    198pt,
+    119pt,
+    176pt,
+  )[*2 dice.* 1 archer rolls, and the footman stays out of it.]
+})
 
 #let moves-map() = panel({
   let cx = 194pt

@@ -202,6 +202,24 @@ Winning may also cause peace, not only the reverse. The free cities rules probab
 
 Pages still to read are in `docs/chrome-reading-list.md`.
 
+## Making archers and cavalry different
+
+By the official rules they do the same thing. Cavalry averages 0.67 hits a pass for 3 coins, archers average 0.33 for 2 coins, and archers roll before cavalry.
+
+These are chances to win an attack with 12 coins of units, using double dice, 5,000 battles each:
+
+| Attackers                                   | 6 footmen | 8 footmen | 6 footmen, 2 cavalry | 4 footmen, 2 archers |
+| ------------------------------------------- | --------- | --------- | -------------------- | -------------------- |
+| 12 footmen                                  | 93%       | 83%       | 19%                  | 68%                  |
+| 6 footmen, 2 cavalry                        | 100%      | 97%       | 43%                  | 91%                  |
+| 6 footmen, 3 archers                        | 99%       | 96%       | 54%                  | 88%                  |
+| 6 footmen, 3 archers next door (1 per unit) | 95%       | 85%       | 16%                  | 66%                  |
+| 6 footmen, 3 archers next door (no limit)   | 98%       | 91%       | 23%                  | 75%                  |
+
+On defense, 6 footmen hold off 12 footmen 7% of the time, or 59% with 3 archers next door (1 per unit).
+
+In 200 simulated three-player games a rule, none of the new rules changed length or the number of battles by much. Whoever fights least won 42% with archers next door, against 35% without. That could be chance, but it's worth watching. `free-cities.typ` uses archers next door, with the limit.
+
 ## Tonight's guide
 
 `tonight.typ` is for three players on an iPad. Its text is in `art/guide.typ`, shared with `free-cities.typ`. Everything on it was checked against S1 page images (p. 6 to 22, and p. 24). The round 8 stop is the only house rule.

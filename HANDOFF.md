@@ -52,7 +52,7 @@ Kyle asked to pick these up then. Each has a `tk` reminder.
 - `risk-europe/regent.typ`: a card-driven opponent for solo play or empty seats, cut-out cards, and uses for a second Risk box. Balanced in simulation, unplayed
 - `risk-europe/ideas.toml`: every house rule considered, with its status, reason, and drop rule. Retired ideas stay, so nobody tests them twice
 - `risk-europe/tonight.typ`: a three-player evening on the iPad, official rules plus the round 8 stop, with picture pages for battles and movement. The art is in `risk-europe/art/`
-- `risk-europe/free-cities.typ`: the same guide for two or three players with house rules from the first game: guarded cities in place of the mercenaries, permanent crowns for taking a player's city, dealt cities, mixed starting armies, double dice, and six rounds. Unplayed. Both guides come from `risk-europe/art/guide.typ`
+- `risk-europe/free-cities.typ`: the same guide for two or three players with house rules from the first game: guarded cities in place of the mercenaries, permanent crowns for taking a player's city, dealt cities, mixed starting armies, archers that shoot from next door, double dice, and six rounds. Unplayed. Both guides come from `risk-europe/art/guide.typ`
 - `risk-europe/testkit.typ`: letter pages to annotate on the iPad, with a battle bench, four mid-game boards, a game log, and a verdict page printed from `ideas.toml`
 - `pax-pamir-2e`: corrections from a second rulebook check, plus `goal-cards.typ`, a printable set of six optional goals
 - `scripts/odds.mjs` computes every percentage and expected count on the Risk and Forest Shuffle sheets

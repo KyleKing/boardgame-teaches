@@ -98,6 +98,12 @@ export const RULES = {
   archerDefend: 0, // what a defending archer hits on, if different
   archerDice: 1, // dice an archer rolls
   archerCost: 2,
+  cover: false, // archers next door roll in the first pass of one battle a round. "footmen": only if footmen of theirs are in it. "stay": every pass
+  absorb: false, // archers next door can take hits, so the last unit in the fight stays alive
+  backing: 99, // most archers next door per unit in the battle
+  escape: 0, // after a pass, a side whose chance is below this rides out: its cavalry, plus one other unit each
+  gallop: false, // cavalry can Expand 2 steps, the first through their own land
+  buyArchers: false, // let players consider archers in place of cavalry
   draft: "pick", // "deal": cities after your first are dealt at random
   start: null, // units with each starting city, as footmen/archers/cavalry/siege: 5/1/1/0
   gift: null, // units added to each player's first city: 0/0/0/1
@@ -162,11 +168,19 @@ const join = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3]];
 const copy = (S) => ({ ...S, owner: [...S.owner], army: [...S.army], castle: [...S.castle], foe: [...S.foe], coins: [...S.coins], cards: [...S.cards], buys: [...S.buys], bold: [...S.bold] });
 
 // One pass through the four ranks. Returns what is left of both armies.
-const clash = (a, d, castle, o, die, thrown) => {
+const clash = (a, d, castle, o, die, thrown, cover = [0, 0]) => {
+  // cover holds the archers next door, and changes in place when they take hits.
+  const take = (army, hits, k) => {
+    if (!o.absorb || !cover[k]) return lose(army, hits);
+    const here = Math.min(hits, size(army) - 1), there = Math.min(hits - here, cover[k]);
+    cover[k] -= there;
+    return lose(army, hits - there);
+  };
   let reroll = castle;
   for (const [i, base, need] of [[3, 2, 3], [1, o.archerDice, o.archer], [2, 1, 3]]) {
     const dice = base * o.volley;
-    if (!a[i] && !d[i]) continue;
+    const [ca, cd] = i === 1 ? [Math.min(cover[0], o.backing * size(a)), Math.min(cover[1], o.backing * size(d))] : [0, 0];
+    if (!a[i] && !d[i] && !ca && !cd) continue;
     thrown();
     const roll = (n, on = need) => {
       let h = 0;
@@ -174,14 +188,14 @@ const clash = (a, d, castle, o, die, thrown) => {
       return h;
     };
     const guard = (i === 1 && o.archerDefend) || need;
-    const hits = roll(a[i] * dice);
-    let back = roll(d[i] * dice, guard);
+    const hits = roll((a[i] + ca) * dice);
+    let back = roll((d[i] + cd) * dice, guard);
     if (reroll && d[i] && o.castle !== "rank" && back < d[i] * dice) {
       back += roll(d[i] * dice - back, guard);
       reroll = o.castle === "every";
     } else if (reroll && d[i] && back < (d[i] * dice * (7 - guard)) / 6) (back = roll(d[i] * dice, guard)), (reroll = false);
-    a = lose(a, back);
-    d = lose(d, hits);
+    a = take(a, back, 0);
+    d = take(d, hits, 1);
     if (!size(a) || !size(d)) return [a, d];
   }
   thrown();
@@ -192,18 +206,20 @@ const clash = (a, d, castle, o, die, thrown) => {
   else if (reroll && D[0] < A[0]) D = dice(D.length);
   let hits = 0, back = 0;
   for (let i = 0; i < Math.min(A.length, D.length); i++) A[i] > D[i] ? hits++ : back++;
-  return [lose(a, back), lose(d, hits)];
+  return [take(a, back, 0), take(d, hits, 1)];
 };
 // How often the attacker wins one battle, and how many rolls it takes.
 export const duel = (a, d, options = {}, games = 20000) => {
   const o = { ...RULES, ...options }, rnd = rngFrom(1), die = () => 1 + Math.floor(rnd() * 6);
-  let wins = 0, rolls = 0;
+  let wins = 0, rolls = 0, spent = 0;
   for (let i = 0; i < games; i++) {
     let x = a, y = d;
-    while (size(x) && size(y)) [x, y] = clash(x, y, !!options.walls, o, die, () => rolls++);
+    let cover = options.near && [...options.near];
+    while (size(x) && size(y)) ([x, y] = clash(x, y, !!options.walls, o, die, () => rolls++, cover)), (cover = o.cover === "stay" ? cover : undefined);
     wins += size(x) > 0;
+    spent += (options.near?.[0] ?? 0) - (cover?.[0] ?? options.near?.[0] ?? 0);
   }
-  return { win: wins / games, rolls: rolls / games };
+  return { win: wins / games, rolls: rolls / games, spent: spent / games };
 };
 
 export function play(options, seed, minds) {
@@ -229,7 +245,7 @@ export function play(options, seed, minds) {
   const base = o.target ?? { 5: 7, 4: 7, 3: 8, 2: 10 }[C] ?? 7;
   const mind = Array.from({ length: P }, (_, i) => minds?.[i] ?? pick(STYLES));
   const shy = Array.from({ length: P }, (_, i) => i < o.novices);
-  const count = { orders: 0, bids: 0, attackWins: 0, fled: 0, rival: 0, raids: 0, humans: 0, walls: 0, battles: 0, throws: 0, taken: 0 };
+  const count = { orders: 0, bids: 0, attackWins: 0, fled: 0, rival: 0, raids: 0, humans: 0, covered: 0, walls: 0, battles: 0, throws: 0, taken: 0 };
   let round = 1, first = 0, planned = false;
   const spentRound = Array(6).fill(false); // one crown card a round, even with two Spend orders
   const target = () => (o.sink && round >= o.sink[0] ? o.sink[1] : base);
@@ -358,6 +374,9 @@ export function play(options, seed, minds) {
     return n;
   };
 
+  // Archers of player s who could shoot into t from next door.
+  const near = (Q, s, t) => (o.cover ? ADJ[t].reduce((n, x) => n + (Q.owner[x] === s && !Q.foe[x] ? Q.army[x][1] : 0), 0) : 0);
+
   // How good a position looks to player s.
   const value = (Q, s) => {
     const w = mind[s];
@@ -370,7 +389,7 @@ export function play(options, seed, minds) {
       const mine = might(Q.army[t]);
       const f = Q.foe[t];
       if (f) {
-        const p = chance(might(f.army), mine, Q.castle[t]);
+        const p = chance(might(f.army) + near(Q, f.s, t), mine + near(Q, own, t), Q.castle[t]);
         c[own] += CROWN[t] * (1 - p);
         c[f.s] += CROWN[t] * p + (o.trophy && CROWN[t] && own < C ? p : 0);
         if (f.s === s && own < C && o.earned) hope = Math.max(hope, p);
@@ -390,10 +409,10 @@ export function play(options, seed, minds) {
           const m = might(Q.army[n]) - 1;
           if (m > worst) worst = m;
           if (Q.army[n][3]) siege = true;
-          if (CROWN[n] && (!Q.castle[n] || Q.army[t][3])) reach += CROWN[n] * chance(mine - 1, might(Q.army[n]), Q.castle[n]);
+          if (CROWN[n] && (!Q.castle[n] || Q.army[t][3])) reach += CROWN[n] * chance(mine - 1 + near(Q, s, n) - (o.cover ? Q.army[t][1] : 0), might(Q.army[n]), Q.castle[n]);
         }
       }
-      if (CROWN[t] && worst > 0 && (!Q.castle[t] || siege)) threat += CROWN[t] * chance(worst, mine, Q.castle[t]);
+      if (CROWN[t] && worst > 0 && (!Q.castle[t] || siege)) threat += CROWN[t] * chance(worst, mine + near(Q, s, t), Q.castle[t]);
     }
     if (o.realm) {
       const r = realmHolder(Q);
@@ -443,9 +462,13 @@ export function play(options, seed, minds) {
     if (!shops.length) return [];
     shops.sort((a, b) => b[0] - a[0]);
     const out = [];
-    const troops = (R, t) => {
+    const troops = (R, t, bows = false) => {
       while (R.coins[s] >= 1) {
-        if (R.coins[s] >= 6 && stock(R, s, 2) > 0 && stock(R, s, 0) > 3) {
+        if (bows && R.coins[s] >= 2 * o.archerCost + 2 && stock(R, s, 1) > 1 && stock(R, s, 0) > 2) {
+          R.coins[s] -= 2 * o.archerCost + 2;
+          recruit(R, s, t, 1, 2);
+          recruit(R, s, t, 0, 2);
+        } else if (R.coins[s] >= 6 && stock(R, s, 2) > 0 && stock(R, s, 0) > 3) {
           R.coins[s] -= 6;
           recruit(R, s, t, 2, 1);
           recruit(R, s, t, 0, 3);
@@ -470,6 +493,7 @@ export function play(options, seed, minds) {
     for (const B of start) {
       for (const [, t] of shops.slice(0, 3)) {
         out.push(troops(copy(B), t));
+        if (o.buyArchers) out.push(troops(copy(B), t, true));
         if (B.coins[s] >= COST[3] && stock(B, s, 3) > 0) {
           const R = copy(B);
           R.coins[s] -= COST[3];
@@ -519,6 +543,21 @@ export function play(options, seed, minds) {
         for (const n of new Set(sizes)) {
           const R = step(Q, s, from, to, n);
           if (R) each.push([R, to]);
+        }
+      }
+      if (o.gallop && Q.army[from][2] && !Q.foe[from]) {
+        const go = Math.min(Q.army[from][2], spare);
+        for (const mid of ADJ[from]) {
+          if (Q.owner[mid] !== s || Q.foe[mid]) continue;
+          for (const to of ADJ[mid]) {
+            if (Q.owner[to] === s || Q.foe[to] || Q.castle[to] || ADJ[from].includes(to) || (s !== boss && Q.owner[to] === boss)) continue;
+            const R = copy(Q);
+            R.army[from] = [...Q.army[from]];
+            R.army[from][2] -= go;
+            if (Q.owner[to] >= 0) (R.foe[to] = { s, army: [0, 0, go, 0] }), (R.bold[s] ||= o.earned !== "win" && Q.owner[to] < C);
+            else (R.owner[to] = s), (R.army[to] = [0, 0, go, 0]), (R.coins[s] += TAX[to]);
+            out.push(R);
+          }
         }
       }
       for (const [R] of each) out.push(R);
@@ -649,15 +688,53 @@ export function play(options, seed, minds) {
       count.fled++;
       return true;
     };
+    const from = [];
+    const shots = (x) => {
+      let n = 0;
+      if (o.cover && x >= 0 && x < C) for (const q of ADJ[t]) if (S.owner[q] === x && !S.foe[q] && !shot.has(q)) (n += o.absorb ? Math.min(S.army[q][1], size(S.army[q]) - 1) : S.army[q][1]), S.army[q][1] && (shot.add(q), from.push([x, q]));
+      return n;
+    };
+    let cover = o.cover ? [shots(s), shots(was)] : undefined;
+    if (cover && o.cover === "footmen") cover = [a[0] ? cover[0] : 0, d[0] ? cover[1] : 0];
+    if (cover) count.covered += cover[0] + cover[1] > 0;
+    const began = cover && [...cover];
+    // Take the archers who died next door off the map, but never the last unit there.
+    const bury = () => {
+      if (!o.absorb || !began) return;
+      for (const [k, x] of [[0, s], [1, was]]) {
+        let dead = began[k] - (cover?.[k] ?? began[k]);
+        for (const [y, q] of from) if (y === x && dead) {
+          const n = Math.min(dead, S.army[q][1], size(S.army[q]) - 1);
+          (S.army[q] = [...S.army[q]]), (S.army[q][1] -= n), (dead -= n);
+        }
+      }
+    };
+    const ride = (x, army) => {
+      const h = army[2] && haven(x);
+      if (!army[2] || h === undefined) return false;
+      let more = army[2];
+      const go = [0, 0, army[2], 0];
+      for (const i of [3, 1, 0]) (go[i] = Math.min(more, army[i])), (more -= go[i]);
+      S.army[h] = join(S.army[h], go);
+      count.fled++;
+      return true;
+    };
     while (size(a) && size(d)) {
+      if (pass >= 1 && o.escape) {
+        const p = chance(might(a), might(d), S.castle[t]);
+        if (p < o.escape && s < C && ride(s, a)) { a = [0, 0, 0, 0]; break; }
+        if (1 - p < o.escape && was < C && ride(was, d)) { d = [0, 0, 0, 0]; break; }
+      }
       if (pass >= 1 && o.retreat) {
         const p = chance(might(a), might(d), S.castle[t]);
         if (p < o.retreat && flee(s, a)) { a = [0, 0, 0, 0]; break; }
         if (1 - p < o.retreat && flee(was, d)) { d = [0, 0, 0, 0]; break; }
       }
       if (pass++ >= o.passes && flee(s, a)) { a = [0, 0, 0, 0]; break; }
-      [a, d] = clash(a, d, S.castle[t], o, die, () => count.throws++);
+      [a, d] = clash(a, d, S.castle[t], o, die, () => count.throws++, cover);
+      if (o.cover !== "stay") cover = undefined;
     }
+    bury();
     S.foe[t] = null;
     if (size(a)) {
       if (S.owner[Sweden] === s && !(s >= P && s < C)) S.coins[s] += 4;
@@ -677,7 +754,7 @@ export function play(options, seed, minds) {
     } else if (size(d)) (S.army[t] = d), (S.coins[was] += o.bounty);
     else (S.owner[t] = -1), (S.army[t] = null);
   };
-  const won = new Set(), struck = Array(6).fill(0), fought = Array(6).fill(0);
+  const shot = new Set(), won = new Set(), struck = Array(6).fill(0), fought = Array(6).fill(0);
   let lastBuys;
 
   // A Regent turn, written the way the printed cards read.
@@ -789,6 +866,7 @@ export function play(options, seed, minds) {
     }
     if (o.guards) guardCard(news[(round - 1) % news.length]);
     won.clear();
+    shot.clear();
     for (let t = 0; t < N; t++) if (S.foe[t]) fight(t);
 
     for (let s = 0; s < C; s++) {
@@ -818,7 +896,7 @@ export function play(options, seed, minds) {
       land: NAMES.flatMap((name, t) => (S.owner[t] < 0 ? [] : [{ name, seat: S.owner[t], army: S.army[t], castle: S.castle[t] }])), out: out.filter(Boolean).length,
     });
     history.push(r[0]);
-    log.push({ income: Array.from({ length: P }, (_, s) => kingdoms(S, s).income), crowns: c.slice(0, C), sorted: c.slice(0, C).sort((x, y) => y - x), merc: c.slice(C).reduce((x, y) => x + y, 0), taken: count.taken, coins: S.coins.slice(0, P), sold: 8 - S.supply,
+    log.push({ bows: S.army.reduce((n, x, t) => n + (x && S.owner[t] < P ? x[1] : 0), 0), horse: S.army.reduce((n, x, t) => n + (x && S.owner[t] < P ? x[2] : 0), 0), income: Array.from({ length: P }, (_, s) => kingdoms(S, s).income), crowns: c.slice(0, C), sorted: c.slice(0, C).sort((x, y) => y - x), merc: c.slice(C).reduce((x, y) => x + y, 0), taken: count.taken, coins: S.coins.slice(0, P), sold: 8 - S.supply,
       free: S.owner.filter((x, t) => x < 0 && TAX[t]).length, orders: count.orders, bids: count.bids, battles: count.battles, throws: count.throws, siege: S.army.reduce((n, a) => n + (a ? a[3] : 0), 0) });
     const main = (s) => (o.coronation ? glory[s] : c[s]);
     const gap = r.length > 1 ? main(r[0]) - main(r[1]) : 99;
