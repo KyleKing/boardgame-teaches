@@ -1,0 +1,128 @@
+# Every house rule considered for Veiled Fate, kept or not. testkit.typ prints this list.
+# status: idea (not tried at a table) | trial (printed on a sheet, marked °?) | adopted | retired
+# A retired idea keeps its reason, so nobody tests it twice. Change the status when the table disagrees.
+# sim: arguments for `node scripts/veiled-fate-sim.mjs try 4 250 <sim>`, compared with the printed game.
+# solo: arguments for `node scripts/veiled-fate-sim.mjs solo 300 2 <solo>`, compared with plain Rivals.
+
+[[ideas]]
+id = "rivals"
+name = "Rivals"
+status = "trial"
+rule = "A pile of five Demi cards runs each empty seat, and its own Demi is in there twice. See rivals.typ."
+why = "There is no official solo mode, and we found no fan one."
+drop_if = "You have to stop and interpret the same line twice."
+evidence = "Against two Rivals the bot wins 69%, 44%, or 25%, when each adds 2, 4, or 6 Renown at the reveal."
+source = "ours"
+solo = "rivalEnd=4"
+
+[[ideas]]
+id = "two-ages"
+name = "Two Ages"
+status = "trial"
+rule = "Skip Age I. Play Ages II and III, and score as normal."
+why = "A first game with a teach has to fit in an evening."
+drop_if = "Nobody gets far enough ahead, or behind, to care about a smite."
+evidence = "10 turns each instead of 15. The winner ends on 5.4 Renown instead of 7.1, and the gap to second is as close."
+source = "ours"
+sim = "ages=2"
+
+[[ideas]]
+id = "open-hands"
+name = "Open first Age"
+status = "idea"
+rule = "First game only: play Age I with Fate cards face up. Demi cards stay secret. Then play on as normal."
+why = "New players ask rules questions that give their hand away, so let everyone help."
+drop_if = "Somebody's Demi is obvious before Age II."
+evidence = "Not simulated. The bots don't read hands."
+source = "ours"
+
+[[ideas]]
+id = "extra-quest"
+name = "One more Quest"
+status = "idea"
+rule = "Four players: 5 Quests an Age instead of 4."
+why = "A reviewer prefers one more Quest than there are players."
+drop_if = "Ages end with Quests nobody wanted."
+evidence = "17 turns each instead of 15, and 80% of Quests get done instead of 90%."
+source = "What Board Game review"
+sim = "quests=5"
+
+[[ideas]]
+id = "cheap-powers"
+name = "Tribunal costs in the base game"
+status = "idea"
+rule = "Use the cheaper God Power cards from Tribunal, even with no module."
+why = "A reviewer found God Powers rarely worth the cards."
+drop_if = "Nobody uses Omniscience, Influence, or Transfiguration more than before."
+evidence = "About one more God Power a game. Nothing else moves."
+source = "Tribunal"
+sim = "costs=new"
+
+[[ideas]]
+id = "hadria"
+name = "Hadria"
+status = "idea"
+rule = "Official, from Tribunal. Finish with more Renown than her and you are annihilated."
+why = "Reviews of the base game complain about a leader who runs away and Demis that are easy to guess."
+drop_if = "The table loses to Hadria twice in a row."
+evidence = "The leader falls in half of games. The bots guess 73% of Demis instead of 97%. Hadria takes everyone in 11%."
+source = "Tribunal, official"
+sim = "hadria"
+
+[[ideas]]
+id = "servants"
+name = "Servants"
+status = "idea"
+rule = "Official, from Tribunal. Three Servants bend the Quest in their region."
+why = "One review says they make the board easier to read."
+drop_if = "Turns go to moving Servants instead of Demis."
+evidence = "About 19 Commands a game. 78% of Quests get done instead of 90%, and the winner has 2 more Renown."
+source = "Tribunal, official"
+sim = "servants"
+
+[[ideas]]
+id = "rival-smite-leader"
+name = "Rivals strike the leader"
+status = "retired"
+rule = "A Rival with 5 cards spends 2 to smite whoever is in front."
+why = "To punish you for running ahead."
+evidence = "It made Rivals weaker, 90% against 86%, because they spent their votes on it."
+source = "ours"
+solo = "rivalSmite=leader"
+
+[[ideas]]
+id = "suspicion"
+name = "Suspicion"
+status = "retired"
+rule = "Move your own Demi three turns in a row and a Rival smites it."
+why = "To make you hide, even alone."
+evidence = "85% against 86%. A counter to track, for nothing."
+source = "ours"
+solo = "rivalSmite=suspicion"
+
+[[ideas]]
+id = "rival-head-start"
+name = "A head start for Rivals"
+status = "retired"
+rule = "Each Rival's Demi starts with 2 or 4 Renown."
+why = "To set the difficulty."
+evidence = "It tells you who they are before the first turn. Adding Renown at the reveal does the same job."
+source = "ours"
+
+[[ideas]]
+id = "bluff-yourself"
+name = "Several secret hands, alone"
+status = "retired"
+rule = "Deal each hand a Demi card, and pretend not to know the others."
+why = "To practice bluffing solo."
+evidence = "Not tested. You can't hide from yourself. Play two open hands for the rules, and Rivals for the decisions."
+source = "ours"
+
+# One entry per session, newest last. No names.
+# [[log]]
+# date = 2027-01-01
+# step = "demo" # demo | aloud | hands | rivals | listener | board | short | full
+# players = 1
+# ideas = ["rivals"]
+# minutes = [] # one number per Age, or one for the take
+# note = "What we saw, and what we changed."

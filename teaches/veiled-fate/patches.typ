@@ -27,11 +27,11 @@ Tribunal is one official box with three modules: Hadria, Celestials, and Servant
 
 #patch(
   "=5",
-)[The 8 new God Power reference cards replace the base ones. The rulebook says costs changed but prints them only on the card art. #gap[card costs: one secondary source gives Portal 3, Transfiguration 2, Smite 2, Omniscience 1, Influence 0, against base 3, 3, 2, 2, 1. Read your cards.]]
+)[The 8 new God Power reference cards replace the base ones. Portal 3, Transfiguration 2, Smite 2, Omniscience 1, Influence 0. Only Transfiguration, Omniscience, and Influence changed, each one cheaper. #gap[whether to use these cards in a base game: two answers credited to the designer disagree]]
 
 #patch(
   "+5a",
-)[Command is a sixth power that exists only with Servants. Without Servants, ignore it.]
+)[Command, cost 0, is a sixth power that exists only with Servants. Without Servants, ignore it.]
 
 #section[#official Hadria]
 
@@ -51,19 +51,19 @@ Tribunal is one official box with three modules: Hadria, Celestials, and Servant
 
 #patch(
   "~5",
-)[Favors are not Fate cards. They do not count toward the hand limit of 8, there is no Favor limit, and they cannot be discarded to pay for a God Power. Only played Favors count as Corruption (0 to 3 per card).]
+)[Favors are not Fate cards. They do not count toward the hand limit of 8, there is no Favor limit, and they cannot be discarded to pay for a God Power. Only played Favors count as Corruption: Portal 3, Smite 2, Transfiguration 2, Omniscience 1, Influence 0.]
 
 #patch(
   "~6",
-)[Moving a Demi from the Abyss to the Pools gives you a Favor from the 2 on display instead of a Fate card. Refill from the deck. When the deck runs out, stop refilling. When the display is empty, the reward is 1 Fate card again. #gap[whether two Abyss to Pools moves for Favors alone force a Rest: an open BGG rules thread asks this]]
+)[Moving a Demi from the Abyss to the Pools gives you a Favor from the 2 on display instead of a Fate card. Refill from the deck. When the deck runs out, stop refilling. When the display is empty, the reward is 1 Fate card again. Two such moves in one turn do not force a Rest, because gaining a Favor counts.]
 
 #patch(
   "+6a",
-)[Hadria follows any Demi that leaves her space, by move or God Power, including into Quest regions. She never sits on a Quest and nobody moves her. She gains 1 Renown whenever a Demi is smited. She loses 1 whenever a Quest completes in her region. Her marker is always first in its Renown space.]
+)[Hadria follows any Demi that leaves her space, by move or God Power, including into Quest regions. She never sits on a Quest and nobody moves her. She gains 1 Renown whenever a Demi is smited. She loses 1 whenever a Quest completes in her region, before the Quest pays out. Her marker is always first in its Renown space.]
 
 #patch(
   "~8",
-)[After the reveal: the Demis with the most Corruption lose 1 Renown (teammates combine in 6 to 8 player team games). Then Hadria annihilates every Demi with more Renown than her. Their markers leave the board and they cannot win. In a 7 player game, the solo player adds their Renown after the annihilation.]
+)[After the reveal: the Demis with the most Corruption lose 1 Renown (teammates combine in 6 to 8 player team games). Then Hadria annihilates every Demi with more Renown than her. Their markers leave the board and they cannot win. #gap[if she annihilates every player's Demi: players say everyone loses to Hadria, and the rulebook text we read doesn't say] In a 7 player game, the solo player adds their Renown after the annihilation.]
 
 #section[#official Celestials]
 
@@ -127,6 +127,10 @@ One player takes a Celestial role, up to 9 players total. The Celestial is an ex
 #patch(
   "~4",
 )[Resolve with the Servant in the Quest's region. Invictus doubles each effect, flipping a coin once and doubling the result. Penance starts the vote with 2 extra Scorpions. Vesper starts it with 2 extra Feathers.]
+
+#strategy[
+  With Hadria, first place is often the wrong place. In simulated games the player in front at the end was annihilated about half the time, and players' Demis were harder to guess. Smites push her up and finished Quests pull her down, so both now matter to everyone.
+]
 
 #section[Combinations checked against the Tribunal rulebook]
 

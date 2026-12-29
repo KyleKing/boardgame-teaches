@@ -53,7 +53,7 @@ Each run, append to the `## Log` section below one line per problem hit (a block
 - Rulebook mirrors (RulesPal, boardgamegeek file mirrors, publisher CDN) are the fallback when the publisher page is dead. Record the mirror URL and the date printed in the PDF
 - YouTube auto-captions garble proper names (designers, card names). Check them against the rulebook before using
 - With BGG blocked for subagents, list each unread BGG page with the one thing to extract, so the main session reads it through Chrome
-- RulesPal FAQ entries do not say whether a ruling is official. Treat them as fan until the same ruling appears in a publisher FAQ or a designer post
+- RulesPal FAQ entries do not say whether a ruling is official. Treat them as fan until the same ruling appears in a publisher FAQ or a designer post. The exception is an answer that names the designer's handle and date: cite it as designer, second hand
 - Auto-caption transcripts repeat each line across cue boundaries. Dedupe consecutive repeated lines before saving to the cache
 - WebFetch returns unreadable binary for PDFs. Download the PDF into research/cache/<slug>/ with curl, then run `pdftotext -layout file.pdf file.txt` and read the text
 - Prototype or pre-release games often have no rulebook. Use designer play-through videos, the predecessor game's rulebook, and campaign pages, and mark every value from a prototype `#gap` with the build date. Do not assume a "Shuffle", "Duel", or similar title shares a publisher or rules with a better-known game: verify the publisher
@@ -66,3 +66,5 @@ Each run, append to the `## Log` section below one line per problem hit (a block
 - Search and BGG hits only prove a rule exists. Do not state a video's claim as a rule until the rulebook confirms it (a Forest Shuffle video claimed a no-tree mulligan the rulebook lacks)
 - Third-party PDF hosts (retailer and fan mirrors) are the route when publisher and BGG pages return 403. Search "<game> rulebook pdf" and read the host's text
 - For a game with many expansions, give sources.md one section per expansion with its own trust column, so unconfirmed products (named only in campaign updates) stay visibly unconfirmed
+- Review photos are the best source for card text when no card list exists. Open the full-size images, transcribe each card, and note anything a piece covers
+- YouTube may ask for a sign-in to prove you are not a bot. Don't work around it. The listing still gives video lengths, which are real evidence of play time

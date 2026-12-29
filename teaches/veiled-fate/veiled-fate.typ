@@ -11,13 +11,13 @@
 
   #say[You can move any Demigod, not just yours. Every move is a vote, and every vote is a clue about whose Demigod you love. Nobody finds out for sure until the end.]
 
-  That is the keystone: moving and voting on shared Demis helps your own and gives you away. Quests use coin flips and random cards, so plans wobble.
+  That is the keystone: moving and voting on shared Demis helps your own and gives you away.
 ]
 
 #beat(key: "2")[Setup, quickly][
   #do[City piece in the middle, 7 Regions clockwise: Abyss, Coast, Forest, Canyons, Desert, Volcano, Mountains (Coast and Mountains share a bridge). Demis in the City, markers on the start space. City deck: draw to an Altar, place it, reshuffle. Age deck: one random card each of I, II, III, stacked I on top.]
 
-  Quests face up: #branch[2P][3] #branch[3-4P][4] #branch[5P][5] #branch[6-8P][6, all slots]
+  Quests face up: 3 for 2P, 4 for 3-4P, 5 for 5P, 6 for 6-8P. With 2P, leave out the Age cards marked 3+.
 
   Each player secretly takes one Demigod card. First player: deal one Feather and one Scorpion per other player face down, flip together, Feather takes the token. Draw 5 Fate cards each.
 
@@ -39,27 +39,37 @@
 
   #say[Feather on the left, Scorpion on the right. Neither is good or bad. Each side gives different Demis different results, and you vote for the side you want.]
 
-  The last slot filled resolves the Quest:
-  + The icon number says how many other players you pick to add a card: 0, 1, or 2. A -1 means shuffle the pile and discard one card.
+  #say[Two slots around one split icon share it. The left Demi is paid if Feathers win, the right Demi if Scorpions win.]
+
+  The last slot filled resolves the Quest at once:
+  + The icon number says how many other players you pick to add a card: 0, 1, or 2.
   + Shuffle, reveal. Each +2 card draws two more from the Fate deck.
   + Most votes wins. Doubles count twice. A tie adds a coin flip.
   + Run the winning side top to bottom. Winners move into that region and the Quest is discarded.
 ]
 
 #beat(key: "5")[Fate cards: the resource, and God Powers][
-  You vote with Fate cards, and you pay for God Powers with them. One pile, two uses.
+  #say[One hand, two uses: you vote with Fate cards, and you pay for God Powers with them. Run out and you are out of the Age.]
 
-  #say[Run out of Fate cards and you are out of the Age.]
+  A God Power costs one action plus cards, discarded one at a time, face up:
 
-  A God Power costs one action plus the cards on the reference card, discarded one at a time, face up. Portal moves any Demi anywhere. Transfiguration swaps two Demis on one open Quest. Smite sends any Demi to the Abyss. Omniscience peeks at a Quest pile. Influence adds a second vote card.
-
-  #gap[card costs against your copy: rulebook S2 gives 3/3/2/2/1, Tribunal cards differ]
+  #table(
+    columns: (auto, auto, auto, 1fr),
+    align: (left, center, center, left),
+    inset: 3pt,
+    [*Power*], [*Base*], [*Tribunal*], [*Does*],
+    [Portal], [3], [3], [moves any Demi anywhere],
+    [Transfiguration], [3], [2], [swaps two Demis on one unfinished Quest],
+    [Smite], [2], [2], [sends any Demi to the Abyss],
+    [Omniscience], [2], [1], [adds a deck card to a Quest pile, then you look],
+    [Influence], [1], [0], [adds a second vote, right after you vote],
+  )
 ]
 
 #beat(key: "6")[Abyss, Pools, City][
   Smite puts a Demi in the Abyss and sends its Renown marker to the back of its space. To climb out, spend one action Abyss to Pools and draw a Fate card. Then one action Pools to City, and you may swap one Fate card for a fresh one.
 
-  Each Demi entering the City covers the next of the City card's 6 slots, and a covered icon pays at once: +1 Fate, +1 or -1 Renown, smite, or coin flip.
+  Each Demi entering the City covers the next of the City card's 6 slots, and a covered icon pays at once: +1 Fate, +1 or -1 Renown, smite, or coin flip. After the sixth, the card is gone until the next Age.
 ]
 
 #beat(key: "7")[Ending an Age][
@@ -69,13 +79,15 @@
 ]
 
 #beat(key: "8")[End and reveal][
-  After the Age III card resolves, flip your Demigod card. Highest Renown wins. Ties go to the marker at the front of its space.
+  After the Age III card resolves, flip your Demigod card. Highest Renown wins. Ties go to the marker at the front of its space. Skip any Demi nobody owns.
 ]
 
 #strategy[
-  Fate cards fuel both your votes and your God Powers, so every spend is a trade. ◇ One reviewer found God Powers rarely worth their cost, and found running dry the common new-player slip (S8a). Ties and coin flips come up often, so expect swings (S10).
+  ◇ Running dry is the common new-player slip (S8a). Ties and coin flips come up often (S10).
 
-  Moves reveal intent. Steering a Demi you do not own hides yours, but a hidden Demi that earns nothing still loses. If exposed, bluff. Add Age votes only when the card moves a Demi you care about.
+  Moves reveal intent. Steering a Demi you do not own hides yours, but a hidden Demi that earns nothing still loses. If exposed, bluff.
+
+  On the City cards we have seen, every second slot pays a Fate card.
 
 ]
 
@@ -91,7 +103,7 @@
 
 #rule[Hand limit is 8, and card counts are public.][If asked, answer truthfully.]
 
-#rule[Renown ties go to the front of the line.][A Demi gaining or losing Renown goes to the front of its new space. A smited Demi goes to the back.]
+#rule[Renown ties go to the front of the line.][A Demi gaining or losing Renown goes to the front of its new space. A smited Demi goes to the back, even from the Abyss, and so does one that loses Renown at 0.]
 
 #rule[Quests resolve top to bottom,][Age cards resolve first place to last.]
 
@@ -99,17 +111,15 @@
 
 #exception[Moving, Abyss and Pools][a Demi cannot go Pools to Abyss or City to Pools by moving. Coast and Mountains cannot reach the Abyss or Pools directly. Only a God Power breaks these, or a smite.]
 
-#exception[Smited while in the Abyss][only the marker moves to the back of its space]
-
 #exception[Portal onto a Quest with your last 3 cards][place the Demi, no vote, you Rest at once]
 
-#exception[Transfiguration][needs an unfinished Quest with at least one open slot]
+#exception[Influence][only as your second action, right after a vote. It still works if that vote filled the last slot: add the card, then resolve (designer, via S14).]
 
-#exception[Influence][only as your second action, after a vote]
+#exception[Resting][you must Rest if you take no action, or if you neither gain nor spend a Fate card, or if you run out. Swapping a card at the Pools counts as both. Out on action one: no second action. Out on action two: you still Rest. Two plain moves with no Fate card gained or spent also end in a Rest (designer, via S14).]
 
-#exception[Resting][you must Rest if you take no action, or if you neither gain nor spend a Fate card, or if you run out. Out on action one: no second action. Out on action two: you still Rest. Two plain moves with no Fate card gained or spent also end in a Rest (S9).]
+#exception[Your first action finishes a Quest][resolve it, then take your second action. If it was the last Quest, the Age ends and the second action is lost.]
 
-#exception[Resolving, added cards][you cannot pick yourself. A player with no cards draws one, looks, and adds it without drawing another. In 2P the cards come from the Fate deck.]
+#exception[Resolving, added cards][you cannot pick yourself. You may pick someone who has Rested. A player with no cards draws one, looks, and adds it without drawing another. In 2P the cards come from the Fate deck.]
 
 #exception[Tie][a coin flip adds one vote on a Quest. An Age card prints its own TIE result.]
 
@@ -117,15 +127,11 @@
 
 #exception[Everyone Rests before Quests finish][discard Quests and unrevealed votes. Demis stay put.]
 
-#exception[Every Demi is locked on Quests][Rest, or pay for Portal or Smite]
-
-#exception[Renown above 12][the game ends immediately, most Renown wins]
+#exception[Renown above 12][the game ends immediately, even partway through an Age card. Most Renown wins]
 
 #section[6-8 players, teams]
 
-#branch[6P][3 color pairs, shuffled, dealt.] #branch[8P][4 pairs.]
+#branch[6P][3 color pairs, shuffled well, dealt.] #branch[8P][4 pairs.]
 #branch[7P][Deal as for 6P, then add one random leftover Demi card. One player has no partner and adds 1 Renown to their Demi at the reveal.]
 
-Shuffle pairs face down around the table until nobody knows which go together.
-
-Never say yet: ordered-slot arrows and City decrees. Show them when a card does.
+Never say yet: City decrees. Show them when a card does.
