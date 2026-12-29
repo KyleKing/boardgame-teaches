@@ -83,6 +83,7 @@ export const RULES = {
   siege: 10, // Siege Weapon price
   trophy: false, // taking a rival's city in battle earns a permanent crown, once a round
   realm: false, // the largest connected kingdom is worth one crown, ties to nobody
+  spare: 0, // unplayed cards in hand when all eight come back: 2 resets every three rounds
   harvest: false, // everyone taxes for free whenever cards return to hand
   purse: 0, // extra starting coins
   snap: null, // [rounds]: also return the board after these rounds
@@ -667,7 +668,7 @@ export function play(options, seed, minds) {
     const cards = [];
     for (let s = 0; s < SEATS; s++) {
       if (out[s] || (s >= C && o.mercenaries === "still")) continue;
-      if (!hands[s].length) {
+      if (hands[s].length <= (s < P ? o.spare : 0)) {
         hands[s] = s < P ? [...HAND] : shuffle(s < C ? G.deck : HAND);
         if (o.harvest && s < P && round > 1) S = taxes(S, s)[0] ?? S;
       }

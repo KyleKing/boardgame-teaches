@@ -88,6 +88,17 @@ evidence = "The simulator can't bargain."
 source = "Inis"
 
 [[ideas]]
+id = "early-reset"
+name = "Early reset"
+status = "idea"
+rule = "Take all eight cards back after three rounds, so two are never played."
+why = "Nobody is forced to play their two worst cards, and money cards come back sooner."
+drop_if = "Everyone leaves the same two cards behind, or misses working out what rivals have left."
+evidence = "400 games with three players: same length (5, 6, and 8 rounds), cities taken 2.5 to 2.8. If nobody buys crown cards, 3.9 to 4.5."
+source = "Kyle"
+sim = "coronation=0 cap=8 mercenaries=bid spare=2"
+
+[[ideas]]
 id = "burn-order"
 name = "Burn an order"
 status = "idea"

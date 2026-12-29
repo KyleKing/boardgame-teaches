@@ -45,7 +45,7 @@
 ]
 
 #beat[The round structure, before anything else][
-  Everyone secretly stacks two order cards, face down. Top card resolves on Turn 1, bottom on Turn 2, and you cannot reorder them. Then all battles resolve at once, first player picking the order. Both cards discard; your hand shrinks every round until all eight are gone. After every fourth round you take them all back.
+  Everyone secretly stacks two order cards, face down. Top card resolves on Turn 1, bottom on Turn 2, and you cannot reorder them. Then all battles resolve, in the order chosen by whoever holds the First Player Marker by then. Both cards discard; your hand shrinks every round until all eight are gone. After every fourth round you take them all back.
 
   #do[Run a dry round: everyone names their two orders out loud, no resolution. Don't touch combat yet.]
 
@@ -114,20 +114,20 @@ Only three cards touch money, and they come back after round 4. #gap[card counts
 
 #section[These answer most questions]
 
-#rule[Disputes freeze everything.][A disputed territory pays no tax, severs supply lines through it, and admits no third army for any reason.]
+#rule[Disputes cut the land in two.][A disputed territory pays no tax, severs supply lines through it, and admits no third army for any reason. The two sides can still Manoeuvre units in.]
 
 #rule[Committed units never retreat.][No manoeuvring out of a dispute, ever. Only the defender may expand out, leaving units equal to the attacker's count.]
 
-#rule[Cities and castles are never abandoned.][They must keep 1 unit; other territories may empty freely.]
+#rule[Cities and castles are never abandoned.][They must keep 1 unit. Expand always leaves 1 unit behind anywhere, and only Manoeuvre may empty other land.]
 
-#rule[Purchases land only in your cities and castles,][never into a dispute.]
+#rule[New units land only in your cities and castle territories.][A new castle goes in any territory you control, one each. Nothing you buy goes into a dispute.]
 
 #section[Expand and Manoeuvre]
 
 #exception[Expanding into an occupied territory][it becomes disputed; battle resolves at end of round]
 #exception[Expanding into your own or a disputed territory][not allowed, use Manoeuvre]
 #exception[Split Expand][up to two adjacent unclaimed or enemy territories, one unit stays behind; moving into just one is fine]
-#exception[Expanding into a castle territory][only if the expanding army includes a Siege Weapon]
+#exception[Expanding into an enemy castle][only if the expanding army includes a Siege Weapon. Any unit can claim an unowned castle]
 #exception[Manoeuvre range][up to 2 territories through your own supply lines; stops immediately on entering a dispute]
 
 #section[Battles]
