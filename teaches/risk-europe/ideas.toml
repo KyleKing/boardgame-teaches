@@ -119,6 +119,92 @@ source = "Kyle"
 sim = "castle=every"
 
 [[ideas]]
+id = "trophy"
+name = "Conquest crown"
+status = "trial"
+rule = "Take a player's city in battle and also gain a permanent crown, at most one a round. Guards don't count. Three players race to 9, and two race to 11."
+why = "Two players fight while the third buys crowns in peace, so the one who fights should gain from it."
+drop_if = "Two players trade the same city back and forth, or the first capture decides the game."
+evidence = "With free cities, whoever fights least wins 37% of games, down from 50%, where 33% is fair. Battles between people rise from 3.8 to 5.0. At a target of 8, 14% of games end by round 3. It was retired earlier on the official rules, which also rationed crown cards."
+source = "ours"
+sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 trophy target=9"
+
+[[ideas]]
+id = "dealt-city"
+name = "Deal the second city"
+status = "trial"
+rule = "Everyone picks a first city. Deal the rest at random from the gold-crown bonus tiles that are left."
+why = "Spread-out kingdoms collect less tax and share more borders."
+drop_if = "Someone is out of the game from a bad deal."
+evidence = "Tax falls about 10%. On its own the fighting doesn't change. With the Conquest crown, whoever fights least wins 29%."
+source = "Kyle"
+sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 trophy target=9 draft=deal"
+
+[[ideas]]
+id = "mixed-armies"
+name = "Mixed starting armies"
+status = "trial"
+rule = "Each starting city gets 4 footmen, 1 archer, and 1 cavalry. Your first city also gets a Siege Weapon."
+why = "Everyone uses every unit from round 1, and castles can be attacked."
+drop_if = "The first round slows down."
+evidence = "Hardly changes simulated games, so it's a matter of taste. Castles are still almost never attacked."
+source = "Kyle"
+sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 start=4/1/1/0 gift=0/0/0/1"
+
+[[ideas]]
+id = "three-coin-archers"
+name = "Three-coin archers"
+status = "idea"
+rule = "An archer costs 3 and rolls 2 dice, still hitting on 5 or more. With double dice, that's 4 dice."
+why = "Archers feel weak, and take up as much room as cavalry."
+drop_if = "Nobody buys cavalry."
+evidence = "The same average hits as cavalry for the same price, but archers roll first. 6 footmen and 2 archers attacking 6 footmen and 2 cavalry win 57%, and 49% the other way around. With double dice it's 59% and 39%, so cavalry falls behind."
+source = "Kyle"
+sim = "archerDice=2 archerCost=3"
+
+[[ideas]]
+id = "earned-crowns"
+name = "Fight to buy"
+status = "idea"
+rule = "You can only buy a crown card if you've attacked a player since your last one."
+why = "Buying crowns is how a player wins without fighting."
+drop_if = "People send one footman just to qualify."
+evidence = "Battles between people rise from 3.8 to 7.1, but all battles rise from 6.7 to 10.2, so games run longer. Whoever fights least still wins 45%."
+source = "ours"
+sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 earned"
+
+[[ideas]]
+id = "kingdom-missions"
+name = "Kingdom Missions"
+status = "idea"
+rule = "Official variant, p. 19. Crown cards can't be bought. King Me draws two, you keep one in secret, and finishing its mission earns the crown and a bonus."
+why = "Crowns come from doing something on the map, and it's already in the box."
+drop_if = "The missions can be finished without meeting anyone."
+evidence = "Not simulated, because the eight missions are only printed on the cards."
+source = "official"
+
+[[ideas]]
+id = "idle-raid"
+name = "Raid whoever isn't fighting"
+status = "idea"
+rule = "Guards raid the leader among players who aren't in a battle this round, in place of the overall leader."
+why = "Sitting out a round should carry a risk."
+drop_if = "Nobody attacks to avoid a raid."
+evidence = "No change in simulation, but simulated players don't know a raid is coming, so only a table can tell."
+source = "ours"
+sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 raid=idle"
+
+[[ideas]]
+id = "battle-pay"
+name = "Coins for beating a player"
+status = "retired"
+rule = "Beat a player's army in their territory and take 3 coins, or take the tax value with their city."
+why = "To make people a better target than guards."
+evidence = "3 coins a win nearly doubles battles between people, but no more cities change hands and whoever fights least still wins 53%. Paying the tax value changes nothing."
+source = "ours"
+sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 spoils=3"
+
+[[ideas]]
 id = "withdraw"
 name = "Withdraw"
 status = "idea"
@@ -244,16 +330,6 @@ source = "ours"
 sim = "coronation=0 cap=8 price=15 mercenaries=bid"
 
 [[ideas]]
-id = "trophy"
-name = "A permanent crown for a captured city"
-status = "retired"
-rule = "Take a rival's city and keep a crown for good, once a round."
-why = "To reward attacking."
-evidence = "The better player's edge mostly vanished. The Conqueror's crown is the gentler version."
-source = "ours"
-sim = "coronation=0 cap=8 trophy ration mercenaries=bid"
-
-[[ideas]]
 id = "largest-kingdom"
 name = "A crown for the largest kingdom"
 status = "retired"
@@ -333,12 +409,12 @@ source = "Kemet, from memory"
 
 # One entry per session, newest last. No names.
 [[log]]
-date = 2026-12-29                                                                                                                                                                                                                  # when it was reported
+date = 2026-12-29                                                                                                                                                                                                                                                                                             # when it was reported
 step = "full"
 players = 3
 ideas = ["race-with-stop"]
-minutes = []                                                                                                                                                                                                                       # five rounds in about 120, not timed one by one
-note = "Tense and close, but short on strategy or pace. Time went to checking rules and to battles with many passes. Archers felt weak, armies didn't fit the smaller territories, and the mercenaries might be better as guards."
+minutes = []                                                                                                                                                                                                                                                                                                  # five rounds in about 120, not timed one by one
+note = "Tense and close, but short on strategy or pace. Time went to checking rules and to battles with many passes. Archers felt weak, armies didn't fit the smaller territories, and the mercenaries might be better as guards. Two sides fought over the middle while the third player did as they liked."
 
 # [[log]]
 # date = 2027-01-01

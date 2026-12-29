@@ -26,7 +26,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 - `risk-europe/regent.typ`: a card-driven opponent for solo play or empty seats, cut-out cards, and uses for a second Risk box. Balanced in simulation, unplayed
 - `risk-europe/ideas.toml`: every house rule considered, with its status, reason, and drop rule. Retired ideas stay, so nobody tests them twice
 - `risk-europe/tonight.typ`: a three-player evening on the iPad, official rules plus the round 8 stop, with picture pages for battles and movement. The art is in `risk-europe/art/`
-- `risk-europe/free-cities.typ`: the same guide for two or three players with house rules from the first game: guarded cities in place of the mercenaries, double dice, and six rounds. Unplayed. Both guides come from `risk-europe/art/guide.typ`
+- `risk-europe/free-cities.typ`: the same guide for two or three players with house rules from the first game: guarded cities in place of the mercenaries, permanent crowns for taking a player's city, dealt cities, mixed starting armies, double dice, and six rounds. Unplayed. Both guides come from `risk-europe/art/guide.typ`
 - `risk-europe/testkit.typ`: letter pages to annotate on the iPad, with a battle bench, four mid-game boards, a game log, and a verdict page printed from `ideas.toml`
 - `pax-pamir-2e`: corrections from a second rulebook check, plus `goal-cards.typ`, a printable set of six optional goals
 - `scripts/odds.mjs` computes every percentage and expected count on the Risk and Forest Shuffle sheets
@@ -37,6 +37,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. Risk: Europe: the first game ran 24 minutes a round. Play `free-cities.typ` next, and write down the time after each round. Then work through `testkit.typ` from step 1. Copy each verdict into `ideas.toml`, add a `[[log]]` entry, and move a rule to a sheet only when its status becomes `trial`
 1. Teach one of the new sheets, score the 8 Likert items in its `sources.md`, and treat any item below 4 as a fix
 1. Pax Pamir: play once with the goal cards face up, then note whether new players said their choices were their own
+1. Read the Risk pages in `docs/chrome-reading-list.md` with Claude in Chrome, starting with Empires and House rules 2018
 1. Paste or screenshot BGG threads, since BGG blocks automated reading. The most useful first:
    - Forest Shuffle 3250577 and 3173973 (deer and wolves), and file 281986 (goal cards)
    - Clank! 1666488 ("Lack of trashing mechanics and thoughts on buying variant", if it is about Clank!), and the variants forum for the Dungeon Row

@@ -95,6 +95,16 @@ export const RULES = {
   guards: false, // free cities defend themselves, driven by GUARD (needs mercenaries=none)
   guardMax: 4, // units a free city stops growing at
   archer: 5, // what an archer hits on
+  archerDefend: 0, // what a defending archer hits on, if different
+  archerDice: 1, // dice an archer rolls
+  archerCost: 2,
+  draft: "pick", // "deal": cities after your first are dealt at random
+  start: null, // units with each starting city, as footmen/archers/cavalry/siege: 5/1/1/0
+  gift: null, // units added to each player's first city: 0/0/0/1
+  raid: "leader", // "idle": guards raid the leader among players with no battle this round
+  loot: "guards", // who pays the tax value when you take their city: "guards", "players", "both", "none"
+  earned: false, // buy a crown card only after attacking a player since your last one. "win": after beating one
+  spoils: 0, // coins for beating a player's army in their territory
   lines: 1, // times the General Attack dice: 2 is up to 6 against up to 4
   volley: 1, // times the dice for siege, archers, and cavalry
   castle: "rank", // re-roll every die of one rank a pass. "miss": only the misses. "every": the misses in every rank
@@ -149,26 +159,27 @@ const split = (army, n, siege = true) => {
 };
 const join = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3]];
 // Armies are never changed in place, so a shallow copy of the state is safe.
-const copy = (S) => ({ ...S, owner: [...S.owner], army: [...S.army], castle: [...S.castle], foe: [...S.foe], coins: [...S.coins], cards: [...S.cards], buys: [...S.buys] });
+const copy = (S) => ({ ...S, owner: [...S.owner], army: [...S.army], castle: [...S.castle], foe: [...S.foe], coins: [...S.coins], cards: [...S.cards], buys: [...S.buys], bold: [...S.bold] });
 
 // One pass through the four ranks. Returns what is left of both armies.
 const clash = (a, d, castle, o, die, thrown) => {
   let reroll = castle;
-  for (const [i, base, need] of [[3, 2, 3], [1, 1, o.archer], [2, 1, 3]]) {
+  for (const [i, base, need] of [[3, 2, 3], [1, o.archerDice, o.archer], [2, 1, 3]]) {
     const dice = base * o.volley;
     if (!a[i] && !d[i]) continue;
     thrown();
-    const roll = (n) => {
+    const roll = (n, on = need) => {
       let h = 0;
-      for (let k = 0; k < n; k++) h += die() >= need;
+      for (let k = 0; k < n; k++) h += die() >= on;
       return h;
     };
+    const guard = (i === 1 && o.archerDefend) || need;
     const hits = roll(a[i] * dice);
-    let back = roll(d[i] * dice);
+    let back = roll(d[i] * dice, guard);
     if (reroll && d[i] && o.castle !== "rank" && back < d[i] * dice) {
-      back += roll(d[i] * dice - back);
+      back += roll(d[i] * dice - back, guard);
       reroll = o.castle === "every";
-    } else if (reroll && d[i] && back < (d[i] * dice * (7 - need)) / 6) (back = roll(d[i] * dice)), (reroll = false);
+    } else if (reroll && d[i] && back < (d[i] * dice * (7 - guard)) / 6) (back = roll(d[i] * dice, guard)), (reroll = false);
     a = lose(a, back);
     d = lose(d, hits);
     if (!size(a) || !size(d)) return [a, d];
@@ -197,7 +208,9 @@ export const duel = (a, d, options = {}, games = 20000) => {
 
 export function play(options, seed, minds) {
   const o = { ...RULES, ...options };
-  const COST = [1, 2, 3, o.siege];
+  const COST = [1, o.archerCost, 3, o.siege];
+  const units = (x) => x && String(x).split("/").map(Number);
+  const starts = units(o.start), gift = units(o.gift);
   const sacked = Array(6).fill(0);
   const conquers = (x) => { const m = Math.max(...sacked); return m > 0 && sacked[x] === m && sacked.filter((y) => y === m).length === 1; };
   const rnd = rngFrom(seed);
@@ -216,19 +229,19 @@ export function play(options, seed, minds) {
   const base = o.target ?? { 5: 7, 4: 7, 3: 8, 2: 10 }[C] ?? 7;
   const mind = Array.from({ length: P }, (_, i) => minds?.[i] ?? pick(STYLES));
   const shy = Array.from({ length: P }, (_, i) => i < o.novices);
-  const count = { orders: 0, bids: 0, attackWins: 0, fled: 0, rival: 0, raids: 0, walls: 0, battles: 0, throws: 0, taken: 0 };
+  const count = { orders: 0, bids: 0, attackWins: 0, fled: 0, rival: 0, raids: 0, humans: 0, walls: 0, battles: 0, throws: 0, taken: 0 };
   let round = 1, first = 0, planned = false;
   const spentRound = Array(6).fill(false); // one crown card a round, even with two Spend orders
   const target = () => (o.sink && round >= o.sink[0] ? o.sink[1] : base);
   const price = () => (o.sale && round >= o.sale[0] ? o.sale[1] : o.price);
   const bought = Array(C).fill(-1); // cycle of each player's last crown card
   const cycle = () => Math.floor((round - 1) / 4);
-  const mayBuy = (Q, s) => Q.supply && !spentRound[s] && !(planned && Q.buys[s] > S.buys[s]) && Q.buys[s] < o.limit && !(o.ration && bought[s] === cycle());
+  const mayBuy = (Q, s) => Q.supply && (!o.earned || Q.bold[s]) && !spentRound[s] && !(planned && Q.buys[s] > S.buys[s]) && Q.buys[s] < o.limit && !(o.ration && bought[s] === cycle());
   const isCount = () => o.coronation && round % o.coronation === 0;
 
   let S = {
     owner: Array(N).fill(-1), army: Array(N).fill(null), castle: Array(N).fill(false), foe: Array(N).fill(null),
-    coins: Array(6).fill(5 + o.purse), cards: Array(6).fill(0), buys: Array(6).fill(0), supply: 8,
+    coins: Array(6).fill(5 + o.purse), cards: Array(6).fill(0), buys: Array(6).fill(0), bold: Array(6).fill(false), supply: 8,
   };
   const glory = Array(C).fill(0);
 
@@ -242,8 +255,11 @@ export function play(options, seed, minds) {
     const best = near.sort((a, b) => ADJ[b].filter((x) => TAX[x] && S.owner[x] < 0).length - ADJ[a].filter((x) => TAX[x] && S.owner[x] < 0).length)[0];
     const out = spread && best !== undefined ? Math.floor(men / 2) : 0;
     S.army[t] = [men - out, 0, 0, 0];
+    if (starts && spread && s < C) S.army[t] = [starts[0] - out, starts[1], starts[2], starts[3]];
+    if (gift && spread && s < C && castle && !gifted.has(s)) gifted.add(s), (S.army[t] = join(S.army[t], gift));
     if (out) (S.owner[best] = s), (S.army[best] = [out, 0, 0, 0]);
   };
+  const gifted = new Set();
   let free = shuffle(Object.keys(GOLD).map((n) => id[n]));
   if (!o.regents && o.mercenaries !== "none") for (let m = P; m < 4; m++) for (let i = 0; i < (P === 3 ? 2 : 1); i++) place(m, free.pop(), 10, i === 0, false);
   first = Math.floor(rnd() * C);
@@ -252,7 +268,7 @@ export function play(options, seed, minds) {
       const s = (first + k) % C;
       const score = (t) => s >= P && s < C ? 10 * CROWN[t] + TAX[t] + rnd() : TAX[t] + 4 * CROWN[t] + 3 * rnd() + ADJ[t].filter((x) => S.owner[x] === s || ADJ[x].some((y) => S.owner[y] === s)).length +
         ADJ[t].filter((x) => TAX[x] && S.owner[x] < 0).length;
-      const t = free.map((x) => [score(x), x]).sort((a, b) => b[0] - a[0])[0][1];
+      const t = i && o.draft === "deal" ? pick(free) : free.map((x) => [score(x), x]).sort((a, b) => b[0] - a[0])[0][1];
       free = free.filter((x) => x !== t);
       place(s, t, C >= 4 ? 10 : 5, i < (C === 2 ? 2 : 1), true);
       if (s >= P && i === 0) S.coins[s] += G.start;
@@ -264,7 +280,8 @@ export function play(options, seed, minds) {
   const guardCard = (card) => {
     const c = crowns(S);
     S = copy(S);
-    const leader = [...Array(C).keys()].filter((s) => !out[s]).sort((x, y) => c[y] - c[x] || S.coins[y] - S.coins[x])[0];
+    const busy = new Set(S.foe.flatMap((f, t) => (f ? [f.s, S.owner[t]] : [])));
+    const leader = [...Array(C).keys()].filter((s) => !out[s] && !(o.raid === "idle" && busy.has(s))).sort((x, y) => c[y] - c[x] || S.coins[y] - S.coins[x])[0];
     if (card === "raid") {
       // The biggest guard beside the leader goes for the weakest neighbor it outnumbers.
       const list = [];
@@ -345,6 +362,7 @@ export function play(options, seed, minds) {
   const value = (Q, s) => {
     const w = mind[s];
     const c = [...Q.cards];
+    let hope = Q.bold[s] ? 1 : 0.3;
     let taking = 0, loot = 0, army = 0, threat = 0, reach = 0, land = 0;
     for (let t = 0; t < N; t++) {
       const own = Q.owner[t];
@@ -355,8 +373,9 @@ export function play(options, seed, minds) {
         const p = chance(might(f.army), mine, Q.castle[t]);
         c[own] += CROWN[t] * (1 - p);
         c[f.s] += CROWN[t] * p + (o.trophy && CROWN[t] && own < C ? p : 0);
+        if (f.s === s && own < C && o.earned) hope = Math.max(hope, p);
         if (own === s) army += mine * (1 - p);
-        if (f.s === s) army += might(f.army) * p, loot += p * o.plunder * TAX[t], taking += CROWN[t] && own < C ? p : 0;
+        if (f.s === s) army += might(f.army) * p, loot += p * (o.plunder * TAX[t] + (own === NEUTRAL ? (o.guards && ["guards", "both"].includes(o.loot) ? TAX[t] : 0) : own < C ? o.spoils + (["players", "both"].includes(o.loot) ? TAX[t] : 0) : 0)), taking += CROWN[t] && own < C ? p : 0;
         continue;
       }
       c[own] += CROWN[t];
@@ -384,7 +403,7 @@ export function play(options, seed, minds) {
     for (let r = 0; r < C; r++) if (r !== s && c[r] > rival) rival = c[r];
     const T = target();
     const coins = Q.coins[s], p = price();
-    const bank = shy[s] || Q.buys[s] >= o.limit || !Q.supply ? 0 : Math.min(coins, 2 * p) / p;
+    const bank = shy[s] || Q.buys[s] >= o.limit || !Q.supply ? 0 : (Math.min(coins, 2 * p) / p) * (o.earned ? hope : 1);
     let v = w.crown * c[s] + w.income * kingdoms(Q, s).income + w.coin * Math.min(coins, 20) + Math.max(w.coin, 0.3) * loot * 2 + w.idle * Math.max(0, coins - 20) +
       w.card * bank + w.army * army - w.threat * w.crown * threat * 0.5 + w.reach * reach + w.land * land - w.rival * rival;
     if (o.conqueror) v += w.crown * o.conqueror * 0.5 * taking;
@@ -443,6 +462,7 @@ export function play(options, seed, minds) {
       R.coins[s] -= cost;
       R.cards[s]++;
       R.buys[s]++;
+      R.bold[s] = false;
       R.supply--;
       out.push(R);
       start.push(R);
@@ -478,7 +498,7 @@ export function play(options, seed, minds) {
     const R = copy(Q);
     const [go, stay] = split(Q.army[from], n, siege);
     R.army[from] = stay;
-    if (enemy) R.foe[to] = { s, army: go };
+    if (enemy) (R.foe[to] = { s, army: go }), (R.bold[s] ||= o.earned !== "win" && Q.owner[to] < C);
     else {
       R.owner[to] = s;
       R.army[to] = go;
@@ -618,6 +638,7 @@ export function play(options, seed, minds) {
       const left = lose(w, Math.min(size(w) - 1, Math.round(((size(w) * might(l)) / might(w)) * 0.8)));
       p > 0.5 ? ((a = left), (d = [0, 0, 0, 0])) : ((d = left), (a = [0, 0, 0, 0]));
     }
+    if (s < P && was < P) count.humans++, struck[was]++, fought[s]++, fought[was]++;
     let pass = 0;
     const haven = (x) => ADJ[t].filter((n) => S.owner[n] === x && !S.foe[n]).sort((p, q) => TAX[q] - TAX[p])[0];
     const flee = (x, army) => {
@@ -643,18 +664,20 @@ export function play(options, seed, minds) {
       S.owner[t] = s;
       S.army[t] = a;
       count.attackWins++;
+      if (s < C && was < C) (S.coins[s] += o.spoils), (S.bold[s] = true);
       if (CROWN[t]) {
         S.coins[s] += o.plunder * TAX[t];
         if (was < C && s < C && was >= 0) sacked[s]++;
         count.taken++;
         if (was >= 0 && was < C && s < C) count.rival++;
-        if (o.guards && was === NEUTRAL) S.coins[s] += TAX[t]; // its crown comes from the reserve
+        if (was === NEUTRAL && o.guards && ["guards", "both"].includes(o.loot)) S.coins[s] += TAX[t];
+        if (was < C && was >= 0 && s < C && ["players", "both"].includes(o.loot)) S.coins[s] += TAX[t]; // its crown comes from the reserve
         if (o.trophy && was < C && s < C && !won.has(s)) won.add(s), S.cards[s]++;
       }
     } else if (size(d)) (S.army[t] = d), (S.coins[was] += o.bounty);
     else (S.owner[t] = -1), (S.army[t] = null);
   };
-  const won = new Set();
+  const won = new Set(), struck = Array(6).fill(0), fought = Array(6).fill(0);
   let lastBuys;
 
   // A Regent turn, written the way the printed cards read.
@@ -795,12 +818,12 @@ export function play(options, seed, minds) {
       land: NAMES.flatMap((name, t) => (S.owner[t] < 0 ? [] : [{ name, seat: S.owner[t], army: S.army[t], castle: S.castle[t] }])), out: out.filter(Boolean).length,
     });
     history.push(r[0]);
-    log.push({ crowns: c.slice(0, C), sorted: c.slice(0, C).sort((x, y) => y - x), merc: c.slice(C).reduce((x, y) => x + y, 0), taken: count.taken, coins: S.coins.slice(0, P), sold: 8 - S.supply,
+    log.push({ income: Array.from({ length: P }, (_, s) => kingdoms(S, s).income), crowns: c.slice(0, C), sorted: c.slice(0, C).sort((x, y) => y - x), merc: c.slice(C).reduce((x, y) => x + y, 0), taken: count.taken, coins: S.coins.slice(0, P), sold: 8 - S.supply,
       free: S.owner.filter((x, t) => x < 0 && TAX[t]).length, orders: count.orders, bids: count.bids, battles: count.battles, throws: count.throws, siege: S.army.reduce((n, a) => n + (a ? a[3] : 0), 0) });
     const main = (s) => (o.coronation ? glory[s] : c[s]);
     const gap = r.length > 1 ? main(r[0]) - main(r[1]) : 99;
     const reached = !o.coronation && (c[r[0]] >= target() || (o.lead && round % o.lead[0] === 0 && gap >= o.lead[1]));
-    if (reached || r.length < 2 || round >= o.cap) return { round, reached: !!reached || r.length < 2, winner: r[0], gap, history, log, boards, out: out.filter(Boolean).length, sold: 8 - S.supply, ...count };
+    if (reached || r.length < 2 || round >= o.cap) return { round, reached: !!reached || r.length < 2, winner: r[0], gap, struck: struck.slice(0, P), fought: fought.slice(0, P), history, log, boards, out: out.filter(Boolean).length, sold: 8 - S.supply, ...count };
   }
 }
 

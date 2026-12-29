@@ -81,23 +81,28 @@
 
   Now read the #link(<teach>)[*Teach page*] aloud, so everyone knows what a crown is for before they pick a city.
 
-  #if free [== Everyone picks two cities, or three with two players] else [== Everyone picks two cities]
+  #if free [== Everyone gets two cities, or three with two players] else [== Everyone picks two cities]
   + Bid to go first by hiding coins in your fist and revealing together. The highest bid goes to the reserve, and that player takes the First Player Marker. Everyone else keeps their coins. Ties roll off
   #if not free [
     + The mercenary deck goes to the right of the first player and stays there all game
   ]
-  + In turn order, everyone picks a gold-crown city. Then go around again
+  #if free [
+    + In turn order, everyone picks one gold-crown city
+    + Shuffle the bonus tiles of the gold-crown cities that are left. Deal everyone 1, or 2 with two players, and they get those cities too
+  ] else [
+    + In turn order, everyone picks a gold-crown city. Then go around again
+  ]
 
-  #start-cities()
+  #start-cities(mixed: free)
 
   #enum(
-    start: if free { 3 } else { 4 },
+    start: 4,
     [Take the bonus tile and the tax value in coins for each of your cities],
     [Set your war banner to your crowns. Rome counts as 2],
   )
 
   #if free [
-    Put 3 footmen and 1 cavalry of the spare army in each gold-crown city nobody picked. The black-crown cities start empty.
+    Put 3 footmen and 1 cavalry of the spare army in each gold-crown city nobody got. The black-crown cities start empty.
   ] else [
     Every other city is still empty, and the first to claim one gets a crown and its tax value in coins.
   ]
@@ -108,12 +113,12 @@
     #set text(size: 13pt)
     #set par(spacing: 0.95em)
     #if free [
-      *We're rival monarchs, and whoever has eight crowns at the end of a round wins.* With two of us it's ten. If nobody's got there by the end of round six, we stop and most crowns wins.
+      *We're rival monarchs, and whoever has nine crowns at the end of a round wins.* With two of us it's eleven. If nobody's got there by the end of round six, we stop and most crowns wins.
     ] else [
       *We're rival monarchs, and whoever has eight crowns at the end of a round wins.* If nobody's got there by the end of round eight, we stop and most crowns wins.
     ]
 
-    Most crowns come from cities. You can claim an empty one or fight somebody for theirs. You can also buy a crown card for ten coins, and nobody can ever take that away from you. The game drags if nobody buys those.
+    Most crowns come from cities. You can claim an empty one or fight somebody for theirs. You can also buy a crown card for ten coins, and nobody can ever take that away from you. #if free [If you take a city from one of us in battle, you also keep an extra crown for good, up to one a round.] else [The game drags if nobody buys those.]
 
     We all have the same eight order cards. Each round you pick two in secret and stack them face down. We go around playing the top cards, then go around again for the bottom ones. #if free [After that, those two are gone until we take our cards back after round three.] else [After that, those two are gone until you've used all eight.]
 
@@ -187,12 +192,12 @@
     ..step(
       if free { 6 } else { 5 },
       [Fight the battles],
-      [Whoever has the marker now picks what order to fight them in. Move your war banners if a city changes hands.],
+      [Whoever has the marker now picks what order to fight them in. Move your war banners if a city changes hands. #if free [Taking a player's city earns a #link(<cities>)[*permanent crown*].]],
     ),
     ..step(
       if free { 7 } else { 6 },
       [Count crowns],
-      if free [Eight or more wins, or ten with two players. If nobody has that many, go again. After round 3, everyone takes all eight cards back.] else [Eight or more wins. If nobody has that many, go again. After round 4, everyone takes their eight cards back.],
+      if free [Nine or more wins, or eleven with two players. If nobody has that many, go again. After round 3, everyone takes all eight cards back.] else [Eight or more wins. If nobody has that many, go again. After round 4, everyone takes their eight cards back.],
     ),
   )
 
@@ -208,7 +213,7 @@
   ] else [
     - If nobody has 8 after round 8, stop there. Most crowns wins, with the same tie-break. This is our only house rule
   ]
-  - If you have no cities at the end of a round, you're out, unless you own a crown card. Then you get one more round to take a city back, but you can't tax until you do
+  - If you have no cities at the end of a round, you're out, unless you own a crown card#if free [ or a permanent crown]. Then you get one more round to take a city back, but you can't tax until you do
   #if not free [
     - If the mercenaries lose their last city, they're out and the bidding stops
   ]
@@ -222,7 +227,7 @@
       columns: (96pt, 1fr),
       [*Tax or Spend*], [Every free city gets 2 footmen, up to 4 units in all],
 
-      [*Fortify*], [Every free city with fewer than 4 units gets 1 cavalry],
+      [*Fortify*], [Every free city under 4 units gets 1 cavalry],
       [*Split Expand* or \ *Siege Assault*],
       [The free cities raid whoever has the most crowns. If they can't, use the first line],
     )
@@ -240,8 +245,11 @@
 
     == Taking a free city
     - If it's empty, move in and claim it as usual. If it's guarded, fight for it at the end of the round
-    - Either way, you get a crown, its tax value, and its bonus tile if it has one
+    - Either way, you get a crown, its tax value, and any bonus tile
     - If raiders take your city, its crown and tile go back to the reserve
+
+    == Taking a player's city
+    Win it in battle and you also gain a permanent crown, up to one a round. Move your war banner 1 extra space, and keep one of their spare footmen in front of you to mark it. Nobody can take it back.
   ]
 
   #next[= Tax and spend <coins>]
@@ -342,7 +350,7 @@
   #let round(n, note) = [#n \ #text(size: 10pt, fill: muted, note)]
   #table(
     columns: (70pt, 1fr, 1fr, 1fr, 1fr, 1fr),
-    rows: 30pt,
+    rows: if free { 27pt } else { 30pt },
     align: center + horizon,
     inset: 3pt,
     stroke: hairline,
@@ -373,6 +381,8 @@
         [yes #h(14pt) no],
         [Were battles still tense?],
         [yes #h(14pt) no],
+        [Was anyone left alone?],
+        [yes #h(14pt) no],
       )
     },
     [What would you change?],
@@ -380,7 +390,7 @@
 
   #if free [
     == What we changed
-    The free cities, the double dice, rerolling any dice with a castle, taking cards back after round 3, and the round 6 stop are house rules nobody has tried yet. The rest is official.
+    The free cities, permanent crowns, dealt cities, mixed starting armies, and double dice are house rules nobody has tried yet. So are rerolling any dice with a castle, taking cards back after round 3, racing to 9 or 11, and stopping after round 6. The rest is official.
   ]
 
   #v(1fr)
