@@ -222,7 +222,7 @@ In 200 simulated three-player games a rule, none of the new rules changed length
 
 ## Fewer dice
 
-[Walmart's listing](https://www.walmart.com/ip/Winning-Moves-Games-Risk-Europe/770189291) says the box has 12 red dice, and Kyle confirmed 12. Attacker's chance and rolls a battle, 6,000 battles each:
+The rulebook lists 12 red dice (p. 2), and Kyle counted 12. Attacker's chance and rolls a battle, 6,000 battles each:
 
 | Attack                   | Official, 3 against 2 | Double dice, 6 against 4 | 4 against 3 |
 | ------------------------ | --------------------- | ------------------------ | ----------- |

@@ -34,7 +34,7 @@
   place(line(start: (0pt, 7pt), end: (7pt, 0pt), stroke: 1pt + luma(72%)))
 })
 #let land(kind, ..pts) = place(top + left, polygon(
-  fill: (yours: wash, other: paper, dispute: stripes).at(kind),
+  fill: (yours: wash, other: away, dispute: stripes).at(kind),
   stroke: (paint: ink, thickness: 1.3pt, join: "round"),
   ..pts.pos().map(((x, y)) => (x * 1pt, y * 1pt)),
 ))
@@ -59,7 +59,7 @@
   curve.quad((x + 12pt, y + 5pt), (x + 16pt, y)),
 ))
 #let coin(x, y, v) = {
-  mid(x, y, circle(radius: 11pt, fill: paper, stroke: 1.1pt + ink))
+  mid(x, y, circle(radius: 11pt, fill: rgb("#f7dd93"), stroke: 1.1pt + gold))
   mid(x, y, b(size: 14pt, text(number-type: "lining", str(v))))
 }
 
@@ -109,13 +109,21 @@
       at(120pt, 20pt, men(2, 2, size: 23pt))
     }))
   }
-  one(0pt, [First city, with your castle], true)
-  one(194pt, if mixed [Dealt city] else [Second city, no castle], false)
+  one(
+    0pt,
+    if mixed [The city you picked] else [First city, with your castle],
+    true,
+  )
+  one(
+    194pt,
+    if mixed [The city you were dealt] else [Second city, no castle],
+    false,
+  )
   wide(
     0pt,
     85pt,
     W,
-  )[#if mixed [Each city gets 1 crown, 4 footmen, 1 archer, and 1 cavalry. Your first also gets a Siege Weapon. Split them between the city and one neighbor that has no city.] else [Each city gets 1 crown. Split 5 footmen however you like between the city and one neighbor that has no city.]]
+  )[#if mixed [Start with these units, split however you like between the city and one neighbor that has no city.] else [Each city gets 1 crown. Split 5 footmen however you like between the city and one neighbor that has no city.]]
 })
 
 // ---------- tax ----------
@@ -171,18 +179,6 @@
   mid(187pt, 32pt, text(fill: hot, weight: "bold", size: 14pt)[3 or more])
 })
 
-// The same card in the house rules, where archers can fire in their place.
-#let assault-rows() = panel(tall: 50pt, {
-  let one(y, kind, name, n, need) = {
-    at(0pt, y, figure-of(kind, size: 27pt))
-    at(34pt, y + 7pt, t(strong(name)))
-    at(97pt, y + 3pt, blanks(n, size: 20pt))
-    at(150pt, y + 3pt, hit-faces(need, size: 20pt, gap: 1.5pt))
-  }
-  one(0pt, "siege", [Siege], 2, 3)
-  one(25pt, "archer", [or Archers], 1, 5)
-})
-
 // ---------- battle loop ----------
 
 // free: the house rules, with archers next door and a 5 against 3 General Attack.
@@ -216,7 +212,7 @@
   let down(y) = {
     arrow((x0 + 39pt, y), (x0 + 39pt, y + 15pt), w: 2.2pt, head: 8pt)
     at(x0 + 52pt, y + 1.5pt, nope(size: 11pt))
-    at(x0 + 67pt, y + 3pt, t[Remove the losses])
+    at(x0 + 67pt, y + 3pt, t[Remove losses])
   }
 
   // sides
@@ -236,7 +232,7 @@
     dash: "dashed",
   )))
   mid(x0 + bw / 2 - 11pt, 48pt, box(
-    if free [#t[If nobody can roll in ranks 1 to 3, go to]] else [#t[If both sides only have footmen, go straight to]],
+    if free [#t[With no units for ranks 1 to 3, skip to]] else [#t[If both sides only have footmen, go straight to]],
   ))
   mid(x0 + bw / 2 + 111pt, 48pt, badge(4, size: 16pt))
 
@@ -249,7 +245,7 @@
   station(138pt, 2, "archer", [Archers], 1, 5)
   down(183pt)
   if free {
-    at(hit - 24pt, 186pt, link(<archers>, t[*Archers next door* can roll too]))
+    at(hit - 24pt, 186pt, link(<p7>, t[*Supporting archers* roll too]))
   }
   station(199pt, 3, "cavalry", [Cavalry], 1, 3)
   down(244pt)
@@ -291,12 +287,12 @@
   at(
     x0 + 19pt,
     y + 121pt,
-    t[Settle each pair this way. Ignore any die without a partner.],
+    t[Compare the rest the same way, and ignore any extra dice.],
   )
 
   // loop
   down(395pt)
-  pill(x0, 411pt, 164pt)[Both armies still there?]
+  pill(x0, 411pt, 164pt)[Both sides still there?]
   arrow(
     (x0, 424pt),
     (8pt, 424pt),
@@ -322,14 +318,14 @@
     32pt,
     444pt,
     184pt,
-  )[With a castle, the defender can reroll all of their dice in one rank, once each time through ranks 1 to 4.]
+  )[A castle lets the defender reroll all their dice in one rank, once each time through the ranks.]
   mid(231pt, 457pt, figure-of("crown", size: 22pt, tone: faint))
   mid(231pt, 457pt, nope(size: 24pt))
   wide(
     247pt,
     444pt,
     127pt,
-  )[If both armies die, the land is empty. The crown goes to the reserve.]
+  )[If both sides are wiped out, the crown goes back to the reserve.]
 })
 
 // ---------- moves ----------
@@ -395,12 +391,61 @@
     0pt,
     119pt,
     176pt,
-  )[*2 dice.* 2 footmen in the battle let 2 archers roll. The third can't.]
+  )[*2 dice.* Two footmen in the battle means only two archers can support.]
   wide(
     198pt,
     119pt,
     176pt,
-  )[*1 die.* 1 archer rolls, and the footman stays out of it.]
+  )[*1 die.* The archer supports, and the footman stays out of the fight.]
+})
+
+// Four guards: one stays, and three only move against a smaller army.
+#let raid-map() = panel(tall: 124pt, {
+  land(
+    "yours",
+    (1, 8),
+    (60, 3),
+    (120, 7),
+    (115, 46),
+    (121, 84),
+    (60, 89),
+    (3, 84),
+  )
+  land(
+    "other",
+    (120, 7),
+    (187, 2),
+    (254, 7),
+    (258, 46),
+    (252, 84),
+    (187, 89),
+    (121, 84),
+    (115, 46),
+  )
+  land(
+    "yours",
+    (254, 7),
+    (314, 3),
+    (373, 8),
+    (369, 46),
+    (372, 84),
+    (314, 89),
+    (252, 84),
+    (258, 46),
+  )
+  tag(60pt, 17pt, [leader's 2 units])
+  tag(187pt, 17pt, [free city])
+  tag(313pt, 17pt, [leader's 3 units])
+  at(17pt, 38pt, men(2, 2, size: 25pt))
+  at(149pt, 38pt, men(3, 3, side: "def", size: 25pt))
+  mid(187pt, 74pt, footman(side: "def", size: 20pt))
+  at(280pt, 38pt, men(3, 3, size: 25pt))
+  block-arrow((144pt, 50pt), (76pt, 50pt))
+  block-arrow((232pt, 50pt), (274pt, 50pt))
+  mid(250pt, 50pt, barred(size: 25pt))
+  mid(60pt, 104pt, t[*Raid:* 3 against 2])
+  mid(187pt, 104pt, t[1 guard stays])
+  mid(313pt, 104pt, t[*No raid:* 3 against 3])
 })
 
 #let moves-map() = panel({
@@ -413,14 +458,14 @@
     0pt,
     21pt,
     182pt,
-  )[Move up to 2 steps through your own land. You can move into your own dispute, but you stop there. Cities and castles must keep 1 unit.]
+  )[Move units up to 2 steps through your own land. They can join a dispute of yours, but they have to stop there. Leave 1 unit in a city or castle.]
   block-arrow((cx + 1pt, 8pt), (cx + 32pt, 8pt))
   at(cx + 39pt, 2pt, b[Expand])
   wide(
     cx,
     21pt,
     cw,
-  )[Move 1 step into a neighbor that's empty or an enemy's. Always leave 1 unit behind. You can't Expand into your own land or a dispute.]
+  )[Move units into a neighboring territory that's empty or an enemy's. Leave at least 1 behind. You can't Expand into a dispute.]
 
   at(0pt, 90pt, box(width: W, height: 208pt, {
     land(
@@ -541,7 +586,7 @@
     0pt,
     305pt,
     W,
-  )[Dashed sea lines count as borders for all of this. The rulebook only says so for your own land, so Expand across the sea is our reading.]
+  )[Dashed sea lines count as borders. The rulebook only says so for your own land, so expanding across the sea is our interpretation.]
 
   // enemy castle
   let y = 347pt
@@ -594,10 +639,10 @@
     0pt,
     y + 103pt,
     182pt,
-  )[You need a Siege Weapon to attack it. If nobody owns the castle, any unit can claim it.]
+  )[You need a Siege Weapon to attack one. Any unit can claim a castle that nobody owns.]
   wide(
     cx,
     y + 103pt,
     cw,
-  )[Only the defender can Expand out. They have to leave as many units as the attacker has there.]
+  )[Only the defender can Expand out, and they have to leave as many units as the attacker has.]
 })
