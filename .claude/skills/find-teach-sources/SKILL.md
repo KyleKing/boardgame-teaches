@@ -68,3 +68,5 @@ Each run, append to the `## Log` section below one line per problem hit (a block
 - For a game with many expansions, give sources.md one section per expansion with its own trust column, so unconfirmed products (named only in campaign updates) stay visibly unconfirmed
 - Review photos are the best source for card text when no card list exists. Open the full-size images, transcribe each card, and note anything a piece covers
 - YouTube may ask for a sign-in to prove you are not a bot. Don't work around it. The listing still gives video lengths, which are real evidence of play time
+- BGG threads read well in the signed-in Chrome, but one page read can return a single post, so scroll or use `read_page` for replies. The extension blocks Reddit, so ask for pasted threads
+- A publisher's rulebooks page often covers every expansion. Read the expansion rulebooks even for a base-game sheet, because they hold official short modes and variants

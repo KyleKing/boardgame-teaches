@@ -1,6 +1,6 @@
 # Chrome reading list
 
-Pages that need a real browser, because BGG blocks automated reading. Everything here came from search results on 2026-12-29, so "why" is based on a title or a short summary. Nothing below has been read in full unless it says so.
+Pages that need a real browser, because BGG blocks fetch tools. It opens in Kyle's signed-in Chrome. Everything here came from search results on 2026-12-29, so "why" is based on a title or a short summary. Nothing below has been read in full unless it says so.
 
 **How.** In a session with Claude in Chrome connected, open each page signed in to BGG, take only what the last column asks for, and tick the box. Without Chrome, paste the text in chat. Write what you learn in the game's `sources.md`, and add any rule worth testing to `teaches/risk-europe/ideas.toml`.
 
