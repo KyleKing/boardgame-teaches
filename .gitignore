@@ -1,7 +1,2 @@
 out/
 research/cache/
-# Publisher art, fetched by each art.sh
-teaches/*/art/*.jpg
-teaches/*/art/.done
-archive/*/art/*.jpg
-archive/*/art/.done

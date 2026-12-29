@@ -29,7 +29,7 @@ Kyle asked to pick these up then. Each has a `tk` reminder.
 - `set-a-watch/testkit.typ` and `ideas.toml`: the same kit as Risk and Veiled Fate, with eight steps, seven of them solo. Borrowed strength is the first growth rule to try
 - `scripts/set-a-watch-sim.mjs`: whole games, tuned to win rates people report on BGG. It treats every Ability card alike
 - `docs/visual-guides.md`: Sky Team setup cards, Clank! trigger cards, and an iPad table view, with ideas for an app. None used at a table. The table view was opened in desktop Chrome, and not yet on an iPad
-- `unstoppable`: a two-player sheet, with setup, cards, and keywords pictured. Its `art.sh` fetches the publisher art, which stays out of git
+- `unstoppable/reference.typ`: a drawn two-player reference meant to replace the rulebook at the table. The drawing code is in `unstoppable/art/draw.typ`
 - `scripts/build.sh` rebuilds only the sheets that changed, copies them to iCloud Drive, and moves PDFs that no sheet builds to the Trash. On an older branch it can trash or overwrite newer copies, so compile to a scratch folder there
 
 ## New on 2026-12-28

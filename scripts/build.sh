@@ -42,10 +42,6 @@ pdf_name() {
 build() {
   local src=$1 out=$2 f pdf deps stamp
   mkdir -p "$out/.deps"
-  # Publisher art stays out of git, so a game that uses it ships the script that fetches it.
-  for f in "$src"/*/art.sh; do
-    [ "$(dirname "$f")/art/.done" -nt "$f" ] || "$f"
-  done
   for f in "$src"/*/*.typ; do
     pdf=$(pdf_name "$f")
     deps="$out/.deps/$pdf.deps"

@@ -14,33 +14,33 @@ The 2024 card-crafting game by John D. Clair, Renegade Game Studios, 1 to 2 play
 
 S1 was read in full. The Harbinger rules come from its boss mat and Order cards, which S1 pictures at readable size.
 
-**Art.** Every picture in `two-players.typ` is cropped from S1 by `art.sh` at build time. The crops are Renegade's, so git ignores them and only the script is committed.
+**Drawings.** `art/draw.typ` draws every card and icon in `reference.typ`. Values come from S1's pictures (p. 2, 3, 6, 8, and 13) and from what S5 and S6 read aloud (Pact of Blood, Silver Courtier).
 
 ## House rules and common confusions
 
 **House rules**
 
-- S4 skips the danger marker's first move, and ignores enemy health added by upgrades. One reviewer, no test reported. On the back as fan-made
+- S4 skips the danger marker's first move, and ignores enemy health added by upgrades. One reviewer, no test reported. On the last page of the reference
 
 **Common confusions**
 
 - A wounded threat still deals full damage (S1 p. 10, S3). Step 3
-- The on-deck threat can be hit, and its Fast and Taunt already apply (S1 p. 9, S3). Step 3 and back
+- The on-deck threat can be hit, and its Fast and Taunt already apply (S1 p. 9, S3). Step 3 and the reference
 - Armor and unspent action points go every turn (S1 p. 10, S3). Step 4
 - Levelling up discards allies as well (S1 p. 12, S3, S4). Step 6
 - Upgrades strengthen the enemy side too (S1 p. 6 and 10, S3). Step 2
-- The fourth use of one effect in a turn removes the card (S1 p. 8, S3). Back
+- The fourth use of one effect in a turn removes the card (S1 p. 8, S3). Reference
 
 **Rulebook contradiction.** Page 7 and the player mat refresh allies in Upkeep. Page 9 says the next Cleanup Phase. The sheet follows page 7, since it is the step-by-step list.
 
-**Danger track.** The 14 rounds and the skull values in `two-players.typ` are counted from the mat pictured on S1 p. 11, skipping the two green spaces.
+**Danger track.** The 14 rounds and the skull values in `reference.typ` are counted from the mat pictured on S1 p. 11, skipping the two green spaces.
 
-**Choosing cards.** The advice in `two-players.typ` follows from the rules and from the order of play in S5 and S6. It is ours, not the designer's.
+**Choosing cards.** The advice in `reference.typ` follows from the rules and from the order of play in S5 and S6. It is ours, not the designer's.
 
 ## Gaps
 
 - The Triumvirate and Duomo's Menace mats, including setup on the back of each mat
-- The back of the Harbinger mat: the size of its threat deck, and whether two players shuffle in 2 Order cards each. S5 and S6 show 2 for one player
+- The Harbinger's threat deck recipe, on the back of its mat. Kyle checked that the mat has no two-player note, so 2 Order cards each is our reading of S1 p. 4 and p. 13
 - A Fast card on top of the deck after the Order cards are shuffled in. S1 p. 18 wants a non-Fast one on top during setup, and one FAQ answer calls it harmless but unconfirmed
 - Unread: S2 in full, the Kickstarter FAQ (HTTP 403), and the Board Game Quest review (verification page)
 
