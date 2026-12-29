@@ -1,5 +1,19 @@
 #import "../../template/teach.typ": *
 
+// Line-art helpers for the diagrams.
+#let cell(body, dash: none, weight: 0.6pt) = box(
+  inset: 5pt,
+  radius: 2pt,
+  stroke: (paint: accent, thickness: weight, dash: dash),
+  align(center, body),
+)
+#let to = sym.arrow.r
+#let flow(between: to, ..steps) = align(center, stack(
+  dir: ltr,
+  spacing: 5pt,
+  ..steps.pos().intersperse(align(horizon, between)),
+))
+
 #show: teach-sheet.with(
   title: [Risk: Europe],
   meta: [2–4 players · win by holding enough crowns at the end of any round],
@@ -12,7 +26,8 @@
   You're medieval monarchs. Crowns win the game: you get them by holding cities, taking other people's cities, or buying them outright.
 
   #branch[4P][#say[Hold seven crowns at the end of any round and you win.]]
-  #branch[2–3P][Mercenary armies fill the empty seats, and the target is 8 crowns for three players or 10 for two. Use the setup on the patch sheet.]
+  #branch[2–3P][Mercenary armies fill the empty seats, and the target is 8 crowns for three players or 10 for two (patch sheet). Or use Regents °?.]
+  #branch[°? Two coronations][No target. Eight rounds. Count crowns after round 4, then again after round 8 for double. Highest total wins.]
 ]
 
 #beat[Bid, then place kingdoms][
@@ -30,7 +45,7 @@
 ]
 
 #beat[The round structure, before anything else][
-  Everyone secretly stacks two order cards, face down. Top card resolves on Turn 1, bottom on Turn 2, and you cannot reorder them. Then all battles resolve at once, first player picking the order. Both cards discard; your hand shrinks every round until all eight are gone, then you take them all back (every fifth round).
+  Everyone secretly stacks two order cards, face down. Top card resolves on Turn 1, bottom on Turn 2, and you cannot reorder them. Then all battles resolve, in the order chosen by whoever holds the First Player Marker by then. Both cards discard; your hand shrinks every round until all eight are gone. After every fourth round you take them all back.
 
   #do[Run a dry round: everyone names their two orders out loud, no resolution. Don't touch combat yet.]
 
@@ -40,37 +55,79 @@
 ]
 
 #beat[Combat when the first battle happens, not before][
-  Walk the ranked order live with dice in hand (back of the arbitration sheet). The general attack is the only genuinely fiddly rule in the box, and it makes sense instantly with real units on the table.
+  Walk the ranked order live with dice in hand (on the arbitration sheet). The general attack is the only genuinely fiddly rule in the box, and it makes sense instantly with real units on the table.
 ]
 
+#new-sheet[Player aid · leave face up]
+
+#section[One round]
+
+#flow(
+  cell[Stack 2 cards \ #text(size: 7.5pt)[secret, order fixed]],
+  cell[Turn 1 \ #text(size: 7.5pt)[top cards]],
+  cell[Turn 2 \ #text(size: 7.5pt)[bottom cards]],
+  cell[Battles \ #text(size: 7.5pt)[all resolve]],
+  cell[Count \ #text(size: 7.5pt)[crowns]],
+)
+
+#section[Your eight cards]
+
+#table(
+  columns: (auto, 1fr, auto),
+  align: (center, left, left),
+  inset: 3.5pt,
+  [*Cards*], [*Choose one*], [*Bonus*],
+  [2], [Tax or Spend], [],
+  [1], [Tax or Spend], [King Me],
+  [2], [Expand or Manoeuvre], [Fortify],
+  [1], [Expand or Manoeuvre], [Siege Assault],
+  [2], [Split Expand or Manoeuvre], [],
+)
+
+Only three cards touch money, and they come back after round 4. #gap[card counts against your deck]
+
+#section[Pairs, and what they pay for]
+
+#table(
+  columns: (auto, 1fr),
+  inset: 3.5pt,
+  [*Tax #to Spend*], [the economy round, and the usual opener],
+  [*Spend #to Expand*], [buy a stack and push it out],
+  [*Expand #to Expand*], [grab land fast, with no income this round],
+  [*Expand #to Manoeuvre*], [attack, then reinforce the dispute],
+  [*Manoeuvre #to Expand*], [gather a big stack, then hit with all of it],
+)
+
+*Costs:* Footman 1 · Archer 2 · Cavalry 3 · Siege Weapon 10 · Crown Card 10 · Castle 12
+
 #strategy[
-  The economy is the real weapon: a disputed territory pays no tax and severs supply lines through it, so one throwaway attack on a middle territory can split a kingdom and halve its income. Expanding into a territory you don't intend to hold is often better than a real assault.
+  *Crown cards finish games.* Nobody can take one back. One per round, eight in the game.
 
-  Pairings, and what they pay for: *Tax → Spend* is the economy round and the default opener. *Spend → Expand* buys the stack and pushes it out. *Expand → Expand* grabs land fast but you fight next round broke. *Expand → Manoeuvre* attacks, then reinforces the dispute before it resolves (you can manoeuvre into a dispute, never out). *Manoeuvre → Expand* consolidates a big stack, then hits with all of it.
+  *Empty cities go first.* One next to you is a crown plus its tax value.
 
-  First-round priorities: an unclaimed adjacent city is a free crown plus its tax value and will not be there on round three. Footmen are the bulk of every army at cost 1, but a mixed stack beats a plain one: 12 silver of footmen beats 10 defenders 72% of the time, and 6 footmen with 3 archers does it 90% of the time. Specialists alone do worse, because nothing cheap dies first. A castle (12) on a border can't be attacked without a Siege Weapon (10), the strongest defence in the game and the purchase first-timers skip. Crown cards (10) are a crown with no fighting, one per round, only eight in the game. Siege Weapons are a mid-game key, not an opener.
+  *Mix your army.* 6 footmen with 3 archers beat 10 footmen 90% of the time. The same 12 silver in footmen manages 72%.
 
-  Costs: Footman 1 · Archer 2 · Cavalry 3 · Siege Weapon 10 · Castle 12 · Crown Card 10
+  *Castles hold borders.* Attacking one takes a Siege Weapon.
 ]
 
 #new-sheet[Arbitration sheet · rules first, then exceptions by phase]
 
 #section[These answer most questions]
 
-#rule[Disputes freeze everything.][A disputed territory pays no tax, severs supply lines through it, and admits no third army for any reason.]
+#rule[Disputes cut the land in two.][A disputed territory pays no tax, severs supply lines through it, and admits no third army for any reason. The two sides can still Manoeuvre units in.]
 
 #rule[Committed units never retreat.][No manoeuvring out of a dispute, ever. Only the defender may expand out, leaving units equal to the attacker's count.]
 
-#rule[Cities and castles are never abandoned.][They must keep 1 unit; other territories may empty freely.]
+#rule[Cities and castles are never abandoned.][They must keep 1 unit. Expand always leaves 1 unit behind anywhere, and only Manoeuvre may empty other land.]
 
-#rule[Purchases land only in your cities and castles,][never into a dispute.]
+#rule[New units land only in your cities and castle territories.][A new castle goes in any territory you control, one each. Nothing you buy goes into a dispute.]
 
 #section[Expand and Manoeuvre]
 
 #exception[Expanding into an occupied territory][it becomes disputed; battle resolves at end of round]
 #exception[Expanding into your own or a disputed territory][not allowed, use Manoeuvre]
 #exception[Split Expand][up to two adjacent unclaimed or enemy territories, one unit stays behind; moving into just one is fine]
-#exception[Expanding into a castle territory][only if the expanding army includes a Siege Weapon]
+#exception[Expanding into an enemy castle][only if the expanding army includes a Siege Weapon. Any unit can claim an unowned castle]
 #exception[Manoeuvre range][up to 2 territories through your own supply lines; stops immediately on entering a dispute]
 
 #section[Battles]
@@ -91,6 +148,36 @@ General Attack: attacker rolls 3 dice with 3+ units, 2 with 2, 1 with 1. Defende
 #exception[Castle in a disputed territory][defender re-rolls all dice of one rank, each time the ranked order repeats]
 #exception[Both armies wiped out][territory becomes unclaimed, crowns return to the reserve]
 
+#section[One pass through a battle]
+
+Attacker: 4 footmen, 2 archers. Defender: 3 footmen, 1 cavalry.
+
+#table(
+  columns: (auto, 1fr, auto),
+  inset: 3.5pt,
+  [*Rank*], [*Rolls*], [*Units left*],
+  [2 Archers], [attacker 5, 2: one hit], [6 v 3],
+  [3 Cavalry], [defender 4: one hit], [5 v 3],
+  [4 General],
+  [attacker 6, 4, 2 against 5, 4: 6 beats 5, and the tied 4s go to the defender],
+  [4 v 2],
+)
+
+Both sides survive, so start again at rank 1. Each owner picks which units to lose.
+
+#section[A dispute cuts your income]
+
+#flow(
+  between: line(length: 10pt, stroke: 0.6pt),
+  cell[City \ 4],
+  cell[Land \ 1],
+  cell(dash: "dashed", weight: 1.2pt)[*Disputed* \ 0],
+  cell[Land \ 1],
+  cell[City \ 3],
+)
+
+Undisturbed, this kingdom taxes for 10. With the middle disputed, you pick one side: 5 or 4.
+
 #section[Purchases and bonuses]
 
 #exception[Crown cards][one purchase per player per round, even with two Spend orders; only 8 exist; the missions on the back belong to a variant, ignore them]
@@ -102,6 +189,8 @@ General Attack: attacker rolls 3 dice with 3+ units, 2 with 2, 1 with 1. Defende
 #exception[Unusable card][still discards at end of round]
 
 #section[Endgame]
+
+#exception[°? Two coronations][round 4 crowns plus double round 8 crowns; tied totals go to most crowns now, then the usual tie-breakers]
 
 #exception[Two players reach the crown target together][most territories wins, then most coins; the First Player Marker counts as 10 coins]
 #exception[Player loses all cities][one grace round to retake one if they hold a crown card, otherwise eliminated; no taxing meanwhile]

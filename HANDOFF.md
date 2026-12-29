@@ -13,6 +13,15 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. **Clank! expansions.** Which ones do you own, if any?
 1. **Visual guides.** Trigger cards on the board, or the iPad table view? `docs/visual-guides.md` has both, and how to compare them
 1. **Template ideas from chapter 7.** Which to build: `point`, `pitch`, `paths`, version stamp, debrief card
+1. **Scoring app.** The five decisions at the end of `docs/scoring-app.md`
+
+## New on 2026-12-28
+
+- `veiled-fate/veiled-fate.typ` and `patches.typ`: a missing rule (two slots sharing one icon), every God Power cost, and rulings from the designer. Two gaps closed
+- `veiled-fate/practice.typ`: a scripted one-Quest demo, a rehearsal ladder, two-handed play, and eight questions for a listener
+- `veiled-fate/rivals.typ`: a card-driven solo opponent with a hidden Demi, and cut-out cards. Balanced in simulation, unplayed
+- `veiled-fate/testkit.typ` and `ideas.toml`: the same kit as Risk, with two boards to replay
+- `scripts/veiled-fate-sim.mjs`: whole games, with Hadria, Servants, and the Rivals. It guesses the mix of the Fate deck and stands in for 21 unread Quests
 
 ## New on 2026-12-27
 
@@ -20,18 +29,27 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 - `clank`: the Master Thief Edition, with Wandering Monsters, player counts, and a table for people who know the 2016 edition. Written from the full official rulebook, then checked by a second reader
 - `docs/scans-needed.md`: every photo or page a sheet still needs, by priority
 - Looot: your rulings adopted, in their own `°` section. Harmonies was removed, since the game is leaving the collection. Git history has the three spikes and the notes
-- New teaches: `sky-team` (with every module, Turbulence, and a flight table), `fantasy-realms` (with Cursed Hoard, promos, and Chaos Realms), and `unstoppable` (solo and two players). All were written from the full official rulebooks. A second reader then checked them against the rulebooks, and its fixes are in. None has been taught yet, so the Likert scores are blank
+- New teaches: `sky-team` (with every module, Turbulence, and a flight table), `fantasy-realms` (with Cursed Hoard, promos, and Chaos Realms, now in `archive/`), and `unstoppable` (solo and two players). All were written from the full official rulebooks. A second reader then checked them against the rulebooks, and its fixes are in. None has been taught yet, so the Likert scores are blank
 - `forest-shuffle/all-expansions.typ`: removal counts for all four sets, what mixing does to deer and butterflies, two optional trims, and the publisher's Draft mode
 - `risk-europe/patches.typ`: 2 and 3 player setup, city bonuses, and battle odds
+- `risk-europe/pace.typ`: two house rules on trial, two coronations or the race with a stop, plus a timing log. Chosen with `scripts/risk-europe-sim.mjs`, unplayed
+- `risk-europe/regent.typ`: a card-driven opponent for solo play or empty seats, cut-out cards, and uses for a second Risk box. Balanced in simulation, unplayed
+- `risk-europe/ideas.toml`: every house rule considered, with its status, reason, and drop rule. Retired ideas stay, so nobody tests them twice
+- `risk-europe/tonight.typ`: a three-player evening on the iPad, official rules plus the round 8 stop, with picture pages for battles and movement. The art is in `risk-europe/art/`
+- `risk-europe/free-cities.typ`: the same guide for two or three players with house rules from the first game: guarded cities in place of the mercenaries, permanent crowns for taking a player's city, dealt cities, mixed starting armies, double dice, and six rounds. Unplayed. Both guides come from `risk-europe/art/guide.typ`
+- `risk-europe/testkit.typ`: letter pages to annotate on the iPad, with a battle bench, four mid-game boards, a game log, and a verdict page printed from `ideas.toml`
 - `pax-pamir-2e`: corrections from a second rulebook check, plus `goal-cards.typ`, a printable set of six optional goals
 - `scripts/odds.mjs` computes every percentage and expected count on the Risk and Forest Shuffle sheets
 - `template/render.typ` now labels house rules as house rules. Before, anything not marked `fan` printed as official
 
 ## Next steps, in priority order
 
+1. Risk: Europe: the first game ran 24 minutes a round. Play `free-cities.typ` next, and write down the time after each round. Then work through `testkit.typ` from step 1. Copy each verdict into `ideas.toml`, add a `[[log]]` entry, and move a rule to a sheet only when its status becomes `trial`
+1. Veiled Fate: run the demo in `practice.typ` with the real cards, then record one take of the teach. Count the Fate cards while the box is open
 1. Teach one of the new sheets, score the 8 Likert items in its `sources.md`, and treat any item below 4 as a fix
 1. Compare the trigger cards and the table view on Clank!, then build only the winner for a second game
 1. Pax Pamir: play once with the goal cards face up, then note whether new players said their choices were their own
+1. Read the Risk pages in `docs/chrome-reading-list.md` with Claude in Chrome, starting with Empires and House rules 2018
 1. Paste or screenshot BGG threads, since BGG blocks automated reading. The most useful first:
    - Forest Shuffle 3250577 and 3173973 (deer and wolves), and file 281986 (goal cards)
    - Clank! 1666488 ("Lack of trashing mechanics and thoughts on buying variant", if it is about Clank!), and the variants forum for the Dungeon Row
@@ -41,7 +59,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. Work through `docs/scans-needed.md` as photos arrive, and tick each line when its `#gap` is closed
 1. Clank! house rules, once BGG can be read. Kyle remembers a conveyor belt for the row with two players, and discard rules that improve deck building. `teaches/clank/sources.md` lists what to extract. Then write each as a `°` patch with its price and its limit, and compare the dragon attacks per round before and after with a script like `scripts/odds.mjs`
 1. Check the 7 Wonders Duel Agora and Pantheon patches against Kyle's copies. Kyle plans to play both solo and with two
-1. Look for community house rules for Veiled Fate and Set a Watch once BGG text is available
+1. Look for community house rules for Veiled Fate and Set a Watch once BGG text is available, and for a fan solo mode for Veiled Fate
 1. Pilot the chosen template ideas on Moon Colony Bloodbath first, then Pax Pamir. Edit `template/teach.typ` and `docs/teach-format.md` together. Decide where images live before adding a labeled diagram
 1. Open the Wingspan, Cascadia, Azul, Heat, and Root Learn to Play PDFs in a viewer. The research tools could not read their layouts
 1. Tighten the Wavelength ladder if a one-page card matters. It spills about four bullets onto page 2
@@ -51,7 +69,7 @@ The branch `claude/hopeful-lamport-rxww6c` holds an earlier Long Shot teach and 
 ## Constraints
 
 - Kyle commits. Do not stage, commit, or push unless Kyle authorizes it. Messages are Conventional Commits, one subject line, no body, no AI references. A cloud session loses its files when it ends, so it commits to its own `claude/` branch
-- Run `mise run format`, `mise run spell`, and `mise run build` before a commit. `scripts/build.sh` globs `teaches/*/*.typ`, so files in deeper folders are not built
+- Run `mise run format`, `mise run spell`, and `mise run build` before a commit. `scripts/build.sh` globs `teaches/*/*.typ` and `archive/*/*.typ`, so files in deeper folders are not built
 - Do not bypass the BGG Cloudflare check. Ask Kyle to paste threads instead
 - Label anything not in the official rulebook as a house rule or interpretation, and mark unverified values with `#gap`
 - Confirm game titles before naming files, because Kyle may mistype them

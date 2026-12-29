@@ -6,7 +6,9 @@ with sources, and `docs/proposals.md` has the staged order.
 
 ## State
 
-Planning only. No code exists yet. Kyle asked for a plan to build a scoring helper for any game, built with AI help, plus a simulation player. Nothing below is decided, and every design call is open for Kyle to confirm.
+The scoring half moved to `docs/scoring-app.md` on 2026-12-28, which supersedes the scoring parts below. The simulation half still stands.
+
+Planning only. Kyle asked for a plan to build a scoring helper for any game, built with AI help, plus a simulation player. Nothing below is decided, and every design call is open for Kyle to confirm.
 
 ## Goal as I read it
 

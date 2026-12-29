@@ -52,6 +52,8 @@ The working principles:
 
 - `teaches/<game>/<game>.typ` is the source for each game, plus any expansion
   patch files
+- `archive/<game>/` has the same layout for games that left the collection. They
+  still build, into `out/archive/`, so a template change can't break them unseen
 - `template/teach.typ` defines the styled functions (`beat`, `say`, `do`,
   `branch`, `rule`, `exception`, `strategy`, `patch`) and the low-ink page
   setup
@@ -67,11 +69,20 @@ The working principles:
 - `docs/proposals.md` ranks the interactive ideas to try next, and
   `prototypes/teach-lab.html` is a working demo of the first four.
   Its rules are tested with `node prototypes/teach-lab.test.mjs`
+- `docs/scoring-app.md` plans the scoring app, and
+  `prototypes/fantasy-realms-score.html` is a draft of its hardest case
 - `scripts/odds.mjs` computes the odds and card counts printed on the Risk:
   Europe and Forest Shuffle sheets
+- `teaches/risk-europe/ideas.toml` tracks every house rule considered, kept or not.
+  `testkit.typ` prints it as a verdict page, and each `sim` line reruns its numbers
+  with `node scripts/risk-europe-sim.mjs try 3 300 <sim>`
+- `teaches/veiled-fate/` has the same kit: `practice.typ` to rehearse the teach,
+  `rivals.typ` for solo play, `testkit.typ`, `ideas.toml`, and
+  `node scripts/veiled-fate-sim.mjs`
 - `docs/visual-guides.md` covers setup cards, trigger cards, and the iPad table
   view in `prototypes/table-view.html`
 - `docs/scans-needed.md` lists the photos and pages the sheets still need
+- `docs/chrome-reading-list.md` lists BGG pages that need a real browser
 - `HANDOFF.md` lists open questions and next steps
 - Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run export` copies them to iCloud Drive for Preview on the iPad
 
@@ -99,20 +110,27 @@ mise run spell            # typos
 | Clank!                | new, Master Thief Edition with Wandering Monsters                |
 | Deception             | ready for a table test                                           |
 | Decrypto              | final, ready for a table test                                    |
-| Fantasy Realms        | new, Deluxe Edition with every module                            |
 | Forest Shuffle        | ready for a table test, with a sheet for playing every expansion |
 | Gather Your Party     | ready for a table test                                           |
 | Long Shot             | draft, needs the odds column from the player board               |
 | Looot                 | final, our own rulings marked °                                  |
 | Moon Colony Bloodbath | draft, gaps marked on the sheet                                  |
 | Pax Pamir 2e          | corrected against the rulebook, with optional goal cards         |
-| Risk: Europe          | final, with 2 and 3 player setup and battle odds                 |
+| Risk: Europe          | `tonight.typ` played once, `free-cities.typ` up next             |
 | Set a Watch           | ready for a table test                                           |
 | Sky Team              | new, with every module and Turbulence                            |
 | Take Time             | draft, Mirage rules unread                                       |
 | Unstoppable           | new, Harbinger only                                              |
-| Veiled Fate           | draft, card costs unconfirmed                                    |
+| Veiled Fate           | ready for a table test, with practice, solo, and Tribunal sheets |
 | Wavelength            | final, ready for a table test                                    |
+
+### Archived
+
+Games no longer in the collection. To archive one, `git mv` its folder from `teaches/` to `archive/` and move its row here. To bring it back, do the reverse.
+
+| Game           | Status                                                                              |
+| -------------- | ----------------------------------------------------------------------------------- |
+| Fantasy Realms | Deluxe Edition with every module, and a two-player first-game page. Given away 2026 |
 
 The original drafts are archived in `exports/`, from
 [this design session](https://claude.ai/chat/2e675106-c0ba-4515-a109-102028308202)

@@ -81,7 +81,7 @@ against.
 Typst is the source of truth.
 `template/teach.typ` defines `beat()`, `say()`, `do()`, `branch()`, `rule()`,
 `exception()`, `strategy()`, and `patch()` as styled functions, and each game
-in `teaches/<game>/` imports it.
+in `teaches/<game>/` or `archive/<game>/` imports it.
 Native Typst won over markdown-plus-Pandoc because the content types carry
 semantics (verbatim vs beat vs branch) that markdown flattens.
 

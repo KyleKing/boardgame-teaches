@@ -1,5 +1,7 @@
 # Risk: Europe — Teach Card
 
+> Archived draft. Use `teaches/risk-europe/` at the table. It adds the 2 and 3 player rules, battle odds, and a two-hour version.
+
 2–4 players · Win by controlling **7+ crowns at the end of a round**
 
 <!-- Suggested image: the crown tracker with war banners -->
@@ -42,7 +44,7 @@ Top card resolves on Turn 1, bottom on Turn 2.
    You start next round with two fewer options.
 
 When your hand runs out, take all eight back.
-That happens every fifth round.
+That happens after every fourth round.
 
 **The consequence to say out loud:** the pairing *is* your plan for the round,
 and the order inside the pairing decides whether you can afford it.
@@ -75,7 +77,8 @@ not be there on round three.
 Then, in rough priority:
 
 - **Footmen.** They're the dice engine in the general attack and cost 1.
-  New players overbuy specialists.
+  Mix in archers or cavalry: 6 footmen with 3 archers beat 10 footmen 90% of the
+  time, against 72% for the same silver in footmen.
 - **A castle (12)** on a border territory.
   Castle territories cannot be attacked at all unless the attacker brings a Siege
   Weapon, and a Siege Weapon costs 10.

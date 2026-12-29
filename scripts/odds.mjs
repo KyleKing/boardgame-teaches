@@ -81,6 +81,28 @@ export function battle(attacker, defender) {
   return total;
 }
 
+// Average number of general attacks in a footmen-only battle. Rolling two at once
+// is the same battle while the attacker has 5+ and the defender 4+, because the
+// second roll still uses full dice whatever the first one does.
+const rollsCache = new Map();
+export function throws(attack, defend, paired = false) {
+  if (!attack || !defend) return 0;
+  const key = `${attack}|${defend}|${paired}`;
+  if (rollsCache.has(key)) return rollsCache.get(key);
+  const once = generalAttack(Math.min(3, attack), Math.min(2, defend));
+  let sum = 1;
+  for (const [h, t, p] of once) {
+    if (paired && attack >= 5 && defend >= 4) {
+      for (const [h2, t2, q] of once) sum += p * q * throws(attack - t - t2, defend - h - h2, paired);
+    } else sum += p * throws(attack - t, defend - h, paired);
+  }
+  rollsCache.set(key, sum);
+  return sum;
+}
+
+// Risk: Europe crown supply with 3 players: 15 cities, Rome counts double, 8 cards.
+export const crownShare = (players, cards, mercenaries) => (15 + 1 + cards - mercenaries) / players;
+
 // Forest Shuffle. Copies come from the publisher's appendix (260518).
 export const expected = (copies, deck, removed) => (copies * (deck - removed)) / deck;
 export const allSpeciesPresent = (copies, deck, removed) => {
@@ -98,6 +120,9 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-3, `${a} is not ${b}`);
 near(generalAttack(3, 2).find(([h]) => h === 2)[2], 0.3717);
 near(battle([1, 0, 0, 0], [1, 0, 0, 0]).attacker, 15 / 36);
 near(Object.values(battle([4, 1, 1, 1], [5, 2, 0, 0])).reduce((a, b) => a + b), 1);
+near(throws(1, 1), 1);
+near(throws(2, 2), 1 + generalAttack(2, 2).find(([h]) => h === 1)[2]);
+assert.equal(crownShare(3, 0, 4), 4); // the reported 5-4-3 game with 4 mercenary crowns
 near(expected(4, 158, 30), 3.2405);
 near(allSpeciesPresent([1], 10, 5), 0.5);
 
@@ -112,6 +137,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const [k, a] of Object.entries(buys)) console.log(k, [8, 10, 12].map((d) => pct(battle(a, F(d)).attacker)).join(" "));
   console.log("\nRisk: 12 silver defending against 8 10 12 footmen (holds)");
   for (const [k, a] of Object.entries(buys)) console.log(k, [8, 10, 12].map((d) => pct(battle(F(d), a).defender)).join(" "));
+
+  console.log("\nRisk: average throws in a footmen battle, one general attack at a time, then two at a time");
+  for (const [a, d] of [[5, 5], [10, 5], [10, 10], [15, 10], [15, 15]]) console.log(`${a} v ${d}`, throws(a, d).toFixed(1), throws(a, d, true).toFixed(1));
+  console.log("\nRisk: crowns each with 3 even players, target 8. No cards, all 8 cards (mercenaries keep 2), all 8 cards (mercenaries wiped out)");
+  console.log(crownShare(3, 0, 2).toFixed(1), crownShare(3, 8, 2).toFixed(1), crownShare(3, 8, 0).toFixed(1));
 
   const decks = { "base": [158, [30, 20, 10, 0]], "one expansion": [194, [55, 40, 25, 10]], "both": [230, [90, 60, 45, 30]], "all + 15 new": [245, [105, 75, 60, 45]] };
   for (const [name, [deck, out]] of Object.entries(decks)) {
