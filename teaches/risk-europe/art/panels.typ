@@ -66,7 +66,7 @@
 // ---------- setup ----------
 
 // The two cities each player starts with. Only the first has the castle.
-#let start-cities(mixed: false) = panel(tall: 108pt, {
+#let start-cities() = panel(tall: 108pt, {
   let one(x, name, fort) = {
     at(x, 0pt, b(size: 11.5pt, name))
     at(x, 15pt, box(width: 180pt, height: 64pt, {
@@ -93,37 +93,25 @@
       )
       at(9pt, 7pt, crown(size: 23pt))
       if fort { at(10pt, 33pt, castle(size: 22pt)) }
-      if mixed {
-        let extra = if fort { (("siege", 1),) } else { () }
-        at(37pt, 10pt, army(
-          ("footman", 2),
-          ("archer", 1),
-          ("cavalry", 1),
-          ..extra,
-          size: 22pt,
-          per-row: 3,
-        ))
-      } else {
-        at(42pt, 8pt, men(3, 2, size: 23pt))
-      }
+      at(42pt, 8pt, men(3, 2, size: 23pt))
       at(120pt, 20pt, men(2, 2, size: 23pt))
     }))
   }
   one(
     0pt,
-    if mixed [The city you picked] else [First city, with your castle],
+    [First city, with your castle],
     true,
   )
   one(
     194pt,
-    if mixed [The city you were dealt] else [Second city, no castle],
+    [Second city, no castle],
     false,
   )
   wide(
     0pt,
     85pt,
     W,
-  )[#if mixed [Start with these units, split however you like between the city and one neighbor that has no city.] else [Each city gets 1 crown. Split 5 footmen however you like between the city and one neighbor that has no city.]]
+  )[Each city gets 1 crown. Split 5 footmen however you like between the city and one neighbor that has no city.]
 })
 
 // ---------- tax ----------
@@ -181,8 +169,8 @@
 
 // ---------- battle loop ----------
 
-// free: the house rules, with archers next door and a 5 against 3 General Attack.
-#let battle-loop(free: false) = panel({
+
+#let battle-loop() = panel({
   let x0 = 34pt
   let bw = W - x0 - 1pt
   let (roll, hit) = (x0 + 152pt, x0 + 208pt)
@@ -232,7 +220,7 @@
     dash: "dashed",
   )))
   mid(x0 + bw / 2 - 11pt, 48pt, box(
-    if free [#t[With no units for ranks 1 to 3, skip to]] else [#t[If both sides only have footmen, go straight to]],
+    t[If both sides only have footmen, go straight to],
   ))
   mid(x0 + bw / 2 + 111pt, 48pt, badge(4, size: 16pt))
 
@@ -244,9 +232,6 @@
   down(122pt)
   station(138pt, 2, "archer", [Archers], 1, 5)
   down(183pt)
-  if free {
-    at(hit - 24pt, 186pt, link(<p7>, t[*Supporting archers* roll too]))
-  }
   station(199pt, 3, "cavalry", [Cavalry], 1, 3)
   down(244pt)
 
@@ -263,16 +248,8 @@
       at(x + 84pt, y + 24.5pt + i * 14.5pt, blanks(n, size: 14.4pt))
     }
   }
-  if free {
-    for (x, side, n) in ((19pt, "atk", 5), (189pt, "def", 3)) {
-      at(x0 + x, y + 29pt, footman(side: side, size: 32pt))
-      at(x0 + x + 39pt, y + 30pt, t[1 die a unit, up to #n])
-      at(x0 + x + 39pt, y + 45pt, blanks(n, size: 14.4pt))
-    }
-  } else {
-    caps(x0 + 19pt, "atk", ([3+ units], 3), ([2 units], 2), ([1 unit], 1))
-    caps(x0 + 189pt, "def", ([2+ units], 2), ([1 unit], 1))
-  }
+  caps(x0 + 19pt, "atk", ([3+ units], 3), ([2 units], 2), ([1 unit], 1))
+  caps(x0 + 189pt, "def", ([2+ units], 2), ([1 unit], 1))
   let pair(dy, label, a, d, result) = {
     at(x0 + 19pt, y + dy + 5pt, t(label))
     at(x0 + 77pt, y + dy, footman(size: 22pt))
@@ -329,124 +306,6 @@
 })
 
 // ---------- moves ----------
-
-// Archers beside a battle: two may help the attacker, one the defender.
-#let archers-map() = panel(tall: 146pt, {
-  land(
-    "yours",
-    (1, 8),
-    (60, 2),
-    (124, 7),
-    (118, 60),
-    (126, 104),
-    (62, 110),
-    (4, 103),
-  )
-  land(
-    "dispute",
-    (124, 7),
-    (190, 1),
-    (252, 8),
-    (257, 56),
-    (250, 105),
-    (188, 110),
-    (126, 104),
-    (118, 60),
-  )
-  land(
-    "other",
-    (252, 8),
-    (314, 2),
-    (373, 9),
-    (369, 58),
-    (372, 104),
-    (310, 110),
-    (250, 105),
-    (257, 56),
-  )
-  tag(62pt, 18pt, [attacker's land])
-  tag(188pt, 18pt, [the battle])
-  tag(312pt, 18pt, [defender's land])
-  at(14pt, 34pt, army(
-    ("footman", 1),
-    ("archer", 3),
-    size: 25pt,
-    per-row: 2,
-    gap: 2pt,
-  ))
-  at(140pt, 46pt, men(2, 1, size: 25pt, gap: 2pt))
-  at(212pt, 46pt, men(2, 1, side: "def", size: 25pt, gap: 2pt))
-  mid(188pt, 72pt, swords(size: 20pt))
-  at(334pt, 34pt, army(
-    ("footman", 1),
-    ("archer", 1),
-    side: "def",
-    size: 25pt,
-    per-row: 1,
-    gap: 2pt,
-  ))
-  block-arrow((74pt, 60pt), (134pt, 60pt), hollow: true)
-  block-arrow((326pt, 60pt), (243pt, 60pt), hollow: true)
-  wide(
-    0pt,
-    119pt,
-    176pt,
-  )[*2 dice.* Two footmen in the battle means only two archers can support.]
-  wide(
-    198pt,
-    119pt,
-    176pt,
-  )[*1 die.* The archer supports, and the footman stays out of the fight.]
-})
-
-// Four guards: one stays, and three only move against a smaller army.
-#let raid-map() = panel(tall: 124pt, {
-  land(
-    "yours",
-    (1, 8),
-    (60, 3),
-    (120, 7),
-    (115, 46),
-    (121, 84),
-    (60, 89),
-    (3, 84),
-  )
-  land(
-    "other",
-    (120, 7),
-    (187, 2),
-    (254, 7),
-    (258, 46),
-    (252, 84),
-    (187, 89),
-    (121, 84),
-    (115, 46),
-  )
-  land(
-    "yours",
-    (254, 7),
-    (314, 3),
-    (373, 8),
-    (369, 46),
-    (372, 84),
-    (314, 89),
-    (252, 84),
-    (258, 46),
-  )
-  tag(60pt, 17pt, [leader's 2 units])
-  tag(187pt, 17pt, [free city])
-  tag(313pt, 17pt, [leader's 3 units])
-  at(17pt, 38pt, men(2, 2, size: 25pt))
-  at(149pt, 38pt, men(3, 3, side: "def", size: 25pt))
-  mid(187pt, 74pt, footman(side: "def", size: 20pt))
-  at(280pt, 38pt, men(3, 3, size: 25pt))
-  block-arrow((144pt, 50pt), (76pt, 50pt))
-  block-arrow((232pt, 50pt), (274pt, 50pt))
-  mid(250pt, 50pt, barred(size: 25pt))
-  mid(60pt, 104pt, t[*Raid:* 3 against 2])
-  mid(187pt, 104pt, t[1 guard stays])
-  mid(313pt, 104pt, t[*No raid:* 3 against 3])
-})
 
 #let moves-map() = panel({
   let cx = 194pt
