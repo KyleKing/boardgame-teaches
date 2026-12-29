@@ -238,6 +238,27 @@ source = "ours"
 sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 trophy target=9 draft=deal start=4/1/1/0 gift=0/0/0/1 gallop"
 
 [[ideas]]
+id = "four-against-three"
+name = "Four dice against three"
+status = "idea"
+rule = "The General Attack is up to 4 dice against 3. Siege Weapons, archers, cavalry, and castles go back to the official rules."
+why = "Double dice may need more dice than the box has, and a bigger army should still get more out of its size."
+drop_if = "Attackers stop attacking, or battles still drag."
+evidence = "12 footmen against 12 take 6.8 rolls, between 10.0 officially and 5.1 with double dice, and the attacker wins 47% instead of 60%. 8 footmen and a Siege Weapon beat 12 footmen in a castle 56% of the time, against 78% officially. With castles rerolling any dice, that drops to 40%."
+source = "Kyle"
+sim = "mercenaries=none guards coronation=0 cap=6 spare=2 trophy target=9 draft=deal start=4/1/1/0 gift=0/0/0/1 cover=stay absorb backing=1 front=4/3"
+
+[[ideas]]
+id = "army-boxes"
+name = "Army boxes"
+status = "idea"
+rule = "If an army doesn't fit on the map, leave 1 unit there and stand the rest in that city's box on a printed sheet."
+why = "Armies didn't fit the smaller territories, and marking them with dice uses up dice."
+drop_if = "People forget to look at the sheet before they attack."
+evidence = "Not tested. The sheet is army-boxes.typ. Axis & Allies players do the same with a box off the map."
+source = "Kyle"
+
+[[ideas]]
 id = "withdraw"
 name = "Withdraw"
 status = "idea"

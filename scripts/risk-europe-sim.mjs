@@ -111,6 +111,7 @@ export const RULES = {
   loot: "guards", // who pays the tax value when you take their city: "guards", "players", "both", "none"
   earned: false, // buy a crown card only after attacking a player since your last one. "win": after beating one
   spoils: 0, // coins for beating a player's army in their territory
+  front: null, // "4/3": most General Attack dice, attacker/defender. Overrides lines
   lines: 1, // times the General Attack dice: 2 is up to 6 against up to 4
   volley: 1, // times the dice for siege, archers, and cavalry
   castle: "rank", // re-roll every die of one rank a pass. "miss": only the misses. "every": the misses in every rank
@@ -181,7 +182,7 @@ const clash = (a, d, castle, o, die, thrown, cover = [0, 0]) => {
     const dice = base * o.volley;
     const [ca, cd] = i === 1 ? [Math.min(cover[0], o.backing * size(a)), Math.min(cover[1], o.backing * size(d))] : [0, 0];
     if (!a[i] && !d[i] && !ca && !cd) continue;
-    thrown();
+    thrown((a[i] + ca + d[i] + cd) * dice);
     const roll = (n, on = need) => {
       let h = 0;
       for (let k = 0; k < n; k++) h += die() >= on;
@@ -198,10 +199,11 @@ const clash = (a, d, castle, o, die, thrown, cover = [0, 0]) => {
     d = take(d, hits, 1);
     if (!size(a) || !size(d)) return [a, d];
   }
-  thrown();
+  const [fa, fd] = o.front ? o.front.split("/").map(Number) : [3 * o.lines, 2 * o.lines];
+  thrown(Math.min(fa, size(a)) + Math.min(fd, size(d)));
   const dice = (n) => Array.from({ length: n }, die).sort((x, y) => y - x);
-  const A = dice(Math.min(3 * o.lines, size(a)));
-  let D = dice(Math.min(2 * o.lines, size(d)));
+  const A = dice(Math.min(fa, size(a)));
+  let D = dice(Math.min(fd, size(d)));
   if (reroll && o.castle !== "rank") D = D.map((x, i) => (i < A.length && x < A[i] ? die() : x)).sort((x, y) => y - x);
   else if (reroll && D[0] < A[0]) D = dice(D.length);
   let hits = 0, back = 0;
@@ -245,7 +247,7 @@ export function play(options, seed, minds) {
   const base = o.target ?? { 5: 7, 4: 7, 3: 8, 2: 10 }[C] ?? 7;
   const mind = Array.from({ length: P }, (_, i) => minds?.[i] ?? pick(STYLES));
   const shy = Array.from({ length: P }, (_, i) => i < o.novices);
-  const count = { orders: 0, bids: 0, attackWins: 0, fled: 0, rival: 0, raids: 0, humans: 0, covered: 0, walls: 0, battles: 0, throws: 0, taken: 0 };
+  const count = { orders: 0, bids: 0, attackWins: 0, fled: 0, rival: 0, raids: 0, humans: 0, covered: 0, over: 0, walls: 0, battles: 0, throws: 0, taken: 0 };
   let round = 1, first = 0, planned = false;
   const spentRound = Array(6).fill(false); // one crown card a round, even with two Spend orders
   const target = () => (o.sink && round >= o.sink[0] ? o.sink[1] : base);
@@ -719,6 +721,7 @@ export function play(options, seed, minds) {
       count.fled++;
       return true;
     };
+    let over = false;
     while (size(a) && size(d)) {
       if (pass >= 1 && o.escape) {
         const p = chance(might(a), might(d), S.castle[t]);
@@ -731,10 +734,11 @@ export function play(options, seed, minds) {
         if (1 - p < o.retreat && flee(was, d)) { d = [0, 0, 0, 0]; break; }
       }
       if (pass++ >= o.passes && flee(s, a)) { a = [0, 0, 0, 0]; break; }
-      [a, d] = clash(a, d, S.castle[t], o, die, () => count.throws++, cover);
+      [a, d] = clash(a, d, S.castle[t], o, die, (n) => { count.throws++; if (n > 12) over = true; }, cover);
       if (o.cover !== "stay") cover = undefined;
     }
     bury();
+    count.over += over;
     S.foe[t] = null;
     if (size(a)) {
       if (S.owner[Sweden] === s && !(s >= P && s < C)) S.coins[s] += 4;
