@@ -192,7 +192,11 @@ Three players, 300 games a row:
 | and Conquest crown, target 9, dealt second city | 5.4    | 8.2     | 4.9            | 29%                   | 15%             | 1.40          |
 | the same, with mixed armies and a Siege Weapon  | 5.2    | 8.1     | 4.8            | 35%                   | 14%             | 1.30          |
 
-A percentage in the "fights least" column can be off by about 6 points, so the last four rows can't be ranked among themselves. Winning may also cause peace, not only the reverse. The free cities rules probably made this problem a little worse, since guards soak up attacks that would have gone at people.
+A percentage in the "fights least" column can be off by about 6 points, so the last four rows can't be ranked among themselves. `free-cities.typ` now prints the rules in the last row.
+
+**Two players** race to 11 with the same rules, 300 games a row. At 10, 4% of games end by round 3 and games average 5.0 rounds. At 11 none do, and games average 5.7 rounds.
+
+Winning may also cause peace, not only the reverse. The free cities rules probably made this problem a little worse, since guards soak up attacks that would have gone at people.
 
 **What designers say.** [Skeleton Code Machine](https://www.skeletoncodemachine.com/p/three-player-problem) names the problem as "The player who doesn't fight will win" and has no single fix. Its [area control essay](https://www.skeletoncodemachine.com/p/area-control-needs) points to games that force contact: Blood Rage destroys part of the map each round, and Eclipse raises what you need so that growing means taking from others. A shrinking map is untested here.
 
