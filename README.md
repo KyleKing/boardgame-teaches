@@ -79,6 +79,8 @@ The working principles:
 - `teaches/veiled-fate/` has the same kit: `practice.typ` to rehearse the teach,
   `rivals.typ` for solo play, `testkit.typ`, `ideas.toml`, and
   `node scripts/veiled-fate-sim.mjs`
+- `docs/visual-guides.md` covers setup cards, trigger cards, and the iPad table
+  view in `prototypes/table-view.html`
 - `docs/scans-needed.md` lists the photos and pages the sheets still need
 - `docs/chrome-reading-list.md` lists BGG pages that need a real browser
 - `HANDOFF.md` lists open questions and next steps

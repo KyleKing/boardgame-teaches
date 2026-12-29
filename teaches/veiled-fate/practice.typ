@@ -16,10 +16,17 @@ Do the cheapest step that can still find a mistake.
   align: (center, left, center, left),
   [], [*Step*], [*Limit*], [*What it finds*],
   [1], [*The demo,* silently], [5 min], [rules you have wrong],
-  [2], [*Out loud,* recorded], [10 min], [where you stall on the two front pages],
+  [2],
+  [*Out loud,* recorded],
+  [10 min],
+  [where you stall on the two front pages],
+
   [3], [*Two hands, one Age*], [25 min], [questions the sheet can't answer],
   [4], [*Rivals,* two Ages], [45 min], [what is worth doing, and why],
-  [5], [*One listener*], [15 min], [what they didn't hear: ask the eight questions on the back],
+  [5],
+  [*One listener*],
+  [15 min],
+  [what they didn't hear: ask the eight questions on the back],
 )
 
 After step 2, play it back once and mark every glance down and every "um, actually". Change at most three lines, then record again. Stop when a take needs no change.
@@ -32,7 +39,10 @@ After step 2, play it back once and mark every glance down and every "um, actual
   columns: (auto, 1.35fr, 2fr),
   inset: 2.8pt,
   [], [*Do*], [*Say*],
-  [1], [*Pentha* to slot 1, vote Feather], ["I moved a Demi, so I vote. Face down. Does it mean Pentha is mine?"],
+  [1],
+  [*Pentha* to slot 1, vote Feather],
+  ["I moved a Demi, so I vote. Face down. Does it mean Pentha is mine?"],
+
   [2],
   [*Naka* to slot 2, vote Scorpion],
   ["Same turn, second action. The arrow means the highest open slot. Pentha is locked now."],
@@ -60,7 +70,10 @@ After step 2, play it back once and mark every glance down and every "um, actual
 
 Finish with: "Four Demis moved. Whose do you think is mine?" Then deal.
 
-#text(size: 8pt, fill: muted)[Checked by `node scripts/veiled-fate-sim.mjs demo`. The slots are read from a review photo of the card. #gap[slot order on your copy of Council of the Wise]]
+#text(
+  size: 8pt,
+  fill: muted,
+)[Checked by `node scripts/veiled-fate-sim.mjs demo`. The slots are read from a review photo of the card. #gap[slot order on your copy of Council of the Wise]]
 
 #new-sheet[Back · playing several hands alone]
 
@@ -98,11 +111,23 @@ Ask after the teach, before the first turn. Anyone may answer. A miss is a line 
   columns: (1fr, ..range(7).map(_ => auto)),
   align: (left, ..range(7).map(_ => center)),
   inset: 2.8pt,
-  [*Players*], [2], [3], [4], [5], [6], [7], [8],
-  [Turns each], [19], [18], [15], [14], [15], [13], [11],
-  [Turns in all], [38], [54], [60], [70], [90], [91], [88],
+  [*Players*], [2],
+  [3], [4],
+  [5], [6],
+  [7], [8],
+  [Turns each], [19],
+  [18], [15],
+  [14], [15],
+  [13], [11],
+  [Turns in all], [38],
+  [54], [60],
+  [70], [90],
+  [91], [88],
 )
 
 At a minute a turn, four players need an hour after the teach. Two filmed two-player games ran 44 and 86 minutes. To cut it, play only Ages II and III: 10 turns each with four, instead of 15. #ontrial
 
-#text(size: 8pt, fill: muted)[Simulated, 150 games a column. Bots don't talk, and this game is mostly talk.]
+#text(
+  size: 8pt,
+  fill: muted,
+)[Simulated, 150 games a column. Bots don't talk, and this game is mostly talk.]

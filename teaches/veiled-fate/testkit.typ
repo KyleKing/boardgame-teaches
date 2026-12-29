@@ -230,9 +230,15 @@ Teach #write-in(0.8in) #h(4pt) + turns each #write-in(0.6in) #sym.times players 
   #pagebreak()
   #heading(level: 1, title) #tag
   #small[Names beside a region are the Demis standing there. None is on a Quest. The Quests were read from review photos, so if your card differs, trust the card and note it. #sym.arrow.r `docs/scans-needed.md`]
-  #let at = r => data.demis.enumerate().filter(d => b.loc.at(d.at(0)) == r).map(d => (
-    d.at(1)
-  ))
+  #let at = r => (
+    data
+      .demis
+      .enumerate()
+      .filter(d => b.loc.at(d.at(0)) == r)
+      .map(d => (
+        d.at(1)
+      ))
+  )
   #grid(
     columns: (1fr, 1fr, 1fr),
     gutter: 6pt,
@@ -253,7 +259,11 @@ Teach #write-in(0.8in) #h(4pt) + turns each #write-in(0.6in) #sym.times players 
     ..levels
       .dedup()
       .map(l => (
-        b.order.filter(d => b.renown.at(d) == l).map(d => data.demis.at(d)).join(linebreak())
+        b
+          .order
+          .filter(d => b.renown.at(d) == l)
+          .map(d => data.demis.at(d))
+          .join(linebreak())
       )),
   )
 
@@ -275,7 +285,9 @@ Teach #write-in(0.8in) #h(4pt) + turns each #write-in(0.6in) #sym.times players 
 #let run-page(b, age) = [
   #pagebreak()
   #heading(level: 1)[Age #age, #b.players players: what happened]
-  #if b.players == 4 [*Before you start, everyone writes who will win:* #h(8pt) #write-in(2.6in)]
+  #if (
+    b.players == 4
+  ) [*Before you start, everyone writes who will win:* #h(8pt) #write-in(2.6in)]
   #let play = (name, rule) => block(breakable: false, above: 12pt)[
     == #name #h(8pt) #text(weight: "regular", size: 11pt, rule)
     #table(
@@ -302,9 +314,13 @@ Teach #write-in(0.8in) #h(4pt) + turns each #write-in(0.6in) #sym.times players 
 ]
 #let find = n => data.boards.find(b => b.players == n)
 
-#board-page(find(3), [6. Three players, start of Age II], [#metadata("") <board3>])
+#board-page(find(3), [6. Three players, start of Age II], [#metadata(
+  "",
+) <board3>])
 #run-page(find(3), [II])
-#board-page(find(4), [6. Four players, start of Age III], [#metadata("") <board4>])
+#board-page(find(4), [6. Four players, start of Age III], [#metadata(
+  "",
+) <board4>])
 #run-page(find(4), [III])
 
 #pagebreak()
@@ -363,7 +379,9 @@ Every idea so far, from `ideas.toml`. Tick a verdict and write why. The reasons 
     column-gutter: 10pt,
     [
       *#i.name* #small[#i.source] \
-      #text(size: 10pt)[#i.rule \ _Drop it if:_ #i.drop_if \ #small[Evidence: #i.evidence]]
+      #text(
+        size: 10pt,
+      )[#i.rule \ _Drop it if:_ #i.drop_if \ #small[Evidence: #i.evidence]]
     ],
     [
       #text(size: 10pt)[#tick keep #h(9pt) #tick change #h(9pt) #tick drop]

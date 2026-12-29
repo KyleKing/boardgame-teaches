@@ -57,12 +57,12 @@ Common confusions, with where the teach now covers each:
 
 This pass read both rulebooks again, a FAQ that relays the designers, and the cards visible in review photos.
 
-| id  | URL                                                                     | type                                                       | retrieved  | supported                                                                              | trust                   |
-| --- | ----------------------------------------------------------------------- | ---------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------- | ----------------------- |
-| S14 | https://www.rulespal.com/veiled-fate/faq                                | FAQ, 64 answers, some credited to the designers by handle  | 2026-12-28 | forced Rest, Influence on a full Quest, second action after a Quest, Hadria's timing    | designer, second hand   |
-| S15 | https://curiousdesimind.wordpress.com/2022/07/06/veiled-fate-review/    | review, card photos                                        | 2026-12-28 | Quest, City, and Age cards for the simulator                                           | photo of the real cards |
-| S16 | https://www.whatboardgame.com/post/veiled-fate-board-game-review        | review, card photos                                        | 2026-12-28 | three cards, and the "one more Quest than players" advice                              | photo, opinion          |
-| S17 | https://www.gamesradar.com/games/board-games/veiled-fate-review/        | review, card photos                                        | 2026-12-28 | Council of the Wise, used in the demo                                                  | photo of the real cards |
+| id  | URL                                                                  | type                                                      | retrieved  | supported                                                                            | trust                   |
+| --- | -------------------------------------------------------------------- | --------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------ | ----------------------- |
+| S14 | https://www.rulespal.com/veiled-fate/faq                             | FAQ, 64 answers, some credited to the designers by handle | 2026-12-28 | forced Rest, Influence on a full Quest, second action after a Quest, Hadria's timing | designer, second hand   |
+| S15 | https://curiousdesimind.wordpress.com/2022/07/06/veiled-fate-review/ | review, card photos                                       | 2026-12-28 | Quest, City, and Age cards for the simulator                                         | photo of the real cards |
+| S16 | https://www.whatboardgame.com/post/veiled-fate-board-game-review     | review, card photos                                       | 2026-12-28 | three cards, and the "one more Quest than players" advice                            | photo, opinion          |
+| S17 | https://www.gamesradar.com/games/board-games/veiled-fate-review/     | review, card photos                                       | 2026-12-28 | Council of the Wise, used in the demo                                                | photo of the real cards |
 
 What it changed on the teach and the patches:
 
@@ -78,15 +78,15 @@ No official or fan solo mode turned up in search. BGG and YouTube transcripts we
 
 `scripts/veiled-fate-sim.mjs` plays whole games. Compare rows, and don't read a row as a forecast.
 
-| 250 games, four players  | turns each | Quests done | winner's Renown | led after II and won | Demis guessed | leader annihilated |
-| ------------------------ | ---------- | ----------- | --------------- | -------------------- | ------------- | ------------------ |
-| printed                  | 15         | 90%         | 7.1             | 46%                  | 97%           |                    |
-| Tribunal costs           | 15         | 90%         | 7.3             | 45%                  | 97%           |                    |
-| Hadria                   | 15         | 88%         | 5.2             | 33%                  | 73%           | 50%                |
-| Servants                 | 14         | 78%         | 9.2             | 49%                  | 99%           |                    |
-| Hadria and Servants      | 15         | 75%         | 5.6             | 30%                  | 76%           | 59%                |
-| 5 Quests an Age          | 17         | 80%         | 7.8             | 52%                  | 99%           |                    |
-| Ages II and III only     | 10         | 90%         | 5.4             |                      | 93%           |                    |
+| 250 games, four players | turns each | Quests done | winner's Renown | led after II and won | Demis guessed | leader annihilated |
+| ----------------------- | ---------- | ----------- | --------------- | -------------------- | ------------- | ------------------ |
+| printed                 | 15         | 90%         | 7.1             | 46%                  | 97%           |                    |
+| Tribunal costs          | 15         | 90%         | 7.3             | 45%                  | 97%           |                    |
+| Hadria                  | 15         | 88%         | 5.2             | 33%                  | 73%           | 50%                |
+| Servants                | 14         | 78%         | 9.2             | 49%                  | 99%           |                    |
+| Hadria and Servants     | 15         | 75%         | 5.6             | 30%                  | 76%           | 59%                |
+| 5 Quests an Age         | 17         | 80%         | 7.8             | 52%                  | 99%           |                    |
+| Ages II and III only    | 10         | 90%         | 5.4             |                      | 93%           |                    |
 
 - The Hadria row averages four runs of 250, since the first one read high. Hadria left no player alive in 11% of four-player games, and in 23% with two players
 - 12% of Quests tie, and a game has about 10 coin flips

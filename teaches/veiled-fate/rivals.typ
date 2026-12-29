@@ -57,7 +57,12 @@ Leave the flipped cards face up in front of the Rival until the Age ends. They a
   columns: (1fr, auto, auto, auto, auto),
   align: (left, center, center, center, center),
   inset: 3.5pt,
-  [*You win, when each Rival adds*], [*0*], [*2 Easy*], [*4 Normal*], [*6 Hard*],
+  [*You win, when each Rival adds*],
+  [*0*],
+  [*2 Easy*],
+  [*4 Normal*],
+  [*6 Hard*],
+
   [1 Rival], [96%], [87%], [70%], [44%],
   [2 Rivals], [86%], [69%], [44%], [25%],
   [3 Rivals], [87%], [60%], [40%], [18%],

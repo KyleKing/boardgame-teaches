@@ -100,65 +100,37 @@ Swap in altitude track A, B, C, or D. The symbol beside our altitude applies for
 
 Difficulty runs Routine, Exceptional, Elite, Heroic. The number is how many ability cards you get. Traffic, turns, and total trust are printed on the track itself, so check it when you set up.
 
-#section[Flight Log]
-
-#let flights(..rows) = {
+#let data = toml("flights.toml")
+#let flights(box-name) = {
   set text(size: 8.5pt)
+  let rows = data.flights.filter(f => f.at(0) == box-name)
+  let label(m) = data.module.at(m).short
   table(
     columns: (auto, auto, 1fr, auto),
     [*Level*], [*Flight*], [*Modules*], [*Abilities*],
-    ..rows.pos().map(r => r.map(c => [#c])).flatten(),
+    ..rows
+      .enumerate()
+      .map(((i, f)) => (
+        if i == 0 or rows.at(i - 1).at(1) != f.at(1) [#f.at(1)] else [],
+        [#f.at(2)],
+        if f.at(4).len() == 0 [none on the card] else [#(
+          f.at(4).map(label).join(", ")
+        )],
+        [#f.at(5)],
+      ))
+      .flatten(),
   )
 }
 
-#flights(
-  ("Routine", "YUL, LHR, HND", "none", "0"),
-  ("", "OSL", "Kerosene", "0"),
-  ("", "ATL", "Intern", "0"),
-  ("", "PRG", "Kerosene", "2"),
-  ("Exceptional", "LHR", "Intern", "0"),
-  ("", "TGU", "Kerosene", "2"),
-  ("", "GIG", "Wind", "1"),
-  ("", "KEF", "Ice brakes", "1"),
-  ("", "PRG", "Leak", "2"),
-  ("", "KUL", "Kerosene", "1"),
-  ("", "ATL", "Leak", "1"),
-  ("Elite", "PBH", "Kerosene, Real time", "2"),
-  ("", "HND", "Intern", "1"),
-  ("", "GIG", "Wind, Leak", "2"),
-  ("", "OSL", "Leak, Ice brakes", "2"),
-  ("", "TGU", "Kerosene, Wind", "2"),
-  ("Heroic", "KEF", "Wind, Ice brakes", "2"),
-  ("", "KUL", "Kerosene, Real time", "2"),
-  ("", "PBH", "Kerosene, Real time", "2"),
-)
+#section[Flight Log]
+
+#flights("Flight Log")
 
 #pagebreak()
 
 #section[Turbulence]
 
-#flights(
-  ("Routine", "CPT", "Track B, Kerosene", "1"),
-  ("", "SYD", "Alarms", "1"),
-  ("", "PEK", "Track A", "1"),
-  ("Exceptional", "KBP", "none on the card", "2"),
-  ("", "TER", "Own rules, Ice brakes", "2"),
-  ("", "SXM", "Track B, 5000, Intern", "0"),
-  ("", "DUS", "Track A, Leak", "2"),
-  ("", "MAD", "5000, Intern", "1"),
-  ("", "WAW", "Own rules, Alarms, Kerosene", "1"),
-  ("Elite", "SXM", "Track D, 5000, Kerosene, Intern", "0"),
-  ("", "SYD", "Track C, Alarms", "2"),
-  ("", "WAW", "Own rules, Alarms, Kerosene, Wind", "1"),
-  ("", "DUS", "Track C, Leak, Real time", "1"),
-  ("", "NZIR", "Own rules, Wind, Ice brakes", "1"),
-  ("", "PEK", "Track C, Wind", "1"),
-  ("Heroic", "MAD", "5000, Kerosene, Real time", "1"),
-  ("", "TER", "Own rules, Ice brakes", "1"),
-  ("", "KBP", "Alarms", "2"),
-  ("", "CPT", "Track D, Alarms, Wind, Intern", "0"),
-  ("", "NZIR", "Own rules, Kerosene, Wind, Ice brakes, Intern", "0"),
-)
+#flights("Turbulence")
 
 #strategy[
   To meet one new idea at a time in the Flight Log: OSL (fuel), ATL (Intern and traffic), PRG (abilities), GIG (wind), KEF (ice). Then Turbulence: SYD (alarms), PEK (track A), CPT (track B). This order is ours, not the publisher's.

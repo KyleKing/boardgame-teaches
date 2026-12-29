@@ -11,6 +11,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. **Forest Shuffle.** Try the butterfly trim or Draft mode first? Both are in `all-expansions.typ`. Nothing there is tested
 1. **The `°` mark.** It renders as a tiny tick that reads like an apostrophe. Changing it in `template/teach.typ` affects every teach
 1. **Clank! expansions.** Which ones do you own, if any?
+1. **Visual guides.** Trigger cards on the board, or the iPad table view? `docs/visual-guides.md` has both, and how to compare them
 1. **Template ideas from chapter 7.** Which to build: `point`, `pitch`, `paths`, version stamp, debrief card
 1. **Scoring app.** The five decisions at the end of `docs/scoring-app.md`
 
@@ -24,6 +25,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 
 ## New on 2026-12-27
 
+- `docs/visual-guides.md`: Sky Team setup cards, Clank! trigger cards, and an iPad table view, with ideas for an app. All untested
 - `clank`: the Master Thief Edition, with Wandering Monsters, player counts, and a table for people who know the 2016 edition. Written from the full official rulebook, then checked by a second reader
 - `docs/scans-needed.md`: every photo or page a sheet still needs, by priority
 - Looot: your rulings adopted, in their own `°` section. Harmonies was removed, since the game is leaving the collection. Git history has the three spikes and the notes
@@ -45,6 +47,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. Risk: Europe: the first game ran 24 minutes a round. Play `free-cities.typ` next, and write down the time after each round. Then work through `testkit.typ` from step 1. Copy each verdict into `ideas.toml`, add a `[[log]]` entry, and move a rule to a sheet only when its status becomes `trial`
 1. Veiled Fate: run the demo in `practice.typ` with the real cards, then record one take of the teach. Count the Fate cards while the box is open
 1. Teach one of the new sheets, score the 8 Likert items in its `sources.md`, and treat any item below 4 as a fix
+1. Compare the trigger cards and the table view on Clank!, then build only the winner for a second game
 1. Pax Pamir: play once with the goal cards face up, then note whether new players said their choices were their own
 1. Read the Risk pages in `docs/chrome-reading-list.md` with Claude in Chrome, starting with Empires and House rules 2018
 1. Paste or screenshot BGG threads, since BGG blocks automated reading. The most useful first:
