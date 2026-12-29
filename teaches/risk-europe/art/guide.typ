@@ -292,7 +292,7 @@
   - A castle can go in any territory you control, one per territory
   - Nothing you buy can go into a dispute
   - You can only buy one crown card a round. There are 8, and yours stay in front of you
-  - Units can stand anywhere in their territory. If they don't fit, leave one there with a die for how many more are beside the board
+  - Units can stand anywhere in their territory. If they don't fit, leave one there, stand the rest beside the board, and run a string between them
 
   #next[= Can I move there? <moves>]
   #moves-map()
@@ -349,7 +349,7 @@
   ]
 
   #next[= Fight a battle <battle>]
-  #battle-loop(double: free)
+  #battle-loop(free: free)
 
   #if free [
     #next[= Archers next door <archers>]
@@ -360,7 +360,7 @@
 
     == Who can roll
     - Up to 1 archer next door for each of your units in the battle. Count again each time you reach rank 2
-    - They roll like any other archer, 2 dice each and 5 or more to hit
+    - They roll like any other archer, 1 die each and 5 or more to hit
     - Each archer helps in one battle a round, and can't help if their own territory has a battle in it
     - At least 1 unit in their territory stays out of it
 
@@ -421,7 +421,7 @@
 
   #if free [
     == What we changed
-    The free cities, permanent crowns, dealt cities, mixed starting armies, archers next door, and double dice are house rules nobody has tried yet. So are rerolling any dice with a castle, taking cards back after round 3, racing to 9 or 11, and stopping after round 6. The rest is official.
+    The free cities, permanent crowns, dealt cities, mixed starting armies, archers next door, and rolling 4 dice against 3 are house rules nobody has tried yet. So are taking cards back after round 3, racing to 9 or 11, and stopping after round 6. The rest is official.
   ]
 
   #v(1fr)

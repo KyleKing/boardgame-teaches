@@ -222,7 +222,7 @@ In 200 simulated three-player games a rule, none of the new rules changed length
 
 ## Fewer dice
 
-[Walmart's listing](https://www.walmart.com/ip/Winning-Moves-Games-Risk-Europe/770189291) says the box has 12 red dice. The rulebook we have doesn't give a number. Attacker's chance and rolls a battle, 6,000 battles each:
+[Walmart's listing](https://www.walmart.com/ip/Winning-Moves-Games-Risk-Europe/770189291) says the box has 12 red dice, and Kyle confirmed 12. Attacker's chance and rolls a battle, 6,000 battles each:
 
 | Attack                   | Official, 3 against 2 | Double dice, 6 against 4 | 4 against 3 |
 | ------------------------ | --------------------- | ------------------------ | ----------- |
@@ -235,6 +235,8 @@ In 200 simulated three-player games a rule, none of the new rules changed length
 With 4 against 3, 3 archers next door help 6 footmen hold off 12 footmen 49% of the time, up from 11%. Rolling 6 against 4 without doubling the other ranks makes cavalry worth no more than footmen, so that's out.
 
 In 200 simulated three-player games, a battle takes 3.4 rolls with 4 against 3, 3.6 officially, and 2.4 with double dice. Most simulated battles are small, so the savings only show in big ones.
+
+`free-cities.typ` uses 4 against 3, with the official dice in every other rank and the official castle reroll. The tables above this section used double dice.
 
 ## Tonight's guide
 
