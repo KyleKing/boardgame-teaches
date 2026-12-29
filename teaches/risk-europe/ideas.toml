@@ -45,6 +45,80 @@ evidence = "A Normal Regent wins 77%, 56%, and 24% for 1, 2, and 3 players. Fair
 source = "ours, after Kasteloko's solo rules"
 
 [[ideas]]
+id = "free-cities"
+name = "Free cities"
+status = "trial"
+rule = "No mercenaries and no bidding. A spare army guards every city nobody owns, up to 4 units, and one order card a round tells it to restock or raid the leader. See free-cities.typ."
+why = "The first game's mercenaries felt like the weak part, and two players need opposition too."
+drop_if = "Running the guards takes longer than bidding did, or nobody changes a plan because of a raid."
+evidence = "Three players fight 6.8 battles against 5.0 with mercenaries, and two fight 5.0 against 3.1. Slightly fewer cities change hands between players."
+source = "Kyle, with the Empires rules on BGG as a precedent"
+sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2"
+
+[[ideas]]
+id = "double-dice"
+name = "Double dice"
+status = "trial"
+rule = "In battle, Siege Weapons roll 4 dice, archers and cavalry roll 2, and the General Attack is up to 6 dice against 4."
+why = "Long battles are many small rolls."
+drop_if = "Battles feel decided by one roll."
+evidence = "10 footmen against 10 takes 4.3 rolls, down from 8.2, at the same 57%. Bigger mixed armies stay close to the official odds, but 5 footmen against 3 footmen and 1 cavalry drop from 32% to 13%."
+source = "Kyle"
+sim = "lines=2 volley=2"
+
+[[ideas]]
+id = "castle-choice"
+name = "Castles reroll any dice"
+status = "trial"
+rule = "With a castle, the defender picks which dice to reroll in one rank each pass."
+why = "Double dice halve the passes, which halves the castle rerolls."
+drop_if = "Nobody attacks a castle all game."
+evidence = "8 footmen and a Siege Weapon against 12 footmen in a castle: 78% officially, 87% with double dice alone, 72% with this too."
+source = "Kyle"
+sim = "castle=miss lines=2 volley=2"
+
+[[ideas]]
+id = "six-rounds"
+name = "Six rounds, two hands"
+status = "trial"
+rule = "Take all eight cards back after round 3. If nobody has won after round 6, most crowns wins."
+why = "The first game took 24 minutes a round, so eight rounds is over three hours."
+drop_if = "The game often stops just as it gets close."
+evidence = "About a quarter of simulated games end level on crowns, so the tie-break matters."
+source = "Kyle and ours"
+sim = "coronation=0 cap=6 spare=2 mercenaries=bid"
+
+[[ideas]]
+id = "general-only"
+name = "Double only the General Attack"
+status = "retired"
+rule = "The General Attack is up to 6 dice against 4, and other ranks stay the same."
+why = "Faster battles with less to change."
+evidence = "Footmen become as good as anything. 6 footmen and 3 archers against 10 footmen falls from 90% to 74%, level with 12 footmen."
+source = "ours"
+sim = "lines=2"
+
+[[ideas]]
+id = "better-archers"
+name = "Archers hit on 4"
+status = "retired"
+rule = "Archers hit on 4 or more."
+why = "They felt weak at the table."
+evidence = "They become the best buy. Against 6 footmen and 2 cavalry, 6 footmen and 3 archers win 71%, up from 51%, and 2 cavalry for the same coins win 50%."
+source = "Kyle"
+sim = "archer=4"
+
+[[ideas]]
+id = "castle-every-rank"
+name = "Castles reroll in every rank"
+status = "retired"
+rule = "With a castle, the defender rerolls every miss in every rank."
+why = "To make castles matter more."
+evidence = "4 footmen, 2 cavalry, and a Siege Weapon against 6 footmen, 3 archers, and 2 cavalry falls from 10% to 2%. Simulated players already leave castles alone."
+source = "Kyle"
+sim = "castle=every"
+
+[[ideas]]
 id = "withdraw"
 name = "Withdraw"
 status = "idea"
@@ -90,7 +164,7 @@ source = "Inis"
 [[ideas]]
 id = "early-reset"
 name = "Early reset"
-status = "idea"
+status = "trial"
 rule = "Take all eight cards back after three rounds, so two are never played."
 why = "Nobody is forced to play their two worst cards, and money cards come back sooner."
 drop_if = "Everyone leaves the same two cards behind, or misses working out what rivals have left."
@@ -258,6 +332,14 @@ evidence = "Not tested. Without dice it stops being Risk."
 source = "Kemet, from memory"
 
 # One entry per session, newest last. No names.
+[[log]]
+date = 2026-12-29                                                                                                                                                                                                                  # when it was reported
+step = "full"
+players = 3
+ideas = ["race-with-stop"]
+minutes = []                                                                                                                                                                                                                       # five rounds in about 120, not timed one by one
+note = "Tense and close, but short on strategy or pace. Time went to checking rules and to battles with many passes. Archers felt weak, armies didn't fit the smaller territories, and the mercenaries might be better as guards."
+
 # [[log]]
 # date = 2027-01-01
 # step = "bench" # bench | midgame | endgame | half | full

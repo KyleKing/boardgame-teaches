@@ -161,7 +161,8 @@
 
 // ---------- battle loop ----------
 
-#let battle-loop() = panel({
+#let battle-loop(double: false) = panel({
+  let many = if double { 2 } else { 1 }
   let x0 = 34pt
   let bw = W - x0 - 1pt
   let (roll, hit) = (x0 + 152pt, x0 + 208pt)
@@ -171,7 +172,11 @@
     mid(x0, y + 22.5pt, badge(n, size: 28pt))
     at(x0 + 19pt, y + 2.5pt, figure-of(kind, size: 40pt))
     at(x0 + 67pt, y + 17pt, b(size: 15pt, name))
-    mid(roll + 18pt, y + 14.5pt, blanks(count, size: 20pt))
+    mid(roll + 18pt, y + 14.5pt, blanks(count, size: if count > 2 {
+      14pt
+    } else {
+      20pt
+    }))
     mid(roll + 18pt, y + 34.5pt, if count == 1 {
       t[1 die each]
     } else {
@@ -215,11 +220,11 @@
   mid(roll + 18pt, 68pt, dim[Roll])
   mid(hit + 64pt, 68pt, dim[Each hit removes one unit])
 
-  station(77pt, 1, "siege", [Siege], 2, 3)
+  station(77pt, 1, "siege", [Siege], 2 * many, 3)
   down(122pt)
-  station(138pt, 2, "archer", [Archers], 1, 5)
+  station(138pt, 2, "archer", [Archers], many, 5)
   down(183pt)
-  station(199pt, 3, "cavalry", [Cavalry], 1, 3)
+  station(199pt, 3, "cavalry", [Cavalry], many, 3)
   down(244pt)
 
   // rank 4
@@ -235,8 +240,16 @@
       at(x + 84pt, y + 24.5pt + i * 14.5pt, blanks(n, size: 14.4pt))
     }
   }
-  caps(x0 + 19pt, "atk", ([3+ units], 3), ([2 units], 2), ([1 unit], 1))
-  caps(x0 + 189pt, "def", ([2+ units], 2), ([1 unit], 1))
+  if double {
+    for (x, side, n) in ((19pt, "atk", 6), (189pt, "def", 4)) {
+      at(x0 + x, y + 29pt, footman(side: side, size: 32pt))
+      at(x0 + x + 39pt, y + 30pt, t[1 die a unit, up to #n])
+      at(x0 + x + 39pt, y + 45pt, blanks(n, size: 14.4pt))
+    }
+  } else {
+    caps(x0 + 19pt, "atk", ([3+ units], 3), ([2 units], 2), ([1 unit], 1))
+    caps(x0 + 189pt, "def", ([2+ units], 2), ([1 unit], 1))
+  }
   let pair(dy, label, a, d, result) = {
     at(x0 + 19pt, y + dy + 5pt, t(label))
     at(x0 + 77pt, y + dy, footman(size: 22pt))
@@ -282,7 +295,7 @@
     32pt,
     444pt,
     184pt,
-  )[With a castle, the defender can reroll all their dice in one rank, once each time through ranks 1 to 4.]
+  )[With a castle, the defender can reroll #if double [any] else [all] of their dice in one rank, once each time through ranks 1 to 4.]
   mid(231pt, 457pt, figure-of("crown", size: 22pt, tone: faint))
   mid(231pt, 457pt, nope(size: 24pt))
   wide(
