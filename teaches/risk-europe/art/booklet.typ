@@ -26,25 +26,29 @@
 #let small = 10pt
 #let icon = 24pt
 
-// Gaps come from insets, not gutters, so the hairlines run unbroken. The first
-// row has no space above, so every page starts at the same height.
-#let ruled = (x, y) => if y > 0 { (top: hairline) }
-#let cell-inset(v) = (x, y) => (top: if y > 0 { v } else { 0pt }, bottom: v)
+// Every table hangs from a line: the page title's, a section's, or its own
+// hairline when it is open. Gaps come from insets, not gutters, so the lines run
+// unbroken, and the space above a line allows for letters that hang below.
+#let (over, under) = (9pt, 7.5pt)
+#let ruled(open: false) = (x, y) => if y > 0 or open { (top: hairline) }
+#let cell-inset(open: false, icons: false) = (x, y) => (
+  top: if y > 0 or open { if icons { 6.5pt } else { under } } else { 0pt },
+  bottom: if icons { 6.5pt } else { over },
+)
 
 // Rows of a label and its rule, split by hairlines.
-#let rows(..items) = grid(
+#let rows(open: false, ..items) = grid(
   columns: (label-w + gap, 1fr),
-  inset: cell-inset(7.5pt),
-  stroke: ruled,
+  inset: cell-inset(open: open),
+  stroke: ruled(open: open),
   ..items.pos().map(((label, body)) => (strong(label), body)).flatten(),
 )
-#let lead(body) = block(above: 0pt, below: 15pt, body)
-#let part(body) = block(above: 19pt, below: 11pt, text(
-  size: 13.5pt,
-  strong(
-    body,
-  ),
-))
+#let lead(below: 13pt, body) = block(above: 0pt, below: below, body)
+// A section title with its own line.
+#let part(body) = block(above: 18pt, below: under + 1pt, sticky: true, {
+  block(below: 6pt, text(size: 13.5pt, strong(body)))
+  line(length: 100%, stroke: 0.9pt + ink)
+})
 #let see(n) = link(label("p" + str(n)))[page #n]
 
 // The pages are fixed boxes, so stop the build when one overflows.
@@ -161,27 +165,21 @@
   ..cells.pos().map(((_, body)) => text(size: small, body)),
 ))
 
-// Who rolls, how many dice, and which faces hit.
-#let ranks(..items) = {
-  let numbered = items.pos().first().at(0) != none
-  grid(
-    columns: if numbered { (22pt,) } + (40pt, 1fr, auto),
-    align: horizon,
-    inset: cell-inset(6pt),
-    stroke: ruled,
-    ..items
-      .pos()
-      .map(((n, kind, name, note, need)) => {
-        if n != none { (text(size: 15pt, strong(n)),) }
-        (
-          unit(kind, size: 30pt),
-          [*#name* \ #note],
-          hit-faces(need, size: 18pt, gap: 2pt),
-        )
-      })
-      .flatten(),
-  )
-}
+// Who fires, how many dice, and which faces hit.
+#let shots(..items) = grid(
+  columns: (40pt, 1fr, auto),
+  align: horizon,
+  inset: cell-inset(open: true, icons: true),
+  stroke: ruled(open: true),
+  ..items
+    .pos()
+    .map(((kind, name, note, need)) => (
+      unit(kind, size: 30pt),
+      [*#name* \ #note],
+      hit-faces(need, size: 18pt, gap: 2pt),
+    ))
+    .flatten(),
+)
 
 // ---------- 1: the round ----------
 
@@ -281,7 +279,7 @@
   #rows(
     (
       [Each player],
-      [An army with its war banner, reminder card, and 8 order cards, plus 5 coins and a castle],
+      [An army with its war banner and 8 order cards, a reference card, 5 coins, and a castle],
     ),
     (
       [Guards],
@@ -309,8 +307,8 @@
   #grid(
     columns: (label-w + gap, 1fr),
     align: horizon,
-    inset: (y: 5.5pt),
-    stroke: ruled,
+    inset: cell-inset(icons: true),
+    stroke: ruled(),
     [*You picked*],
     run(
       ("crown", 1),
@@ -368,7 +366,7 @@
 
 // One kind of order card, drawn as many times as you have it.
 #let order-card(count, first, second, bonus) = {
-  let (w, tall, off) = (58pt, 74pt, 5pt)
+  let (w, tall, off) = (58pt, 82pt, 5pt)
   box(width: w + off, height: tall + off, {
     for i in range(count).rev() {
       at(i * off, off - i * off, rect(
@@ -380,21 +378,29 @@
       ))
     }
     at(0pt, off, box(width: w, height: tall, {
-      set text(size: 9.6pt)
-      set par(leading: 0.35em)
+      set text(size: 9.6pt, top-edge: "cap-height", bottom-edge: "baseline")
+      set par(leading: 0.4em)
+      let band = 25pt
       if bonus != none {
-        place(std.top, box(
-          width: 100%,
-          height: 27pt,
-          stroke: (bottom: 0.8pt + ink),
-          align(center + horizon, strong(bonus)),
+        place(std.top, rect(
+          width: w,
+          height: band,
+          radius: (top: 4pt),
+          fill: ink,
+          align(center + horizon, text(fill: white, strong(bonus))),
         ))
       }
-      let y = if bonus != none { 27pt } else { 0pt }
-      place(std.top, dy: y, box(width: 100%, height: tall - y, align(
-        center + horizon,
-        [#first \ #text(fill: muted)[or] \ #second],
+      // The two orders sit either side of a line broken by "or".
+      let y0 = if bonus != none { band } else { 0pt }
+      let split = (y0 + tall) / 2
+      place(dx: 6pt, dy: split, line(length: w - 12pt, stroke: 0.7pt + ink))
+      mid(w / 2, split, box(fill: white, inset: (x: 3pt, y: 1pt), text(
+        size: 8.5pt,
+        [or],
       )))
+      let off-center = (tall - y0) / 4
+      mid(w / 2, split - off-center, first)
+      mid(w / 2, split + off-center, second)
     }))
   })
 }
@@ -428,9 +434,9 @@
       [Pick a territory of yours and an enemy one that shares a land border. Fire all your Siege Weapons there, or all your archers. The enemy removes a unit for each hit and doesn't fire back],
     ),
   )
-  #ranks(
-    (none, "siege", [Siege Weapon], [2 dice each], 3),
-    (none, "archer", [Archer], [1 die each], 5),
+  #shots(
+    ("siege", [Siege Weapon], [2 dice each], 3),
+    ("archer", [Archer], [1 die each], 5),
   )
   #v(2pt)
   You can't fire from a disputed territory or into one. Units that fire can still fight this round.
@@ -447,7 +453,7 @@
   #rows(
     (
       [Expand],
-      [Move into one neighboring territory that's empty or an enemy's, and leave at least 1 unit behind. Split Expand can do both],
+      [Move units from one territory into one next to it that's empty or an enemy's, and leave at least 1 behind. Split Expand can go into two],
     ),
   )
   #strip(
@@ -462,7 +468,7 @@
   #rows(
     (
       [Manoeuvre],
-      [Move up to 2 steps through your own land. You can join a dispute of yours, but you stop there. Leave 1 unit in a city or castle],
+      [Move units from one territory up to 2 steps through your own land. They can join your dispute, but stop there. Leave 1 in a city or castle],
     ),
   )
   #strip(
@@ -522,18 +528,6 @@
 
 // ---------- 6 and 7: battles ----------
 
-// The loop back to rank 1.
-#let arrow-back = box(width: 16pt, height: 14pt, {
-  arrow(
-    (14pt, 1pt),
-    (14pt, 9pt),
-    (1pt, 9pt),
-    w: 1.8pt,
-    head: 8pt,
-    sharp: true,
-  )
-})
-
 // Sorted dice in columns, so each pair sits one above the other.
 #let general-attack = {
   let (a, d) = ((6, 4, 3, 2, 1), (5, 4, 1))
@@ -545,65 +539,134 @@
   } else {
     "plain"
   })
-  let note(body) = text(size: small, body)
   grid(
-    columns: (label-w - icon, icon) + (21pt,) * 5 + (1fr,),
-    column-gutter: (0pt, gap) + (5pt,) * 4 + (10pt,),
+    columns: (icon,) + (21pt,) * 5 + (1fr,),
+    column-gutter: (10pt,) + (5pt,) * 4 + (12pt,),
     row-gutter: 5pt,
-    align: (left + horizon, right + horizon)
-      + (center + horizon,) * 5
-      + (left + horizon,),
-    [Attacker],
+    align: (x, y) => if x == 6 { left + horizon } else { center + horizon },
     unit("footman", size: icon),
     ..a.enumerate().map(((i, v)) => face(v, i, true)),
-    note[2 hits],
-
-    [Defender],
+    text(size: small)[*Attacker* \ up to 5 dice],
     unit("footman", side: "def", size: icon),
     ..d.enumerate().map(((i, v)) => face(v, i, false)),
     [], [],
-    note[1 hit, on the tie],
+    text(size: small)[*Defender* \ up to 3 dice],
   )
+}
+
+// The ranks as a flow chart, with the loop back to rank 1 down the left side.
+#let battle-flow = {
+  let (x0, rail) = (32pt, 5pt)
+  let bw = body-w - x0
+  let (tall, step, last) = (38pt, 16pt, 119pt)
+  let y(n) = (n - 1) * (tall + step)
+  let box-at(n, h, weight, body) = {
+    at(x0, y(n), rect(width: bw, height: h, radius: 5pt, stroke: weight + ink))
+    mid(x0, y(n) + tall / 2, circle(
+      radius: 11pt,
+      fill: ink,
+      align(center + horizon, text(
+        size: 14pt,
+        fill: white,
+        top-edge: "cap-height",
+        bottom-edge: "baseline",
+        strong(str(n)),
+      )),
+    ))
+    at(x0 + 20pt, y(n), box(width: bw - 30pt, height: h, body))
+  }
+  let station(n, kind, name, note, need) = box-at(n, tall, 0.9pt, align(
+    horizon,
+    grid(
+      columns: (40pt, 1fr, auto),
+      align: horizon,
+      unit(kind, size: 29pt),
+      [*#name* \ #text(size: small, note)],
+      hit-faces(need, size: 18pt, gap: 2pt),
+    ),
+  ))
+  let down(from) = {
+    arrow(
+      (x0 + 34.5pt, from),
+      (x0 + 34.5pt, from + step - 0.5pt),
+      w: 1.8pt,
+      head: 7pt,
+    )
+    at(x0 + 60pt, from + step / 2 - 3.5pt, text(
+      size: small,
+      top-edge: "cap-height",
+      bottom-edge: "baseline",
+    )[remove losses])
+  }
+  let ask = y(4) + last + step
+  let (pill-w, pill-h) = (148pt, 23pt)
+  let mid-y = ask + pill-h / 2
+  box(width: body-w, height: ask + pill-h, {
+    station(1, "siege", [Siege Weapons], [2 dice each], 3)
+    station(
+      2,
+      "archer",
+      [Archers],
+      [1 die each, plus #link(<p7>)[supporters]],
+      5,
+    )
+    station(3, "cavalry", [Cavalry], [1 die each], 3)
+    for n in (1, 2, 3) { down(y(n) + tall) }
+    box-at(4, last, 1.6pt, {
+      set text(top-edge: "cap-height", bottom-edge: "baseline")
+      v(10pt)
+      [*General Attack* #h(6pt) #text(size: small)[every unit left rolls 1 die]]
+      block(above: 9pt, below: 9pt, general-attack)
+      text(
+        size: small,
+      )[Pair the dice off from the highest down. The higher die hits, and the defender wins ties.]
+    })
+    down(y(4) + last)
+    // The question, the way back up, and the way out.
+    at(x0, ask, rect(
+      width: pill-w,
+      height: pill-h,
+      radius: pill-h / 2,
+      fill: ink,
+    ))
+    mid(x0 + pill-w / 2, mid-y, text(fill: white)[*Both sides still there?*])
+    arrow(
+      (x0, mid-y),
+      (rail, mid-y),
+      (rail, tall / 2),
+      (x0 - 12pt, tall / 2),
+      w: 2.2pt,
+      head: 8pt,
+      sharp: true,
+    )
+    mid((x0 + rail) / 2 + 2pt, mid-y - 8pt, text(size: small)[*yes*])
+    let out = x0 + pill-w
+    arrow((out, mid-y), (out + 27pt, mid-y), w: 2.2pt, head: 8pt)
+    mid(out + 11pt, mid-y - 8pt, text(size: small)[*no*])
+    at(out + 33pt, ask, box(width: body-w - out - 33pt, height: pill-h, align(
+      horizon,
+      text(size: small)[The winner gets the land, city, and castle],
+    )))
+  })
 }
 
 #let battle = sheet(6, [Battles])[
   #lead[Both sides roll a rank at the same time. Then each side chooses which units to lose, one for every hit. Red dice are hits.]
-  #ranks(
-    ([1], "siege", [Siege Weapons], [2 dice each], 3),
-    ([2], "archer", [Archers], [1 die each, plus #link(<p7>)[supporters]], 5),
-    ([3], "cavalry", [Cavalry], [1 die each], 3),
-  )
-  #block(above: 7pt, below: 8pt, line(length: 100%, stroke: hairline))
-  #grid(
-    columns: (22pt, 1fr),
-    text(size: 15pt, strong[4]),
-    [*General Attack.* Every unit left rolls 1 die, up to 5 dice for the attacker and 3 for the defender. Pair them off from the highest down. The higher die hits, and the defender wins ties.],
-  )
-  #v(1pt)
-  #general-attack
-  #v(1pt)
-  #block(above: 7pt, below: 8pt, line(length: 100%, stroke: hairline))
-  #grid(
-    columns: (22pt, 1fr),
-    align: horizon,
-    arrow-back,
-
-    [*If both sides still have units, start again at rank 1*],
-  )
-  #v(9pt)
+  #battle-flow
+  #v(7pt)
   #rows(
-    ([Winner], [Gets the territory, with its city and castle]),
-    (
-      [Nobody left],
-      [The territory is empty, and any crown goes back to the supply],
-    ),
+    open: true,
     (
       [Castle],
       [The defender can reroll all their dice in one rank, once each time through the ranks],
     ),
     (
+      [Nobody left],
+      [Any crown goes back to the supply],
+    ),
+    (
       [Out of dice],
-      [Roll in batches, and remove units once both sides finish the rank],
+      [Roll in batches, and remove losses once both sides finish the rank],
     ),
   )
 ]
@@ -682,6 +745,15 @@
   mid(w / 200 * body-w, 15pt, strong(body))
 })
 
+// What a Spend order buys: picture, price, name.
+#let goods = (
+  (unit("footman", size: 30pt), 1, [Footman]),
+  (unit("archer", size: 30pt), 2, [Archer]),
+  (unit("cavalry", size: 30pt), 3, [Cavalry]),
+  (unit("siege", size: 30pt), 10, [Siege]),
+  (castle(size: 28pt), 12, [Castle]),
+  (crown(size: 30pt), 10, [Crown card]),
+)
 #let coins = sheet(8, [Tax and Spend])[
   #rows(
     (
@@ -709,23 +781,17 @@
   #v(9pt)
   #rows(([Spend], [Buy as much as you can afford]))
   #v(3pt)
-  #let price(what, n, name) = (what, coin(n), text(size: small, name))
-  #let goods = (
-    price(unit("footman", size: 30pt), 1, [Footman]),
-    price(unit("archer", size: 30pt), 2, [Archer]),
-    price(unit("cavalry", size: 30pt), 3, [Cavalry]),
-    price(unit("siege", size: 30pt), 10, [Siege]),
-    price(castle(size: 28pt), 12, [Castle]),
-    price(crown(size: 30pt), 10, [Crown card]),
-  )
   #grid(
     columns: (1fr,) * 6,
     row-gutter: 5pt,
     align: center + horizon,
-    ..range(3).map(i => goods.map(g => g.at(i))).flatten(),
+    ..goods.map(g => g.at(0)).flatten(),
+    ..goods.map(g => coin(g.at(1))),
+    ..goods.map(g => text(size: small, g.at(2))),
   )
   #v(10pt)
   #rows(
+    open: true,
     ([Units], [Go in your cities, or in territories with your castle]),
     ([Castles], [Go in any territory of yours without one]),
     ([Crown cards], [One a round, and nobody can take it from you]),
@@ -734,13 +800,13 @@
 ]
 
 #let bonuses = sheet(9, [City bonuses])[
-  #lead[A bonus starts on the turn after you take the city.]
+  #lead(below: 18pt)[A bonus starts on the turn after you take the city.]
   #let row(city, when, get) = (strong(city), when, get)
   #grid(
     columns: (label-w + gap, 1fr, 4 * icon + 6pt),
     align: left + horizon,
-    inset: cell-inset(8pt),
-    stroke: ruled,
+    inset: cell-inset(),
+    stroke: ruled(),
     text(size: small, fill: muted)[City],
     text(size: small, fill: muted)[When you],
     text(size: small, fill: muted)[You get],
@@ -776,8 +842,8 @@
       center + horizon,
       right + horizon,
     ),
-    inset: cell-inset(6.5pt),
-    stroke: ruled,
+    inset: cell-inset(),
+    stroke: ruled(),
     [],
     text(size: small, fill: muted)[City's crown],
     text(size: small, fill: muted)[Permanent],
@@ -788,8 +854,8 @@
     [Take a city from a player], crown(size: icon), crown(size: icon), [none],
     [Buy a crown card], [], crown(size: icon), [pay 10],
   )
-  #v(6pt)
   #rows(
+    open: true,
     (
       [City's crown],
       [Goes to the player who takes the city, or to the supply if guards do. Rome has 2],
@@ -824,6 +890,7 @@
 #let cities = sheet(11, [Free cities])[
   #lead[Nobody owns a free city. Its guards follow the card you turned over at the start of the round.]
   #rows(
+    open: true,
     ([Tax or Spend], [Add 2 footmen to each free city, up to 4 units]),
     ([Fortify], [Add 1 cavalry to each one with under 4 units]),
     (
@@ -851,6 +918,7 @@
     (31, [3 and 3 is a tie]),
   )
   #rows(
+    open: true,
     ([Leader], [Whoever has the most crowns, then most coins]),
     (
       [Guards],
@@ -871,17 +939,18 @@
 // ---------- 12: what changed ----------
 
 #let back = sheet(12, [What we changed])[
-  #lead[For anyone who has played the official game. Everything else is the same, and nobody has tried these together yet.]
+  #lead(
+    below: 18pt,
+  )[For anyone who has played the official game. Everything else is the same, and nobody has tried these together yet.]
   #let row(what, was, now) = (strong(what), was, now)
   #grid(
     columns: (label-w + gap, 1fr, 1fr),
     column-gutter: 0pt,
     inset: (x, y) => (
-      top: if y > 0 { 7.5pt } else { 0pt },
-      bottom: 7.5pt,
+      ..cell-inset()(x, y),
       right: if x == 1 { 8pt } else { 0pt },
     ),
-    stroke: ruled,
+    stroke: ruled(),
     [],
     text(size: small, fill: muted)[Official, 3 players],
     text(size: small, fill: muted)[Ours],
@@ -917,6 +986,8 @@
   )
   #part[Crowded territories]
   If an army doesn't fit, leave 1 unit on the map and put the rest next to the board, with a cord between them.
+  #part[Reference cards]
+  Leave the reminder cards in the box and use ours. They're on their own sheet, with the round, costs, and battle ranks.
   #v(1fr)
   #text(
     size: 8pt,
