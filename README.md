@@ -76,6 +76,7 @@ The working principles:
 - `teaches/risk-europe/ideas.toml` tracks every house rule considered, kept or not.
   `testkit.typ` prints it as a verdict page, and each `sim` line reruns its numbers
   with `node scripts/risk-europe-sim.mjs try 3 300 <sim>`
+- `teaches/set-a-watch/ideas.toml` does the same for Set a Watch, with `growth.typ`, `testkit.typ`, and `scripts/set-a-watch-sim.mjs`
 - `docs/scans-needed.md` lists the photos and pages the sheets still need
 - `HANDOFF.md` lists open questions and next steps
 - Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run build` also copies them to `Downloads/Boardgame-Teaches` in iCloud Drive, when present, for Preview on the iPad
@@ -110,7 +111,7 @@ mise run spell            # typos
 | Moon Colony Bloodbath | draft, gaps marked on the sheet                                  |
 | Pax Pamir 2e          | corrected against the rulebook, with optional goal cards         |
 | Risk: Europe          | `tonight.typ` played once, `free-cities.typ` up next             |
-| Set a Watch           | ready for a table test                                           |
+| Set a Watch           | ready for a table test, with an unplayed growth variant          |
 | Sky Team              | new, with every module and Turbulence                            |
 | Take Time             | draft, Mirage rules unread                                       |
 | Unstoppable           | new, Harbinger only                                              |

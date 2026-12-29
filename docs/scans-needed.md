@@ -15,7 +15,7 @@ That folder is not tracked, so scans stay off GitHub and never reach a cloud ses
 - [ ] **Unstoppable, Duomo's Menace mat**, front and back. Adds the third boss
 - [ ] **Unstoppable, Harbinger mat, back only.** Threat deck size and setup
 - [ ] **Long Shot, one player board.** The odds column, by horse and finish position
-- [ ] **Set a Watch, Camp board.** Which spaces carry a coin
+- [ ] **Set a Watch, all Location cards**, laid out in one photo. Creature counts and firewood, for the two-roads house rule and the simulator
 - [ ] **Set a Watch, all Item cards**, laid out in one photo. Costs
 - [ ] **Veiled Fate, the God Power cards**, base and any expansion copies side by side. Costs, which changed between printings
 - [ ] **Moon Colony Bloodbath, bottom of the box.** Publisher and player count
@@ -42,8 +42,6 @@ That folder is not tracked, so scans stay off GitHub and never reach a cloud ses
 
 ## Only if you own it
 
-- [ ] **Set a Watch (first edition)**, the page with the lose conditions
-- [ ] **Set a Watch: Outriders, Forsaken Isles, and Doomed Run**, each rulebook
 - [ ] **7 Wonders Duel, your printed solo rules**, if you use the fan solo mode
 - [ ] **7 Wonders Duel, the Agora and Pantheon rulebooks**, only where a patch disagrees with your copy
 
@@ -55,7 +53,7 @@ That folder is not tracked, so scans stay off GitHub and never reach a cloud ses
 ## Questions for you, no scan
 
 - Which Clank! expansions do you own, if any?
-- Which Bullet, Veiled Fate, and Set a Watch boxes do you own? The answer may remove half of this list
+- Which Bullet and Veiled Fate boxes do you own? The answer may remove half of this list
 
 ## Not needed
 

@@ -1,0 +1,222 @@
+# Every house rule considered for Set a Watch, kept or not. growth.typ and testkit.typ print this file.
+# status: idea (not tried at a table) | trial (printed on growth.typ, marked °?) | adopted | retired
+# A retired idea keeps its reason, so nobody tests it twice. Change the status when the table disagrees.
+# sim: arguments for `node scripts/set-a-watch-sim.mjs try 1200 <sim>`, compared with the printed game.
+# The model is coarse. A win rate means something only beside another one. Limits are in sources.md.
+
+[[ideas]]
+id = "short-night"
+name = "Short night"
+status = "trial"
+rule = "Four Locations, then the Final Location. Each Adventurer camps exactly once. Build the Creature deck from 18 random Creatures and 2 Acolytes, then add 2 Summons. Start with 2 Unhallowed in the Horde."
+why = "Nine rounds feels three or four too long, for one reviewer as well as for us."
+drop_if = "Four camp visits leave no time to use what you gained."
+evidence = "The publisher's own short mode in Forsaken Isles, without its Kraken. BGG players who tried five rounds liked the length, but one found 15 Creatures too few. Simulated wins: 56%, against 47% for nine rounds."
+source = "Forsaken Isles rulebook p. 23, official there, a house rule with this box"
+sim = "short horde=2"
+
+[[ideas]]
+id = "open-hand"
+name = "Pick your three"
+status = "trial"
+rule = "Look at all five of your Ability cards and choose the three on your board. One of them starts exhausted, as usual."
+why = "Equip mostly repairs a bad deal. Choosing at setup leaves growth to do something else."
+drop_if = "You choose the same three every game."
+evidence = "Not simulated. The model treats all Ability cards alike."
+source = "ours"
+
+[[ideas]]
+id = "borrowed-strength"
+name = "Borrowed strength"
+status = "trial"
+rule = "When you kill a Creature, you may keep it faceup instead of sending it to the Graveyard. The party holds 2 at most, and never a Summon or an Unhallowed. From the next Watch on, send one in for an attack equal to its Health on any Creature in range. Then it goes facedown on the Horde, and you meet it again in the finale. Start with 3 Summons."
+why = "You see many enemies twice. This lets you choose which ones, and they help you in between."
+drop_if = "You always keep the biggest Creature and always use it at once."
+evidence = "60% on 3 Summons, against 56% for the short night on 2. The Horde grows from 0.5 to 3.2. Holding 4 on 2 Summons wins 90%."
+source = "ours, after Unstoppable, where your deck is your enemies. The official Tame power also fights once for a Creature's Health"
+sim = "short horde=2 borrow=2 summons=3"
+
+[[ideas]]
+id = "spoils"
+name = "Spoils, not shopping"
+status = "trial"
+rule = "Leave the Merchant board, the Market, the coins, and the Bounty Hunter in the box. Whenever you kill the whole Line, turn up 3 Items, give 1 to any Adventurer, and put the others on the bottom of the deck. Two Items each at most."
+why = "One phase and three piles fewer to set up, and a reward to choose after every good night."
+drop_if = "Free Items make every finale easy, or the same Item is always the pick."
+evidence = "Not simulated, because we have not read the Items."
+source = "ours, after Slay the Spire, where a won fight offers a choice of three cards"
+
+[[ideas]]
+id = "paths"
+name = "Two-sided paths"
+status = "trial"
+rule = "At the end of your camp visit, take one path nobody has. Its gift is yours for the rest of the game. Its answer makes the game harder for everyone, starting tonight."
+why = "Growth should change what a character does, and stronger characters need stronger enemies."
+drop_if = "You forget an answer twice in one game, or the camp order never depends on who wants a path."
+evidence = "Four sets of four paths win 50% to 66%, against 56% without. The first draft of Adept won 31%, so its answer changed."
+source = "ours, after Unstoppable, where an upgrade changes both sides of a card"
+sim = "short horde=2 paths=slayer,guardian,tinker,adept"
+
+[[ideas]]
+id = "momentum"
+name = "Momentum"
+status = "trial"
+rule = "Each kill during a Watch adds 1 Momentum, up to 3, shared by the party. Spend it at any time: 1 adds 1 to a die you are about to use, 2 rerolls an unspent die, 3 gives back a spent die at the value it showed. You may spend 3 only once a Watch, and then the top card of the Creature deck goes facedown on the Horde, except in the finale. Momentum returns to 0 when the Watch ends."
+why = "One kill should help with the next, and the biggest payoff should cost you later."
+drop_if = "You take the 3 every time without discussing it, or you never do."
+evidence = "62% against 56%, with a Horde of 4 instead of 1. Without the once a Watch limit, a nine-round party that always spent it won 7%."
+source = "ours, after Unstoppable, where a defeated threat becomes a card in hand"
+sim = "short horde=2 momentum"
+
+[[ideas]]
+id = "two-roads"
+name = "Two roads"
+status = "trial"
+rule = "Deal 8 Locations into the Map deck. Whenever you need a Location, turn up two and choose one. The other goes to the bottom of the Unused Locations. If yours has more Creatures and you kill the whole Line, choose a reward: one Item (turn up 3 and keep 1), or rank II of a path already taken. The Final Location is never part of a choice."
+why = "The party should choose its own risk."
+drop_if = "The better road is obvious in three pairs out of four."
+evidence = "Not simulated. One extra Creature in every Line cut wins from 56% to 10%, so a longer road is a real risk."
+source = "ours, after 20 Strong, where you choose which stack to face"
+
+[[ideas]]
+id = "thirty-seconds"
+name = "Thirty seconds"
+status = "trial"
+rule = "If a rules question lasts 30 seconds, use the reading that is worse for the party, write it down, and look it up after the game. Before the next game, take out any Creature that caused two questions and replace it."
+why = "Most of the published questions are about single cards."
+drop_if = "The harsh reading decides a game."
+evidence = "Not simulated."
+source = "ours"
+
+[[ideas]]
+id = "clear-line"
+name = "A clean night wakes the Horde"
+status = "idea"
+rule = "If you kill the whole Line, put the top card of the Creature deck facedown on the Horde."
+why = "Corrects a game that is too easy without choosing a difficulty in advance."
+drop_if = "Players leave a Creature alive to avoid it."
+evidence = "Harsh: 22% against 56%. For a party that usually wins, 62% against 86%. Keep it for a table that never loses."
+source = "ours. Use it only without paths"
+sim = "short horde=2 clearline"
+
+[[ideas]]
+id = "stronger-lines"
+name = "Stronger Lines"
+status = "idea"
+rule = "If you win three in a row: add a Summon, then roll a d6 for the starting Fire, then add 1 Creature to every Line. One step at a time."
+why = "BGG players whose characters outgrew the monsters did this."
+drop_if = "You lose before the finale twice."
+evidence = "Summons 2 to 4 cuts wins from 56% to 21%. One more Creature in every Line cuts them to 10%."
+source = "The first two steps are official. The third is from Nigh7 and erdrikwolf on BGG, for Doomed Run"
+sim = "short horde=2 extra=1"
+
+[[ideas]]
+id = "mythic-items"
+name = "Mythic Items"
+status = "idea"
+rule = "Official, from Doomed Run. Find the Mythic Item of each Adventurer in play and shuffle those four into the Item deck. Only its owner can equip it, and it doesn't count toward the two Items."
+why = "It is the publisher's own answer to characters who never grow."
+drop_if = "Nobody meets their Item before the last round."
+evidence = "A reviewer's favorite addition. BGG players say it makes the campaign too easy, and one moved to 6 Summons."
+source = "Doomed Run rulebook, official. Needs that box"
+
+[[ideas]]
+id = "kills-as-xp"
+name = "Kills as experience"
+status = "idea"
+rule = "The party may keep killed Creatures as experience. Three buy a path at any time. The one with the most Health then goes facedown on the Horde, and the other two go to the Graveyard."
+why = "Growth would come from fighting instead of from the camp schedule."
+drop_if = "You argue over who gets the kill, or the finale grows too long."
+evidence = "A fan board on BGG gives one Ability card for kills and one for camping, and its author says to play it with 4 Summons."
+source = "ours, after One Deck Dungeon and Ewenone's board on BGG"
+
+[[ideas]]
+id = "three-nights"
+name = "Three nights"
+status = "idea"
+rule = "Play three short nights in a row. Paths and their answers carry over, and each night adds one Summon. Between nights, refresh every card."
+why = "A longer story in sittings of one game each."
+drop_if = "The second night is lost before it starts."
+evidence = "Doomed Run grows the same way, and its players say growth outran the Summons. Not simulated."
+source = "ours. Try it only after one short night works"
+
+[[ideas]]
+id = "stat-dice"
+name = "Raise a healing stat"
+status = "retired"
+rule = "Track Health, Strategy, and Recovery on dice and raise them, as in 20 Strong."
+why = "More growth, in small steps."
+evidence = "Ability cards are the health here, so more recovery removes the danger. A 20 Strong review says high Recovery breaks that game."
+source = "20 Strong"
+
+[[ideas]]
+id = "fourth-card"
+name = "Learn a fourth Ability card"
+status = "retired"
+rule = "Unlock a spare as a permanent extra Ability card."
+why = "More to do each round."
+evidence = "It repairs a bad deal instead of changing the character, and it adds health. The fan board on BGG does this, and needs 4 Summons to stay hard."
+source = "ours, and Ewenone's board on BGG"
+
+[[ideas]]
+id = "fifteen-creatures"
+name = "A deck of 15"
+status = "retired"
+rule = "Use 15 Creatures in a five-round game."
+why = "Half the rounds, half the deck."
+evidence = "46% against 56% with 20. One BGG player found the Graveyard too small for the cards that use it. The publisher uses 20."
+source = "BGG, several players"
+sim = "short horde=2 deck=15"
+
+# Rank II comes from two-roads, or from the second camp visit in a nine-round game.
+
+[[paths]]
+name = "Slayer"
+gift = "When your attack kills a Creature, the extra damage carries to the next Creature in your range, once per attack."
+rank2 = "It carries through every kill."
+answer = "Every Creature has +1 Health."
+test = "One big hit. Do you hold a high die for it?"
+
+[[paths]]
+name = "Guardian"
+gift = "Once a Watch, a surviving Creature deals 2 less damage."
+rank2 = "It deals none."
+answer = "The last Creature dealt to each Line deals +1 damage."
+test = "Leave one Creature alive on purpose. Is that ever right?"
+
+[[paths]]
+name = "Pathfinder"
+gift = "Once a Watch, look at two facedown Creatures next to each other in the Line. You may swap them. A look reveals nothing."
+rank2 = "Twice a Watch."
+answer = "At each new Location, the Fire drops 1 more."
+test = "Start at Fire 6 and see only one Creature. Does the look change your plan?"
+
+[[paths]]
+name = "Warlord"
+gift = "Once a Watch, hand an unspent die to another Adventurer, who uses it as their own."
+rank2 = "They may add 2 to it, up to its highest side."
+answer = "When you take this path, put the top 2 cards of the Creature deck facedown on the Horde."
+test = "Does the die ever go to anyone but the hardest hitter?"
+
+[[paths]]
+name = "Tinker"
+gift = "Once a Watch, change one of your unspent dice by up to 2, within its sides."
+rank2 = "By any amount."
+answer = "A die showing 1 cannot be used in a direct attack, by anyone."
+test = "Try it with the Witch's low dice. Do 1s still have a use?"
+
+[[paths]]
+name = "Adept"
+gift = "Once a Watch, a die you spent on an attack may also activate one of your Ability cards."
+rank2 = "Twice a Watch, with different cards."
+answer = "The first Creature dealt to each Line has +4 Health."
+test = "Is the extra ability worth a tougher start? Not for the Barbarian, who cannot spend dice on Ability cards."
+
+# One entry per session, newest last. No names.
+# [[log]]
+# date = 2027-01-01
+# step = "baseline" # baseline | momentum | paths | roads | finale | short | co-op
+# players = 1
+# ideas = ["momentum"]
+# minutes = [] # one number per round, or one for the test
+# note = "What we saw, and what we changed."

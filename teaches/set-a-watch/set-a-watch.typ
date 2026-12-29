@@ -145,7 +145,7 @@
 #exception[Runes][two or more matching results, each on a different rune. Two matching dice cast two Runes, in the order you choose. Seal, Vanquish, Bolster]
 #exception[Rune: Seal][move a chosen Unhallowed from the Graveyard to the bottom of the Unhallowed deck]
 #exception[Rune: Bolster][each Adventurer on watch may reroll any of their dice]
-#exception[Which Camp spaces carry a coin][#gap[printed on the Camp board, not in the rulebook text]]
+#exception[Which Camp spaces carry a coin][Check Map, Equip, Heal, and the first space of Chop Wood and of Scout Ahead]
 
 #section[Merchant]
 
@@ -157,7 +157,7 @@
 
 #exception[An Adventurer with all three cards exhausted][sits out the Watch. Without them the next round is likely your last. One ready card is enough to fight.]
 #exception[Spend a die on an exhausted card][never allowed. Only a ready card takes a die]
-#exception[Leave a Creature alive on purpose][community reading, no official ruling ◇]
+#exception[Leave a Creature alive on purpose][the rulebook offers this only as an optional easier rule (p. 22). Let the first Creature into the Horde at any time and exhaust cards for its damage. Agree before you start]
 #exception[Fire reaches zero][never allowed. Exhaust a card of an Adventurer on watch to gain +2 Fire]
 #exception[Out of actions][exhaust cards equal to each survivor's damage, nearest first. Survivors go on top of the Horde in Line order]
 

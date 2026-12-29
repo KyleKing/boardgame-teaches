@@ -29,12 +29,16 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 - `risk-europe/free-cities.typ`: the same guide for two or three players with house rules from the first game: guarded cities in place of the mercenaries, double dice, and six rounds. Unplayed. Both guides come from `risk-europe/art/guide.typ`
 - `risk-europe/testkit.typ`: letter pages to annotate on the iPad, with a battle bench, four mid-game boards, a game log, and a verdict page printed from `ideas.toml`
 - `pax-pamir-2e`: corrections from a second rulebook check, plus `goal-cards.typ`, a printable set of six optional goals
+- `set-a-watch/growth.typ`: a five-round game with permanent character paths that also strengthen the enemies, shared Momentum, and a choice of Locations. Unplayed
+- `set-a-watch/testkit.typ` and `ideas.toml`: the same kit as Risk and Veiled Fate, with eight steps, seven of them solo. Borrowed strength is the first growth rule to try
+- `scripts/set-a-watch-sim.mjs`: whole games, tuned to win rates people report on BGG. It treats every Ability card alike
 - `scripts/odds.mjs` computes every percentage and expected count on the Risk and Forest Shuffle sheets
 - `template/render.typ` now labels house rules as house rules. Before, anything not marked `fan` printed as official
 
 ## Next steps, in priority order
 
 1. Risk: Europe: the first game ran 24 minutes a round. Play `free-cities.typ` next, and write down the time after each round. Then work through `testkit.typ` from step 1. Copy each verdict into `ideas.toml`, add a `[[log]]` entry, and move a rule to a sheet only when its status becomes `trial`
+1. Set a Watch: work through `testkit.typ` from step 1, and log each session in `ideas.toml`. Co-op comes last
 1. Teach one of the new sheets, score the 8 Likert items in its `sources.md`, and treat any item below 4 as a fix
 1. Pax Pamir: play once with the goal cards face up, then note whether new players said their choices were their own
 1. Paste or screenshot BGG threads, since BGG blocks automated reading. The most useful first:
@@ -46,7 +50,7 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. Work through `docs/scans-needed.md` as photos arrive, and tick each line when its `#gap` is closed
 1. Clank! house rules, once BGG can be read. Kyle remembers a conveyor belt for the row with two players, and discard rules that improve deck building. `teaches/clank/sources.md` lists what to extract. Then write each as a `°` patch with its price and its limit, and compare the dragon attacks per round before and after with a script like `scripts/odds.mjs`
 1. Check the 7 Wonders Duel Agora and Pantheon patches against Kyle's copies. Kyle plans to play both solo and with two
-1. Look for community house rules for Veiled Fate and Set a Watch once BGG text is available
+1. Look for community house rules for Veiled Fate on BGG. Set a Watch is done, and `teaches/set-a-watch/sources.md` lists what is unread
 1. Pilot the chosen template ideas on Moon Colony Bloodbath first, then Pax Pamir. Edit `template/teach.typ` and `docs/teach-format.md` together. Decide where images live before adding a labeled diagram
 1. Open the Wingspan, Cascadia, Azul, Heat, and Root Learn to Play PDFs in a viewer. The research tools could not read their layouts
 1. Tighten the Wavelength ladder if a one-page card matters. It spills about four bullets onto page 2
@@ -72,5 +76,6 @@ The branch `claude/hopeful-lamport-rxww6c` holds an earlier Long Shot teach and 
 - The `hk` pre-commit hook reformats files after staging, so check `git status` after each commit
 - Chrome refuses `file://`. Serve `out/` with `python3 -m http.server 8765 --bind 127.0.0.1`. Ask before stopping a server already on that port
 - Chrome's PDF viewer ignores `#page=N`. Rasterize with `pdftoppm -r 110`
-- On BGG, `get_page_text` returns one post per page and `javascript_tool` is blocked on long text. Do not work around the block
+- BGG opens in Kyle's signed-in Chrome (2026-12-29). Reddit does not, because the extension refuses it
+- On BGG, forum lists read well with `get_page_text`, but on a thread it returns one post per page and `javascript_tool` is blocked on long text. Do not work around the block
 - Cloud sessions have no Claude in Chrome unless a computer is connected, so BGG stays unread there
