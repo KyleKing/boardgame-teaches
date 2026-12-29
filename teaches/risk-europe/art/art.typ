@@ -117,7 +117,7 @@
       + tone.to-hex()
       + "' stroke-width='26' d='"
       + _shield
-      + "'/><g transform='translate(76 34) scale(0.70)'><path fill='"
+      + "'/><g transform='translate(58 26) scale(0.77)'><path fill='"
       + figure.to-hex()
       + "' d='"
       + _icons.at(kind)
