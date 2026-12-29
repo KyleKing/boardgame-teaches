@@ -111,6 +111,8 @@ export const RULES = {
   loot: "guards", // who pays the tax value when you take their city: "guards", "players", "both", "none"
   earned: false, // buy a crown card only after attacking a player since your last one. "win": after beating one
   spoils: 0, // coins for beating a player's army in their territory
+  barrage: null, // who can fire on a Siege Assault: "either" is Siege Weapons or archers, "both" is all of them. null is Siege Weapons
+  edge: 1, // how players judge odds when the dice change: above 1, attacks look worse. About 1.12 for 4/3 and 0.93 for 5/3
   front: null, // "4/3": most General Attack dice, attacker/defender. Overrides lines
   lines: 1, // times the General Attack dice: 2 is up to 6 against up to 4
   volley: 1, // times the dice for siege, archers, and cavalry
@@ -247,7 +249,7 @@ export function play(options, seed, minds) {
   const base = o.target ?? { 5: 7, 4: 7, 3: 8, 2: 10 }[C] ?? 7;
   const mind = Array.from({ length: P }, (_, i) => minds?.[i] ?? pick(STYLES));
   const shy = Array.from({ length: P }, (_, i) => i < o.novices);
-  const count = { orders: 0, bids: 0, attackWins: 0, fled: 0, rival: 0, raids: 0, humans: 0, covered: 0, over: 0, walls: 0, battles: 0, throws: 0, taken: 0 };
+  const count = { orders: 0, bids: 0, attackWins: 0, fled: 0, rival: 0, raids: 0, humans: 0, shots: 0, kills: 0, covered: 0, over: 0, walls: 0, battles: 0, throws: 0, taken: 0 };
   let round = 1, first = 0, planned = false;
   const spentRound = Array(6).fill(false); // one crown card a round, even with two Spend orders
   const target = () => (o.sink && round >= o.sink[0] ? o.sink[1] : base);
@@ -376,6 +378,8 @@ export function play(options, seed, minds) {
     return n;
   };
 
+  const odds = (x, y, castle) => chance(x, y * o.edge, castle);
+
   // Archers of player s who could shoot into t from next door.
   const near = (Q, s, t) => (o.cover ? ADJ[t].reduce((n, x) => n + (Q.owner[x] === s && !Q.foe[x] ? Q.army[x][1] : 0), 0) : 0);
 
@@ -391,7 +395,7 @@ export function play(options, seed, minds) {
       const mine = might(Q.army[t]);
       const f = Q.foe[t];
       if (f) {
-        const p = chance(might(f.army) + near(Q, f.s, t), mine + near(Q, own, t), Q.castle[t]);
+        const p = odds(might(f.army) + near(Q, f.s, t), mine + near(Q, own, t), Q.castle[t]);
         c[own] += CROWN[t] * (1 - p);
         c[f.s] += CROWN[t] * p + (o.trophy && CROWN[t] && own < C ? p : 0);
         if (f.s === s && own < C && o.earned) hope = Math.max(hope, p);
@@ -411,10 +415,10 @@ export function play(options, seed, minds) {
           const m = might(Q.army[n]) - 1;
           if (m > worst) worst = m;
           if (Q.army[n][3]) siege = true;
-          if (CROWN[n] && (!Q.castle[n] || Q.army[t][3])) reach += CROWN[n] * chance(mine - 1 + near(Q, s, n) - (o.cover ? Q.army[t][1] : 0), might(Q.army[n]), Q.castle[n]);
+          if (CROWN[n] && (!Q.castle[n] || Q.army[t][3])) reach += CROWN[n] * odds(mine - 1 + near(Q, s, n) - (o.cover ? Q.army[t][1] : 0), might(Q.army[n]), Q.castle[n]);
         }
       }
-      if (CROWN[t] && worst > 0 && (!Q.castle[t] || siege)) threat += CROWN[t] * chance(worst, mine + near(Q, s, t), Q.castle[t]);
+      if (CROWN[t] && worst > 0 && (!Q.castle[t] || siege)) threat += CROWN[t] * odds(worst, mine + near(Q, s, t), Q.castle[t]);
     }
     if (o.realm) {
       const r = realmHolder(Q);
@@ -622,6 +626,40 @@ export function play(options, seed, minds) {
       }
       return best(list, s, boss)?.R ?? Q;
     }
+    if (card === "siege" && o.barrage) {
+      const list = [];
+      for (let t = 0; t < N; t++) {
+        if (Q.owner[t] !== s || Q.foe[t]) continue;
+        const [, bows, , guns] = Q.army[t];
+        const ways = o.barrage === "both" ? [[guns, bows]] : [[guns, 0], [0, bows]];
+        for (const [g, b] of ways) {
+          if (!g && !b) continue;
+          for (const n of ADJ[t]) {
+            if (Q.owner[n] < 0 || Q.owner[n] === s || Q.foe[n]) continue;
+            const hit = (hits) => {
+              const R = copy(Q);
+              R.army[n] = lose(Q.army[n], hits);
+              if (!size(R.army[n])) (R.owner[n] = -1), (R.army[n] = null);
+              return R;
+            };
+            const R = hit(Math.round((g * 4 + b) / 3));
+            R.fire = [g, b, hit];
+            list.push(R);
+          }
+        }
+      }
+      // Pick the target on the average, then roll.
+      const pick = best(list, s, boss)?.R;
+      if (!pick) return Q;
+      if (!real) return pick;
+      const [g, b, hit] = pick.fire;
+      let hits = 0;
+      for (let i = 0; i < 2 * g; i++) hits += die() >= 3;
+      for (let i = 0; i < b; i++) hits += die() >= 5;
+      count.shots++;
+      count.kills += hits;
+      return hit(hits);
+    }
     if (card === "siege") {
       const list = [];
       for (let t = 0; t < N; t++) {
@@ -673,7 +711,7 @@ export function play(options, seed, minds) {
     count.battles++;
     if (S.castle[t]) count.walls++;
     if (!o.luck) {
-      const p = chance(might(a), might(d), S.castle[t]);
+      const p = odds(might(a), might(d), S.castle[t]);
       count.throws += Math.ceil(0.8 * Math.min(size(a), size(d)));
       const [w, l] = p > 0.5 ? [a, d] : [d, a];
       const left = lose(w, Math.min(size(w) - 1, Math.round(((size(w) * might(l)) / might(w)) * 0.8)));
@@ -724,12 +762,12 @@ export function play(options, seed, minds) {
     let over = false;
     while (size(a) && size(d)) {
       if (pass >= 1 && o.escape) {
-        const p = chance(might(a), might(d), S.castle[t]);
+        const p = odds(might(a), might(d), S.castle[t]);
         if (p < o.escape && s < C && ride(s, a)) { a = [0, 0, 0, 0]; break; }
         if (1 - p < o.escape && was < C && ride(was, d)) { d = [0, 0, 0, 0]; break; }
       }
       if (pass >= 1 && o.retreat) {
-        const p = chance(might(a), might(d), S.castle[t]);
+        const p = odds(might(a), might(d), S.castle[t]);
         if (p < o.retreat && flee(s, a)) { a = [0, 0, 0, 0]; break; }
         if (1 - p < o.retreat && flee(was, d)) { d = [0, 0, 0, 0]; break; }
       }

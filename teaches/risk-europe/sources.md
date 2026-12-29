@@ -236,7 +236,30 @@ With 4 against 3, 3 archers next door help 6 footmen hold off 12 footmen 49% of 
 
 In 200 simulated three-player games, a battle takes 3.4 rolls with 4 against 3, 3.6 officially, and 2.4 with double dice. Most simulated battles are small, so the savings only show in big ones.
 
-`free-cities.typ` uses 4 against 3, with the official dice in every other rank and the official castle reroll. The tables above this section used double dice.
+## Attackers
+
+4 against 3 put attackers off, so it lasted one version. The attacker's chance and rolls, 8,000 battles each, with the official castle reroll:
+
+| Attack                                     | 3 against 2 | 4 against 3 | 5 against 3 | 4 against 2 |
+| ------------------------------------------ | ----------- | ----------- | ----------- | ----------- |
+| 5 footmen v 5                              | 52%, 3.9    | 45%, 2.8    | 53%, 2.8    | 60%, 3.8    |
+| 8 footmen v 8                              | 55%, 6.4    | 46%, 4.5    | 62%, 4.4    | 72%, 6.2    |
+| 12 footmen v 12                            | 59%, 10.0   | 47%, 6.8    | 69%, 6.6    | 80%, 9.5    |
+| 5 footmen v 3 and 1 cavalry                | 32%, 5.4    | 35%, 4.5    | 38%, 4.5    | 38%, 5.3    |
+| 8 footmen, 1 Siege Weapon v 12 in a castle | 78%, 10.8   | 56%, 8.5    | 70%, 8.4    | 88%, 10.4   |
+
+Three players, 200 games a row, with the rest of the free cities rules:
+
+| Rules                                        | Battles | Between people | Fights least and wins |
+| -------------------------------------------- | ------- | -------------- | --------------------- |
+| 3 against 2                                  | 8.3     | 4.9            | 38%                   |
+| 4 against 3                                  | 7.6     | 4.4            | 31%                   |
+| 5 against 3                                  | 8.4     | 5.0            | 30%                   |
+| 5 against 3, archers or siege on the assault | 8.5     | 5.2            | 36%                   |
+
+Earlier runs had simulated players judge every fight by the official odds, so new dice couldn't put them off. Here `edge` shifts how they judge, set by hand to match the table above. The last column can be off by about 7 points.
+
+`free-cities.typ` uses 5 against 3, with archers or Siege Weapons on the assault. With those dice, 6 footmen hold off 12 footmen 4% of the time, or 35% with 3 archers next door.
 
 ## Tonight's guide
 

@@ -171,9 +171,21 @@
   mid(187pt, 32pt, text(fill: hot, weight: "bold", size: 14pt)[3 or more])
 })
 
+// The same card in the house rules, where archers can fire in their place.
+#let assault-rows() = panel(tall: 50pt, {
+  let one(y, kind, name, n, need) = {
+    at(0pt, y, figure-of(kind, size: 27pt))
+    at(34pt, y + 7pt, t(strong(name)))
+    at(97pt, y + 3pt, blanks(n, size: 20pt))
+    at(150pt, y + 3pt, hit-faces(need, size: 20pt, gap: 1.5pt))
+  }
+  one(0pt, "siege", [Siege], 2, 3)
+  one(25pt, "archer", [or Archers], 1, 5)
+})
+
 // ---------- battle loop ----------
 
-// free: the house rules, with archers next door and a 4 against 3 General Attack.
+// free: the house rules, with archers next door and a 5 against 3 General Attack.
 #let battle-loop(free: false) = panel({
   let x0 = 34pt
   let bw = W - x0 - 1pt
@@ -256,7 +268,7 @@
     }
   }
   if free {
-    for (x, side, n) in ((19pt, "atk", 4), (189pt, "def", 3)) {
+    for (x, side, n) in ((19pt, "atk", 5), (189pt, "def", 3)) {
       at(x0 + x, y + 29pt, footman(side: side, size: 32pt))
       at(x0 + x + 39pt, y + 30pt, t[1 die a unit, up to #n])
       at(x0 + x + 39pt, y + 45pt, blanks(n, size: 14.4pt))

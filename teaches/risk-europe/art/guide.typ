@@ -3,7 +3,8 @@
 #import "../../../template/teach.typ": hairline, muted
 #import "art.typ": badge, castle, crown, figure-of, hot
 #import "panels.typ": (
-  archers-map, battle-loop, moves-map, siege-row, start-cities, tax-map,
+  archers-map, assault-rows, battle-loop, moves-map, siege-row, start-cities,
+  tax-map,
 )
 
 #let guide(free: false) = [
@@ -318,7 +319,8 @@
       [Add 3 footmen to one of your cities, or 4 to one of your castle territories. In a dispute, only the defender can],
 
       [*Siege Assault*],
-      [#siege-row()
+      if free [#assault-rows()
+        Roll for all the Siege Weapons or all the archers in one of your territories against one enemy neighbor. That player picks which units to lose. You can't do this across the sea, from a dispute, or into one] else [#siege-row()
         Roll for all the Siege Weapons in one of your territories against one enemy neighbor. That player doesn't roll, but picks which units to lose. You can't do this across the sea, from a dispute, or into one],
     )
 
@@ -371,7 +373,7 @@
     == When it ends
     - The battle ends once a side has no units in the battle itself, even if it has archers next door
     - Archers next door don't move in if you win
-    - They can't help with a Siege Assault, because that isn't a battle
+    - Archers who fired in a Siege Assault can still help in a battle
   ]
 
   #next[= Score <score>]
@@ -421,7 +423,7 @@
 
   #if free [
     == What we changed
-    The free cities, permanent crowns, dealt cities, mixed starting armies, archers next door, and rolling 4 dice against 3 are house rules nobody has tried yet. So are taking cards back after round 3, racing to 9 or 11, and stopping after round 6. The rest is official.
+    The free cities, permanent crowns, dealt cities, mixed starting armies, archers next door, and rolling 5 dice against 3 are house rules nobody has tried yet. So are archers in a Siege Assault, taking cards back after round 3, racing to 9 or 11, and stopping after round 6. The rest is official.
   ]
 
   #v(1fr)
