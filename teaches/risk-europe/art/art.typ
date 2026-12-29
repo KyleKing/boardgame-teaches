@@ -3,13 +3,17 @@
 // Reading code, the same on every panel:
 //   black shield = attacker, white shield = defender
 //   solid die = hit, pale dashed die = miss, white die = not judged yet
-// Shape and fill carry the meaning. The red only reinforces it.
+//   red = a hit, like the dice in the box; gold = crowns and coins; tan = your land
+// The armies are red, blue, green, and purple, so color never says who attacks.
+// Shape and fill carry the meaning, so it all still works in grayscale.
 
 #let ink = luma(12%)
 #let paper = white
 #let hot = rgb("#9e1b16")
 #let faint = luma(55%)
-#let wash = luma(90%)
+#let wash = rgb("#f1e4c6")
+#let gold = rgb("#a8730c")
+#let away = rgb("#e4e8e6")
 
 // ---------- drawing core ----------
 
@@ -124,7 +128,7 @@
 #let archer = unit.with("archer")
 #let cavalry = unit.with("cavalry")
 #let siege = unit.with("siege")
-#let crown = figure-of.with("crown")
+#let crown = figure-of.with("crown", tone: gold)
 #let swords = figure-of.with("swords")
 
 #let castle(side: "atk", size: 24pt) = _figure(

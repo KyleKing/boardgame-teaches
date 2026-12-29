@@ -34,7 +34,7 @@
   place(line(start: (0pt, 7pt), end: (7pt, 0pt), stroke: 1pt + luma(72%)))
 })
 #let land(kind, ..pts) = place(top + left, polygon(
-  fill: (yours: wash, other: paper, dispute: stripes).at(kind),
+  fill: (yours: wash, other: away, dispute: stripes).at(kind),
   stroke: (paint: ink, thickness: 1.3pt, join: "round"),
   ..pts.pos().map(((x, y)) => (x * 1pt, y * 1pt)),
 ))
@@ -59,7 +59,7 @@
   curve.quad((x + 12pt, y + 5pt), (x + 16pt, y)),
 ))
 #let coin(x, y, v) = {
-  mid(x, y, circle(radius: 11pt, fill: paper, stroke: 1.1pt + ink))
+  mid(x, y, circle(radius: 11pt, fill: rgb("#f7dd93"), stroke: 1.1pt + gold))
   mid(x, y, b(size: 14pt, text(number-type: "lining", str(v))))
 }
 
@@ -171,18 +171,6 @@
   mid(187pt, 32pt, text(fill: hot, weight: "bold", size: 14pt)[3 or more])
 })
 
-// The same card in the house rules, where archers can fire in their place.
-#let assault-rows() = panel(tall: 50pt, {
-  let one(y, kind, name, n, need) = {
-    at(0pt, y, figure-of(kind, size: 27pt))
-    at(34pt, y + 7pt, t(strong(name)))
-    at(97pt, y + 3pt, blanks(n, size: 20pt))
-    at(150pt, y + 3pt, hit-faces(need, size: 20pt, gap: 1.5pt))
-  }
-  one(0pt, "siege", [Siege], 2, 3)
-  one(25pt, "archer", [or Archers], 1, 5)
-})
-
 // ---------- battle loop ----------
 
 // free: the house rules, with archers next door and a 5 against 3 General Attack.
@@ -249,7 +237,7 @@
   station(138pt, 2, "archer", [Archers], 1, 5)
   down(183pt)
   if free {
-    at(hit - 24pt, 186pt, link(<archers>, t[*Archers next door* can roll too]))
+    at(hit - 24pt, 186pt, link(<p7>, t[*Archers next door* can roll too]))
   }
   station(199pt, 3, "cavalry", [Cavalry], 1, 3)
   down(244pt)
@@ -401,6 +389,55 @@
     119pt,
     176pt,
   )[*1 die.* 1 archer rolls, and the footman stays out of it.]
+})
+
+// Four guards: one stays, and three only move against a smaller army.
+#let raid-map() = panel(tall: 124pt, {
+  land(
+    "yours",
+    (1, 8),
+    (60, 3),
+    (120, 7),
+    (115, 46),
+    (121, 84),
+    (60, 89),
+    (3, 84),
+  )
+  land(
+    "other",
+    (120, 7),
+    (187, 2),
+    (254, 7),
+    (258, 46),
+    (252, 84),
+    (187, 89),
+    (121, 84),
+    (115, 46),
+  )
+  land(
+    "yours",
+    (254, 7),
+    (314, 3),
+    (373, 8),
+    (369, 46),
+    (372, 84),
+    (314, 89),
+    (252, 84),
+    (258, 46),
+  )
+  tag(60pt, 17pt, [your 2 units])
+  tag(187pt, 17pt, [free city])
+  tag(313pt, 17pt, [your 3 units])
+  at(17pt, 38pt, men(2, 2, size: 25pt))
+  at(149pt, 38pt, men(3, 3, side: "def", size: 25pt))
+  mid(187pt, 74pt, footman(side: "def", size: 20pt))
+  at(280pt, 38pt, men(3, 3, size: 25pt))
+  block-arrow((144pt, 50pt), (76pt, 50pt))
+  block-arrow((232pt, 50pt), (274pt, 50pt))
+  mid(250pt, 50pt, barred(size: 25pt))
+  mid(60pt, 104pt, t[*Raid.* 3 outnumber 2])
+  mid(187pt, 104pt, t[1 guard always stays])
+  mid(313pt, 104pt, t[*No raid.* It's a tie])
 })
 
 #let moves-map() = panel({
