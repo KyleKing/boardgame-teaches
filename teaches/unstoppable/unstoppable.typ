@@ -29,6 +29,8 @@
 #beat[What's in front of you][
   Three cards in hand, friendly side. Three active threats on the table, enemy side. The rest is your deck, and its top card is the _on-deck_ threat: you can hit it, but it doesn't hit you.
 
+  The Harbinger's setup also shuffles 2 Order cards into that deck, after the hand and threats are dealt.
+
   A threat's health is attack plus defence. Damage stays on it between turns. A wounded threat still hits at full strength.
 ]
 
@@ -125,16 +127,9 @@ On a card with no faction: Bargain costs full price, Unite works, Conspire and F
 
 Skip green spaces on Normal, yellow on Hard, red on Expert. A skipped space gives no effect. Some spaces offer an option when the marker lands: pay 1 credit to remove a card in hand, discard, or play from the game, or move any upgrades from the market to the bottom of their deck and refill.
 
-#section[Two players]
+#section[Setup and two players]
 
-Each of you runs a full board. The boss usually needs double.
-
-#exception[Draft][each reveals 2 at their own level, then you split the picks so each set gives one]
-#exception[Main phase][act in any order, one action finished at a time. Either of you may hit any threat]
-#exception[A defeated threat][goes to the hand of the player whose board it was on. The _bonus_ goes to whoever landed the kill]
-#exception[Taunt][protects only the board it is on]
-#exception[Health, armor, credits, action points][your own only, unless a card says otherwise]
-#exception[Danger][moves once per round, not once each. Either player at zero health loses it for both]
+`unstoppable-two-players.pdf` has both, with a table layout and help choosing which cards to play.
 
 #section[If Normal is too hard]
 
