@@ -66,7 +66,7 @@
 // ---------- setup ----------
 
 // The two cities each player starts with. Only the first has the castle.
-#let start-cities() = panel(tall: 108pt, {
+#let start-cities(mixed: false) = panel(tall: 108pt, {
   let one(x, name, fort) = {
     at(x, 0pt, b(size: 11.5pt, name))
     at(x, 15pt, box(width: 180pt, height: 64pt, {
@@ -93,17 +93,29 @@
       )
       at(9pt, 7pt, crown(size: 23pt))
       if fort { at(10pt, 33pt, castle(size: 22pt)) }
-      at(42pt, 8pt, men(3, 2, size: 23pt))
+      if mixed {
+        let extra = if fort { (("siege", 1),) } else { () }
+        at(37pt, 10pt, army(
+          ("footman", 2),
+          ("archer", 1),
+          ("cavalry", 1),
+          ..extra,
+          size: 22pt,
+          per-row: 3,
+        ))
+      } else {
+        at(42pt, 8pt, men(3, 2, size: 23pt))
+      }
       at(120pt, 20pt, men(2, 2, size: 23pt))
     }))
   }
   one(0pt, [First city, with your castle], true)
-  one(194pt, [Second city, no castle], false)
+  one(194pt, if mixed [Dealt city] else [Second city, no castle], false)
   wide(
     0pt,
     85pt,
     W,
-  )[Each city gets 1 crown. Split 5 footmen however you like between the city and one neighbor that has no city.]
+  )[#if mixed [Each city gets 1 crown, 4 footmen, 1 archer, and 1 cavalry. Your first also gets a Siege Weapon. Split them between the city and one neighbor that has no city.] else [Each city gets 1 crown. Split 5 footmen however you like between the city and one neighbor that has no city.]]
 })
 
 // ---------- tax ----------

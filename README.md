@@ -77,7 +77,13 @@ The working principles:
   `testkit.typ` prints it as a verdict page, and each `sim` line reruns its numbers
   with `node scripts/risk-europe-sim.mjs try 3 300 <sim>`
 - `teaches/set-a-watch/ideas.toml` does the same for Set a Watch, with `growth.typ`, `testkit.typ`, and `scripts/set-a-watch-sim.mjs`
+- `teaches/veiled-fate/` has the same kit: `practice.typ` to rehearse the teach,
+  `rivals.typ` for solo play, `testkit.typ`, `ideas.toml`, and
+  `node scripts/veiled-fate-sim.mjs`
+- `docs/visual-guides.md` covers setup cards, trigger cards, and the iPad table
+  view in `prototypes/table-view.html`
 - `docs/scans-needed.md` lists the photos and pages the sheets still need
+- `docs/chrome-reading-list.md` lists BGG pages that need a real browser
 - `HANDOFF.md` lists open questions and next steps
 - Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run build` also copies them to `Downloads/Boardgame-Teaches` in iCloud Drive, when present, for Preview on the iPad
 
@@ -115,7 +121,7 @@ mise run spell            # typos
 | Sky Team              | new, with every module and Turbulence                            |
 | Take Time             | draft, Mirage rules unread                                       |
 | Unstoppable           | Harbinger only, with an illustrated two-player sheet             |
-| Veiled Fate           | draft, card costs unconfirmed                                    |
+| Veiled Fate           | ready for a table test, with practice, solo, and Tribunal sheets |
 | Wavelength            | final, ready for a table test                                    |
 
 ### Archived
