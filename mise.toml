@@ -1,13 +1,6 @@
 [tasks.build]
 description = "Compile every teach sheet to out/ as print-ready PDFs"
 run = "scripts/build.sh"
-sources = ['teaches/**/*.typ', 'archive/**/*.typ', 'template/*.typ', 'scripts/build.sh']
-outputs = ['out/*.pdf', 'out/archive/*.pdf']
-
-[tasks.export]
-depends = ["build"]
-description = "Copy PDFs to iCloud Drive for Files and Preview, e.g. mise run export or mise run export ~/other/dir"
-run = 'dest="{{arg(name="dest", default="$HOME/Library/Mobile Documents/com~apple~CloudDocs/boardgame-teaches")}}" && mkdir -p "$dest" && cp out/*.pdf "$dest/" && cp -R out/archive "$dest/"'
 
 [tasks.format]
 description = "Format Typst, markdown, and TOML sources"

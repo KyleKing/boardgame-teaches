@@ -78,7 +78,7 @@ The working principles:
   with `node scripts/risk-europe-sim.mjs try 3 300 <sim>`
 - `docs/scans-needed.md` lists the photos and pages the sheets still need
 - `HANDOFF.md` lists open questions and next steps
-- Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run export` copies them to iCloud Drive for Preview on the iPad
+- Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run build` also copies them to `Downloads/Boardgame-Teaches` in iCloud Drive, when present, for Preview on the iPad
 
 Typst is the authoring format because the content types carry semantics that
 plain markdown can't hold.
@@ -88,7 +88,6 @@ Tooling runs through mise and hk (`hk install --mise` once per clone):
 
 ```sh
 mise run build            # PDF for every game
-mise run export           # copy PDFs to iCloud Drive for Files and Preview
 mise run watch wavelength # recompile one game on save
 mise run format           # typstyle + mdformat + taplo
 mise run spell            # typos
