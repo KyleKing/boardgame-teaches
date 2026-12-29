@@ -114,7 +114,7 @@ mise run spell            # typos
 | Set a Watch           | ready for a table test, with an unplayed growth variant          |
 | Sky Team              | new, with every module and Turbulence                            |
 | Take Time             | draft, Mirage rules unread                                       |
-| Unstoppable           | new, Harbinger only                                              |
+| Unstoppable           | Harbinger only, with an illustrated two-player sheet             |
 | Veiled Fate           | draft, card costs unconfirmed                                    |
 | Wavelength            | final, ready for a table test                                    |
 

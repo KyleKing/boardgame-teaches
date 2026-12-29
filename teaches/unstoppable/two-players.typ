@@ -21,42 +21,47 @@
 
 #section[Setup]
 
-#label[Shared, in the middle]
+#label[Shared, in the middle. The core decks are face up]
 #art("core-row", width: 100%)
 #captions(
   (1fr,) * 7,
   [threat deck],
-  [level 1],
+  [level 1, both players' discs],
   [2],
   [3],
   [4],
   [5],
-  [6, face up],
+  [6],
 )
 #v(3pt)
 #art("market-row", width: 100%)
 #captions((1fr, 6fr), [upgrade deck], [market: 6 upgrades, face up])
 
-#label[Each of you: mat, draw deck on it, and 3 threats in front]
-#art("two-boards", width: 100%)
-
-#v(4pt)
+#v(6pt)
 #grid(
-  columns: (1fr, 58pt),
-  column-gutter: 8pt,
+  columns: (150pt, 1fr),
+  column-gutter: 10pt,
+  art("boss-setup", width: 150pt),
   [
-    + *Shared.* Shuffle each core deck. Shuffle the upgrades and reveal 6
-    + *Your 10 cards.* 6 Strikes, 1 Spare Credits, 3 character cards. Shuffle them, enemy side up
-    + *Hand first.* Draw 3 and turn them to the friendly side
-    + *Then 3 threats,* enemy side up. A Fast one doesn't count, so add another
-    + *Then the boss.* Follow the back of the Harbinger mat. *Shuffle 2 Order cards into what is left of your draw deck,* so 4 cards become 6
-    + *Tokens.* 10 health, 0 armor, 3 credits. Both your level discs on level 1. The danger marker on the first 0
-  ],
-  align(center)[
-    #art("order-card", width: 54pt)
-    #caption[Order card. Never in your first hand or first threats]
+    + *Core decks.* Shuffle each level on its own
+    + *Upgrades.* Shuffle, then reveal 6
+    + *Boss.* Turn the Harbinger mat over. Build the boss deck and the threat deck as its back says. The threat deck goes enemy side down
+    + *Danger marker* on the first 0
   ],
 )
+
+#pagebreak()
+
+#label[Each of you does all of this on your own side]
+#art("player-setup", width: 100%)
+
++ *Mat (B1, B2, B6, B8).* 10 health, 0 armor, your portrait, 3 credits. Both your level discs on level 1. Your 6 action discs (B7) start beside the mat
++ *Your 10 cards (B3).* 6 Strikes, 1 Spare Credits, 3 character cards. Shuffle them, enemy side up
++ *Hand first (B4).* Draw 3 and turn them to the friendly side
++ *Then 3 threats (B5),* enemy side up. Add another for each #icon("k-fast", height: 11pt), and also if the top of your deck is Fast
++ *Then the Order cards.* Shuffle 2 from the boss deck into what is left of your draw deck, so 4 cards become 6 (or 3 become 5 if a Fast one came out)
+
+*Easy to miss:* the Order cards go in after the hand and threats are dealt, so none can start in either. From the enemy side they read _Order Acolyte_ or _Order Archivist_.
 
 #gap[the mat's back for two players: the videos show 2 Order cards for one player, and 2 _each_ is our reading]
 
@@ -86,7 +91,7 @@
 
   [*Boss damage*], [One shared total],
   [*Levelling up*],
-  [Each alone, when your own deck runs out. Your partner's allies stay],
+  [Each alone, when your deck is empty and your last threat falls or Cleanup needs another. Your partner's allies stay],
 )
 
 #section[What two players can do that one can't]
@@ -94,14 +99,13 @@
 - Feed each other cards. A kill on your partner's board is a draw for them, so do it while they still have action points to play it
 - Go around a Taunt. If your board is locked, hit your partner's
 - Take the bonus where it is worth most. Weaken a threat, then let the player who wants the bonus finish it
-- Watch the lower health total, since one death ends it for both
 
 #section[Check at the end of Main]
 
 - Any ally still upright?
 - Any threat one damage from falling, on either board?
 - Can armor or a kill stop what is about to hit?
-- Will Cleanup empty a deck? If so, cards past 3 are about to be discarded
+- Will Cleanup run a deck out? That player levels up and keeps only 3 cards
 
 #new-sheet[Which cards to play]
 
@@ -131,23 +135,36 @@
 
 #section[Before you spend an action point]
 
++ *Look for* #icon("k-taunt", height: 11pt) on the table and on deck. It has to be hit first, on its own board
 + *Use the allies already out.* It's free, and the kills may bring better cards
 + *Play what costs 0.* Then count your credits #icon("i-credit")
 + *Buy the upgrade before you play the card it goes on.* Upgrades cost credits, not action points
-+ *Look for* #icon("k-taunt", height: 11pt) on the table and on deck. It has to be hit first
 + *Now read your hand again.* It has probably changed
 
 #section[Play it or hold it?]
 
-#strategy[
-  *Holding is free.* Unplayed cards stay in hand, with no limit until levelling up trims you to 3. You get no new hand, so a card played badly is not replaced.
+#table(
+  columns: (auto, 1fr, 1fr),
+  align: horizon,
+  [], [*Play it now*], [*Hold it*],
+  icon("i-damage", height: 18pt),
+  [It finishes a threat, or sets up a kill],
+  [Most of it would be past the kill, which is lost],
 
-  *Armor* #icon("i-armor") *with nothing attacking is wasted,* and so are extra action points with nothing to buy. Both are as good next round.
+  icon("i-armor", height: 18pt),
+  [An attack will land this round],
+  [Nothing is about to hit you. Armor is gone at Cleanup],
 
-  *Damage past the kill is lost.* Damage short of the kill stays on the threat.
+  icon("i-action", height: 18pt),
+  [You have more cards to play],
+  [No cards left worth playing],
 
-  *A table full of allies has a cost.* Levelling up discards all of them at once.
-]
+  [*Ally*],
+  [Several rounds left in your deck],
+  [Your deck is nearly empty, and levelling up discards allies],
+)
+
+*Holding is free.* There is no hand limit until levelling up trims you to 3. You get no new hand, so a card played badly is not replaced.
 
 #rule[Defeated and drafted cards go to your hand,][and you can play them this turn.]
 
@@ -222,7 +239,7 @@
   align: horizon,
   icon("k-taunt", height: 15pt), [Hit this one first. Counts on deck too],
   icon("k-fast", height: 15pt),
-  [Doesn't count toward the 3, so another comes out],
+  [Doesn't count toward the 3, so add another. Also add it if it would be left on top of your deck],
 
   icon("k-rage", height: 15pt),
   [In the threat phase, discard 1 ally. So kill it, or lose an ally],

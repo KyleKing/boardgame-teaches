@@ -25,16 +25,15 @@ export -f crop
 
 # name, page, dpi the box was measured at, x, y, width, height
 xargs -P 6 -L 1 bash -euc 'crop "$@"' _ "$pdf" <<'BOXES'
-core-row 4 200 414 348 752 142
+core-row 4 200 414 295 752 195
 market-row 4 200 434 524 734 146
-hand 4 200 312 1002 246 156
-order-card 4 200 1146 764 100 146
-two-boards 14 110 124 328 562 116
+boss-setup 4 200 936 718 324 330
+player-setup 4 200 200 707 734 480
 boss-mat 12 170 710 155 300 451
 card-core 6 110 118 184 240 276
 card-threat 6 110 118 600 264 168
 card-upgrade 7 110 98 124 244 274
-tactic 9 110 184 628 124 194
+tactic 4 200 758 348 98 142
 ally 9 110 476 628 124 194
 exhaust 10 110 535 86 158 88
 i-damage 16 110 142 280 64 60
