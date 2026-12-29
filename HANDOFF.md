@@ -1,10 +1,18 @@
 # HANDOFF
 
 What is open, and what to know before touching it.
-Pruned on 2026-12-27 at Kyle's request. Finished work was removed, and the older text is in git history.
+Last updated 2026-12-29. Pruned on 2026-12-27 at Kyle's request. Finished work was removed, and the older text is in git history.
 Prune finished items as you go, and keep decisions and open questions.
 
 Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simulation.md`.
+
+## Monday, 2027-01-04
+
+Kyle asked to pick these up then. Each has a `tk` reminder.
+
+1. **Photos.** Set a Watch, Veiled Fate, Unstoppable, and Risk: Europe, all in the first section of `docs/scans-needed.md`
+1. **First test.** Kyle hasn't chosen. The shortest is Set a Watch, steps 1 and 2 of its `testkit.typ`, about 50 minutes solo
+1. **Reddit.** The Chrome extension blocks Claude there, in its side panel too, so a signed-in browser doesn't help. Kyle is setting up [reddit-cli](https://github.com/alceal/reddit-cli), and Reddit's app page answers `Max clients have been reached`. Keep its keys out of chat and this repo. Until then, Kyle can paste threads
 
 ## Questions for Kyle
 
@@ -14,6 +22,15 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. **Visual guides.** Trigger cards on the board, or the iPad table view? `docs/visual-guides.md` has both, and how to compare them
 1. **Template ideas from chapter 7.** Which to build: `point`, `pitch`, `paths`, version stamp, debrief card
 1. **Scoring app.** The five decisions at the end of `docs/scoring-app.md`
+
+## New on 2026-12-29
+
+- `set-a-watch/growth.typ`: a five-round game with Borrowed strength (killed Creatures fight for you once, then return in the finale), Items in place of the Merchant, permanent character paths that also strengthen the enemies, shared Momentum, a choice of Locations, and one table page for setup, rounds, and pausing. Unplayed
+- `set-a-watch/testkit.typ` and `ideas.toml`: the same kit as Risk and Veiled Fate, with eight steps, seven of them solo. Borrowed strength is the first growth rule to try
+- `scripts/set-a-watch-sim.mjs`: whole games, tuned to win rates people report on BGG. It treats every Ability card alike
+- `docs/visual-guides.md`: Sky Team setup cards, Clank! trigger cards, and an iPad table view, with ideas for an app. None used at a table. The table view was opened in desktop Chrome, and not yet on an iPad
+- `unstoppable`: a two-player sheet, with setup, cards, and keywords pictured. Its `art.sh` fetches the publisher art, which stays out of git
+- `scripts/build.sh` rebuilds only the sheets that changed, copies them to iCloud Drive, and moves PDFs that no sheet builds to the Trash. On an older branch it can trash or overwrite newer copies, so compile to a scratch folder there
 
 ## New on 2026-12-28
 
@@ -25,7 +42,6 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 
 ## New on 2026-12-27
 
-- `docs/visual-guides.md`: Sky Team setup cards, Clank! trigger cards, and an iPad table view, with ideas for an app. All untested
 - `clank`: the Master Thief Edition, with Wandering Monsters, player counts, and a table for people who know the 2016 edition. Written from the full official rulebook, then checked by a second reader
 - `docs/scans-needed.md`: every photo or page a sheet still needs, by priority
 - Looot: your rulings adopted, in their own `°` section. Harmonies was removed, since the game is leaving the collection. Git history has the three spikes and the notes
@@ -39,9 +55,6 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 - `risk-europe/free-cities.typ`: the same guide for two or three players with house rules from the first game: guarded cities in place of the mercenaries, permanent crowns for taking a player's city, dealt cities, mixed starting armies, double dice, and six rounds. Unplayed. Both guides come from `risk-europe/art/guide.typ`
 - `risk-europe/testkit.typ`: letter pages to annotate on the iPad, with a battle bench, four mid-game boards, a game log, and a verdict page printed from `ideas.toml`
 - `pax-pamir-2e`: corrections from a second rulebook check, plus `goal-cards.typ`, a printable set of six optional goals
-- `set-a-watch/growth.typ`: a five-round game with permanent character paths that also strengthen the enemies, shared Momentum, and a choice of Locations. Unplayed
-- `set-a-watch/testkit.typ` and `ideas.toml`: the same kit as Risk and Veiled Fate, with eight steps, seven of them solo. Borrowed strength is the first growth rule to try
-- `scripts/set-a-watch-sim.mjs`: whole games, tuned to win rates people report on BGG. It treats every Ability card alike
 - `scripts/odds.mjs` computes every percentage and expected count on the Risk and Forest Shuffle sheets
 - `template/render.typ` now labels house rules as house rules. Before, anything not marked `fan` printed as official
 
@@ -54,27 +67,27 @@ Moved out: `docs/polling-tool.md` (a separate tool) and `docs/scoring-and-simula
 1. Compare the trigger cards and the table view on Clank!, then build only the winner for a second game
 1. Pax Pamir: play once with the goal cards face up, then note whether new players said their choices were their own
 1. Read the Risk pages in `docs/chrome-reading-list.md` with Claude in Chrome, starting with Empires and House rules 2018
-1. Paste or screenshot BGG threads, since BGG blocks automated reading. The most useful first:
+1. Read these BGG threads in Kyle's signed-in Chrome, since fetch tools are blocked. The most useful first:
    - Forest Shuffle 3250577 and 3173973 (deer and wolves), and file 281986 (goal cards)
    - Clank! 1666488 ("Lack of trashing mechanics and thoughts on buying variant", if it is about Clank!), and the variants forum for the Dungeon Row
    - Unstoppable 3445029 (the designer's strategy tips)
    - Pax Pamir 2936700 (official errata) and 2396530 (variations)
    - Files pages for Pax Pamir 2e aids (Crestfallen, calvinc71, senorcoo), Castles of Burgundy ("Setup Refresh & Player Aid"), and the Moon Colony Bloodbath two-page aid
 1. Work through `docs/scans-needed.md` as photos arrive, and tick each line when its `#gap` is closed
-1. Clank! house rules, once BGG can be read. Kyle remembers a conveyor belt for the row with two players, and discard rules that improve deck building. `teaches/clank/sources.md` lists what to extract. Then write each as a `°` patch with its price and its limit, and compare the dragon attacks per round before and after with a script like `scripts/odds.mjs`
+1. Clank! house rules, from BGG in Chrome. Kyle remembers a conveyor belt for the row with two players, and discard rules that improve deck building. `teaches/clank/sources.md` lists what to extract. Then write each as a `°` patch with its price and its limit, and compare the dragon attacks per round before and after with a script like `scripts/odds.mjs`
 1. Check the 7 Wonders Duel Agora and Pantheon patches against Kyle's copies. Kyle plans to play both solo and with two
-1. Look on BGG for community house rules and a fan solo mode for Veiled Fate. Set a Watch is done, and `teaches/set-a-watch/sources.md` lists what is unread
+1. Read the Swords of the Coin forums on BGG for Set a Watch, then look for community house rules and a fan solo mode for Veiled Fate. `teaches/set-a-watch/sources.md` lists what else is unread
 1. Pilot the chosen template ideas on Moon Colony Bloodbath first, then Pax Pamir. Edit `template/teach.typ` and `docs/teach-format.md` together. Decide where images live before adding a labeled diagram
 1. Open the Wingspan, Cascadia, Azul, Heat, and Root Learn to Play PDFs in a viewer. The research tools could not read their layouts
 1. Tighten the Wavelength ladder if a one-page card matters. It spills about four bullets onto page 2
 
-The branch `claude/hopeful-lamport-rxww6c` holds an earlier Long Shot teach and Looot edits. Main has newer versions of both, so compare before merging it.
+No PRs are open. The branch `claude/keen-ptolemy-ykildg` has newer Risk: Europe work than PR #10 (the simulator, `ideas.toml`, and `sources.md`). It merges into main without conflicts, so open a PR once its session is done.
 
 ## Constraints
 
 - Kyle commits. Do not stage, commit, or push unless Kyle authorizes it. Messages are Conventional Commits, one subject line, no body, no AI references. A cloud session loses its files when it ends, so it commits to its own `claude/` branch
 - Run `mise run format`, `mise run spell`, and `mise run build` before a commit. `scripts/build.sh` globs `teaches/*/*.typ` and `archive/*/*.typ`, so files in deeper folders are not built
-- Do not bypass the BGG Cloudflare check. Ask Kyle to paste threads instead
+- Do not bypass the BGG Cloudflare check. If it appears in Chrome, ask Kyle to paste threads instead
 - Label anything not in the official rulebook as a house rule or interpretation, and mark unverified values with `#gap`
 - Confirm game titles before naming files, because Kyle may mistype them
 - Do not pad Zoo Vadis, Veiled Fate, or Unstoppable with borrowed devices. They have almost no third-party material
