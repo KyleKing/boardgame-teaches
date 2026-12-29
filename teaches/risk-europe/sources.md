@@ -218,7 +218,7 @@ These are chances to win an attack with 12 coins of units, using double dice, 5,
 
 On defense, 6 footmen hold off 12 footmen 7% of the time, or 59% with 3 archers next door (1 per unit).
 
-In 200 simulated three-player games a rule, none of the new rules changed length or the number of battles by much. Whoever fights least won 42% with archers next door, against 35% without. That could be chance, but it's worth watching.
+In 200 simulated three-player games a rule, none of the new rules changed length or the number of battles by much. Whoever fights least won 42% with archers next door, against 35% without. That could be chance, but it's worth watching. `free-cities.typ` uses archers next door, with the limit.
 
 ## Tonight's guide
 

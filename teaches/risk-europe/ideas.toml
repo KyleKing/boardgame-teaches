@@ -207,7 +207,7 @@ sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 s
 [[ideas]]
 id = "archers-next-door"
 name = "Archers shoot from next door"
-status = "idea"
+status = "trial"
 rule = "Your archers in a territory touching a battle can roll in it, up to 1 for each of your units in the battle. You can lose them in place of units in the battle. You lose once you have no units in the battle itself. Each archer helps in one battle a round, and 1 unit always stays behind in their territory."
 why = "Archers get a job cavalry can't do, and they stop taking up room in small cities."
 drop_if = "Working out who can shoot slows battles down."
