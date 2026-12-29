@@ -205,6 +205,39 @@ source = "ours"
 sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 spoils=3"
 
 [[ideas]]
+id = "archers-next-door"
+name = "Archers shoot from next door"
+status = "idea"
+rule = "Your archers in a territory touching a battle can roll in it, up to 1 for each of your units in the battle. You can lose them in place of units in the battle. You lose once you have no units in the battle itself. Each archer helps in one battle a round, and 1 unit always stays behind in their territory."
+why = "Archers get a job cavalry can't do, and they stop taking up room in small cities."
+drop_if = "Working out who can shoot slows battles down."
+evidence = "With double dice, 3 archers next door help 6 footmen hold off 12 footmen 59% of the time, up from 7%. Attacking, they add about as much as 6 more footmen, and less than archers in the battle. Without the limit, 1 footman and 6 archers beat 8 footmen every time. With it, 31%. Whole games barely change."
+source = "Kyle"
+sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 trophy target=9 draft=deal start=4/1/1/0 gift=0/0/0/1 cover=stay absorb backing=1"
+
+[[ideas]]
+id = "cavalry-rides-out"
+name = "Cavalry can ride out"
+status = "idea"
+rule = "After any pass, a side with cavalry can leave for a connected territory of its own. Each cavalry takes 1 other unit along, and the rest are lost."
+why = "Losing a battle doesn't have to mean losing the whole army."
+drop_if = "People run from every battle, or nobody remembers they can."
+evidence = "Used about once in three simulated games, and game length doesn't change. Simulated players only leave below a 25% chance."
+source = "Kyle"
+sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 trophy target=9 draft=deal start=4/1/1/0 gift=0/0/0/1 escape=0.25"
+
+[[ideas]]
+id = "cavalry-two-steps"
+name = "Cavalry moves two"
+status = "idea"
+rule = "When you Expand, cavalry can go 2 territories if the first is yours."
+why = "Cavalry reaches places footmen can't."
+drop_if = "Nobody can defend their edges."
+evidence = "Battles between people go from 4.9 to 5.3 a game, which could be chance."
+source = "ours"
+sim = "mercenaries=none guards lines=2 volley=2 castle=miss coronation=0 cap=6 spare=2 trophy target=9 draft=deal start=4/1/1/0 gift=0/0/0/1 gallop"
+
+[[ideas]]
 id = "withdraw"
 name = "Withdraw"
 status = "idea"
