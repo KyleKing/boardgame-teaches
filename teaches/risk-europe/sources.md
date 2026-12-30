@@ -272,3 +272,18 @@ Earlier runs had simulated players judge every fight by the official odds, so ne
 **Icons.** From [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recolored and placed on shields: swordman by Cathelineau, bowman, queen-crown, and crossed-swords by Lorc, mounted-knight by Skoll, and catapult by HeavenlyDog. The castle, dice, and marks are ours.
 
 Raw excerpts: `research/cache/risk-europe/`.
+
+## Free cities against the other ways to play
+
+Simulated 2026-12-29, 200 games a row, stopping the official game after round 8:
+
+| Players | Rules       | Rounds | Battles | Cities taken from players | Leader at halfway wins |
+| ------- | ----------- | ------ | ------- | ------------------------- | ---------------------- |
+| 3       | mercenaries | 5.9    | 5.1     | 1.9                       | 71%                    |
+| 3       | free cities | 5.3    | 8.5     | 2.9                       | 53%                    |
+| 2       | mercenaries | 6.6    | 3.7     | 0.9                       | 72%                    |
+| 2       | free cities | 5.7    | 6.4     | 1.3                       | 66%                    |
+
+Mercenary bids are random in the simulator, so it can't judge the bidding. `ideas.toml` has the rules used for free cities under its latest `sim` line.
+
+Empires (S14) is still unread. Copies on [Tesera](https://tesera.ru/images/items/1208202/Risk_Europe_Empires.pdf) and [Scribd](https://www.scribd.com/document/866776162/Risk-Europe-Empires) also check for a browser, so open one in Chrome. A search summary says that it plays to 7 crowns, pays the tax value for taking an empire's city, puts a castle only in the capital, and adds a second empire for two players.

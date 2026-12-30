@@ -6,7 +6,7 @@ run = "scripts/build.sh"
 description = "Format Typst, markdown, and TOML sources"
 run = [
   "typstyle -i teaches archive template",
-  "uvx --with mdformat-footnote --with mdformat-gfm --with mdformat-toc mdformat README.md docs",
+  "uvx --with mdformat-footnote --with mdformat-front-matters --with mdformat-gfm --with mdformat-toc mdformat README.md docs .claude/skills",
   "taplo format mise.toml 'teaches/*/*.toml'",
 ]
 

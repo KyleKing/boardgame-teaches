@@ -6,8 +6,8 @@ import "package://github.com/jdx/hk/releases/download/v1.54.0/hk@1.54.0#/Builtin
 
 min_hk_version = "1.54.0"
 
-// exports/ archives drafts verbatim and mdformat turns skill frontmatter into headings
-exclude = List("exports/**", ".claude/skills/**")
+// exports/ archives drafts verbatim
+exclude = List("exports/**")
 
 local linters = new Mapping<String, Step> {
   ["check-added-large-files"] = Builtins.check_added_large_files
@@ -16,8 +16,8 @@ local linters = new Mapping<String, Step> {
   ["mdformat"] {
     glob = "*.md"
     check =
-      "uvx --with mdformat-footnote --with mdformat-gfm --with mdformat-toc mdformat --check {{files}}"
-    fix = "uvx --with mdformat-footnote --with mdformat-gfm --with mdformat-toc mdformat {{files}}"
+      "uvx --with mdformat-footnote --with mdformat-front-matters --with mdformat-gfm --with mdformat-toc mdformat --check {{files}}"
+    fix = "uvx --with mdformat-footnote --with mdformat-front-matters --with mdformat-gfm --with mdformat-toc mdformat {{files}}"
   }
   ["mixed-line-ending"] = Builtins.mixed_line_ending
   ["newlines"] = Builtins.newlines

@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: find-teach-sources description: Find and cite sources for a board game Teach script, balance tips, or expansion patch. Use when researching how to teach a game, what the rulebook says, community balance findings, or house rules, from rulebooks, YouTube teach transcripts, BoardGameGeek threads and files, and review sites. Produces a sources.md and a gitignored local cache.
+---
+name: find-teach-sources
+description: Find and cite sources for a board game Teach script, balance tips, or expansion patch. Use when researching how to teach a game, what the rulebook says, community balance findings, or house rules, from rulebooks, YouTube teach transcripts, BoardGameGeek threads and files, and review sites. Produces a sources.md and a gitignored local cache.
+---
 
 # Find teach sources
 
