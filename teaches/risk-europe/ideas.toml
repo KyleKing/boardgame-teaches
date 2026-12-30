@@ -493,6 +493,38 @@ why = "More choice in a fight."
 evidence = "Not tested. Without dice it stops being Risk."
 source = "Kemet, from memory"
 
+[[ideas]]
+id = "loot-dice"
+name = "Loot dice"
+status = "idea"
+rule = "When you beat the guards of a free city, roll 1 die and take that many coins on top of the tax value."
+why = "Guards should be worth the trouble, and a roll is more fun than a fixed payment."
+drop_if = "Nobody attacks a city they'd have left alone, or someone buys a crown card straight from a lucky roll."
+evidence = "On the free cities rules, almost no change over 150 games a cell. With three players, 8.8 battles against 9.1, and 2.7 cities taken from players against 3.0. Two dice do no more than one. It has to earn its place by being fun."
+source = "Tom Kalhagen's Empires, S14, with 2 dice for a city"
+sim = "dice=1"
+
+[[ideas]]
+id = "barbarian-camps"
+name = "Barbarian camps"
+status = "idea"
+rule = "Before anyone picks a city, put 2 footmen and 2 archers on 3 random territories without a city. Beat a camp and its 4 units are replaced by yours. A camp that wins gains 1 footman."
+why = "More to fight over early, and a way to grow without attacking a player."
+drop_if = "Players farm the camps and leave each other alone."
+evidence = "On the free cities rules, more battles, from 9.1 to 9.5 with three players and from 6.7 to 7.8 with two. But fewer cities are taken from players, 2.3 against 3.0 with three, so camps give people a reason to avoid each other."
+source = "Tom Kalhagen's Empires, S14, simplified"
+sim = "camps=3"
+
+[[ideas]]
+id = "rival-kingdoms"
+name = "Rival kingdoms"
+status = "trial"
+rule = "Rivals with their own order cards, a ruler, and a list of moves take the empty seats. Play alone against two, or with two people and one."
+why = "The Regents were built for the old rules. They ignored archers, supporting fire, Siege Assaults, and strength."
+drop_if = "You stop to interpret the same step twice in one game."
+evidence = "Alone, a simulated player wins 50% on Easy, 29% on Normal, 24% on Hard, and 17% on Cruel. Two people win 79%, 62%, 56%, and 49%. About 5 rounds and 8 or 9 battles."
+source = "ours, printed on solo.typ"
+
 # One entry per session, newest last. No names.
 [[log]]
 date = 2026-12-29                                                                                                                                                                                                                                                                                             # when it was reported

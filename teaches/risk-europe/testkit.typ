@@ -13,7 +13,9 @@
   margin: (x: 0.55in, top: 0.5in, bottom: 0.55in),
   footer: context {
     set text(size: 9pt, fill: muted)
-    [#link(<plan>)[Plan] #h(8pt) #link(<bench>)[Bench] #h(8pt) #link(
+    [#link(<plan>)[Plan] #h(8pt) #link(<free>)[Free cities] #h(8pt) #link(
+        <bench>,
+      )[Bench] #h(8pt) #link(
         <mid3>,
       )[Mid 3P] #h(8pt) #link(<mid4>)[Mid 4P] #h(8pt) #link(<end3>)[End 3P] #h(
         8pt,
@@ -75,6 +77,8 @@
 )
 
 = Test kit: find the obvious problems first <plan>
+
+For the free cities rules, solo play, loot dice, and camps, go to #link(<free>)[*Free cities*]. The rest of this page tests rules for the official game.
 
 Try each rule in the smallest piece of play that could kill it. *Stop as soon as a drop rule comes true.* Minutes are limits, not predictions.
 
@@ -440,6 +444,77 @@ Date #box(width: 1.2in, line(length: 100%, stroke: hairline)) #h(6pt) Players #b
   [Would the table play this version again? What one thing would they change?],
   0.95in,
 )
+
+#pagebreak()
+= Free cities: solo, loot dice, and camps <free>
+
+Play with `free-cities.typ` and `solo.typ`. Steps 1 to 3 need nobody else. Add loot dice and camps one at a time, so you know which one changed the game.
+
+#table(
+  columns: (auto, 1.25fr, auto, 2fr, 2fr),
+  align: (center + horizon, left, center, left, left),
+  table.header([], [*Step*], [*Limit*], [*Play*], [*Drop or change it if*]),
+  tick,
+  [*1. A rival's turns* \ you],
+  [30 min],
+  [Solo setup on Normal, then rounds 1 and 2],
+  [You stop to interpret the same step twice],
+
+  tick,
+  [*2. Loot dice* \ you],
+  [20 min],
+  [Keep that board. Play round 3 with loot dice],
+  [You attack nothing you'd have left alone, or a roll buys a crown card],
+
+  tick,
+  [*3. Camps* \ you],
+  [40 min],
+  [Set up again with 3 camps and play rounds 1 and 2],
+  [Everyone farms camps and nobody attacks a kingdom],
+
+  tick,
+  [*4. Full solo game* \ you],
+  [2 hours],
+  [Six rounds, with whatever survived],
+  [Running the rivals takes longer than your own turns],
+
+  tick,
+  [*5. Group game* \ 2 or 3 people],
+  [2 hours],
+  [The booklet, with whatever survived],
+  [It drags, or nobody wants to play again],
+)
+
+== The rules under test
+
+#for id in ("rival-kingdoms", "loot-dice", "barbarian-camps") {
+  let i = idea(id)
+  block(above: 7pt, below: 0pt)[*#i.name.* #i.rule]
+}
+
+#v(4pt)
+#small[Simulated odds of beating a camp: 35% with 5 footmen and 75% with 9. A free city's guards: 38% and 82%.]
+
+#pagebreak()
+== Free cities log
+
+Date #box(width: 1.2in, line(length: 100%, stroke: hairline)) #h(6pt) People #box(width: 0.6in, line(length: 100%, stroke: hairline)) #h(6pt) Rulers #box(width: 1.7in, line(length: 100%, stroke: hairline)) #h(6pt) Difficulty #box(width: 1in, line(length: 100%, stroke: hairline))
+
+#tick loot dice #h(9pt) #tick camps #h(9pt) #small[Write crowns for each kingdom at the end of the round. Tally the rest.]
+
+#table(
+  columns: (auto, 1fr, 1fr, ..range(3).map(_ => 0.65fr), 1fr, 1fr, 1fr),
+  rows: (auto, ..range(6).map(_ => 0.46in)),
+  align: center + horizon,
+  [*Round*], [*Starts*], [*Ends*], [*A*], [*B*], [*C*],
+  [*Player \ attacked*], [*Guards \ attacked*], [*Camps \ attacked*],
+  ..range(1, 7).map(n => ([#n], ..range(8).map(_ => []))).flatten(),
+)
+
+#box-for([Which step on a rival's page did you have to interpret?], 1in)
+#box-for([Did a rival do something silly? What was on the board?], 1in)
+#box-for([Loot dice and camps: did they change what you attacked?], 0.9in)
+#box-for([Who won, and when did you know?], 0.6in)
 
 #pagebreak()
 = Verdicts <verdicts>

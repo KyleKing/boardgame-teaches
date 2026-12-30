@@ -6,7 +6,7 @@
   legend: false,
 )
 
-A Regent rules a kingdom, buys crowns, and can win. Nobody bids for it.
+A Regent rules a kingdom, buys crowns, and can win. Nobody bids for it. This version goes with the official setup for four kingdoms. For the free cities rules, use `solo.typ`.
 
 #section[Set up]
 
