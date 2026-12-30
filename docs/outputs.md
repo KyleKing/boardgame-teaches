@@ -32,7 +32,7 @@ Portrait text is about 13% larger on a mini. If the landscape text is hard to re
 Three kinds of sheet keep their own shape and are built once:
 
 - The test kits are for writing on, so they stay letter portrait
-- `risk-europe/tonight.typ` and `unstoppable/reference.typ` are drawn for portrait. They could move later
+- `unstoppable/reference.typ` is drawn for portrait. It could move later
 - Cards, score sheets, and boxes to cut out are only for printing, so they aren't in iCloud Drive
 
 A comment near the top of the sheet says so: `// outputs: ipad` or `// outputs: print`. A sheet without one gets both.

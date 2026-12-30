@@ -102,27 +102,27 @@ mise run spell            # typos
 
 ## Games
 
-| Game                  | Status                                                           |
-| --------------------- | ---------------------------------------------------------------- |
-| 7 Wonders Duel        | final, Agora and Pantheon not checked against my copies          |
-| Bullet                | draft, gaps in the smaller sets                                  |
-| Cavern Shuffle        | draft, final difficulty unconfirmed                              |
-| Clank!                | new, Master Thief Edition with Wandering Monsters                |
-| Deception             | ready for a table test                                           |
-| Decrypto              | final, ready for a table test                                    |
-| Forest Shuffle        | ready for a table test, with a sheet for playing every expansion |
-| Gather Your Party     | ready for a table test                                           |
-| Long Shot             | draft, needs the odds column from the player board               |
-| Looot                 | final, our own rulings marked °                                  |
-| Moon Colony Bloodbath | draft, gaps marked on the sheet                                  |
-| Pax Pamir 2e          | corrected against the rulebook, with optional goal cards         |
-| Risk: Europe          | `tonight.typ` played once, `free-cities.typ` and `solo.typ` next |
-| Set a Watch           | ready for a table test, with an unplayed growth variant          |
-| Sky Team              | new, with every module and Turbulence                            |
-| Take Time             | draft, Mirage rules unread                                       |
-| Unstoppable           | Harbinger only, with a drawn two-player reference                |
-| Veiled Fate           | ready for a table test, with practice, solo, and Tribunal sheets |
-| Wavelength            | final, ready for a table test                                    |
+| Game                  | Status                                                            |
+| --------------------- | ----------------------------------------------------------------- |
+| 7 Wonders Duel        | final, Agora and Pantheon not checked against my copies           |
+| Bullet                | draft, gaps in the smaller sets                                   |
+| Cavern Shuffle        | draft, final difficulty unconfirmed                               |
+| Clank!                | new, Master Thief Edition with Wandering Monsters                 |
+| Deception             | ready for a table test                                            |
+| Decrypto              | final, ready for a table test                                     |
+| Forest Shuffle        | ready for a table test, with a sheet for playing every expansion  |
+| Gather Your Party     | ready for a table test                                            |
+| Long Shot             | draft, needs the odds column from the player board                |
+| Looot                 | final, our own rulings marked °                                   |
+| Moon Colony Bloodbath | draft, gaps marked on the sheet                                   |
+| Pax Pamir 2e          | corrected against the rulebook, with optional goal cards          |
+| Risk: Europe          | Official rules played once, `free-cities.typ` and `solo.typ` next |
+| Set a Watch           | ready for a table test, with an unplayed growth variant           |
+| Sky Team              | new, with every module and Turbulence                             |
+| Take Time             | draft, Mirage rules unread                                        |
+| Unstoppable           | Harbinger only, with a drawn two-player reference                 |
+| Veiled Fate           | ready for a table test, with practice, solo, and Tribunal sheets  |
+| Wavelength            | final, ready for a table test                                     |
 
 ### Archived
 

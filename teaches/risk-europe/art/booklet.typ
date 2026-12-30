@@ -15,9 +15,8 @@
 )
 #import "art.typ": (
   arrow, at, away, block-arrow, castle, crown, die, gold, hit-faces, hot, ink,
-  mid, nope, tick, unit, wash,
+  mid, nope, stripes, tick, unit, wash,
 )
-#import "panels.typ": stripes
 #import "theme.typ": achievement, display, double-rule, emblem, initial, numeral
 
 // ---------- the grid ----------
