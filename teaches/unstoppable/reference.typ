@@ -1,3 +1,4 @@
+// outputs: ipad
 #import "art/draw.typ": *
 
 #set page(

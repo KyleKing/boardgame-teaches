@@ -90,7 +90,7 @@ export const RULES = {
   snap: null, // [rounds]: also return the board after these rounds
   luck: true, // false: battles go to the likelier winner
   noise: 0.3, // how badly players judge a plan, or one value per player
-  regents: 0, // card-driven opponents that replace the mercenaries (regent.typ)
+  regents: 0, // card-driven opponents that replace the mercenaries (retired, see ideas.toml)
   regent: {}, // changes to REGENT
   garrison: 0, // neutral footmen in every city left empty at setup
   guards: false, // free cities defend themselves, driven by GUARD (needs mercenaries=none)

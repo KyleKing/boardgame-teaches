@@ -1,4 +1,4 @@
-// Art for the Risk: Europe panels. Marks are drawn on a 24 x 24 grid and scaled.
+// Art for the Risk: Europe sheets. Marks are drawn on a 24 x 24 grid and scaled.
 //
 // Reading code, the same on every panel:
 //   black shield = attacker, white shield = defender
@@ -298,31 +298,8 @@
   )))
 }
 
-// Numbered rank badge.
-#let badge(n, size: 22pt) = box(width: size, height: size, {
-  place(circle(radius: size / 2, fill: ink))
-  place(center + horizon, text(
-    fill: paper,
-    weight: "bold",
-    size: size * 0.64,
-    top-edge: "cap-height",
-    bottom-edge: "baseline",
-    number-type: "lining",
-    str(n),
-  ))
-})
-
-// A small army: row(("footman", 3), ("archer", 1), side: "def")
-#let army(..groups, side: "atk", size: 17pt, gap: 1pt, per-row: 6) = {
-  let all = groups
-    .pos()
-    .map(((kind, n)) => range(n).map(_ => unit(kind, side: side, size: size)))
-    .flatten()
-  grid(columns: calc.min(per-row, calc.max(1, all.len())), gutter: gap, ..all)
-}
-
-// Straight block arrow. Solid = Expand, hollow = Manoeuvre.
-#let block-arrow(from, to, w: 7pt, head: 15pt, hollow: false) = {
+// Straight block arrow, for moves.
+#let block-arrow(from, to, w: 7pt, head: 15pt) = {
   let ((x1, y1), (x2, y2)) = (from, to)
   let a = calc.atan2((x2 - x1).pt(), (y2 - y1).pt())
   let len = (
@@ -334,7 +311,7 @@
   )
   let n = len - head * 0.85
   place(top + left, polygon(
-    fill: if hollow { paper } else { ink },
+    fill: ink,
     stroke: (paint: ink, thickness: 1.4pt, join: "round"),
     q(0pt, -w / 2),
     q(n, -w / 2),
@@ -346,15 +323,8 @@
   ))
 }
 
-// Barred circle: not allowed. The red cross stays reserved for losses.
-#let barred(size: 22pt) = box(width: size, height: size, {
-  let t = size * 0.13
-  let r = size / 2 - t / 2
-  let d = r * 0.7071
-  place(center + horizon, circle(radius: r, fill: paper, stroke: t + ink))
-  place(top + left, line(
-    start: (size / 2 - d, size / 2 - d),
-    end: (size / 2 + d, size / 2 + d),
-    stroke: t + ink,
-  ))
+// Fills a disputed territory.
+#let stripes = tiling(size: (7pt, 7pt), {
+  place(rect(width: 7pt, height: 7pt, fill: paper))
+  place(line(start: (0pt, 7pt), end: (7pt, 0pt), stroke: 1pt + luma(72%)))
 })

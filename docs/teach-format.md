@@ -38,6 +38,7 @@ Let the sort follow the game rather than forcing one scheme.
   `[3P]` for player count, `[Rome]` for a faction offset.
   Read the line that applies, skip the rest
 - `°` marks a house rule folded into the text, with a one-line footnote.
+  It prints as a small shield with an H.
   It exists so the teacher can answer "that's not in the rulebook" instantly, and
   players never notice it
 - `⟨check rulebook⟩` marks a value I could not verify.
@@ -85,11 +86,9 @@ in `teaches/<game>/` or `archive/<game>/` imports it.
 Native Typst won over markdown-plus-Pandoc because the content types carry
 semantics (verbatim vs beat vs branch) that markdown flattens.
 
-Panels are half-letter (5.5 × 8.5 in), so printing two-up on a duplex letter
-sheet gives a half-fold booklet with no imposition tooling.
-For other fold styles, impose the PDF afterward:
-`pdfimpose` names fold schemas directly, and `pdfjam --booklet true` covers the
-half-fold.
+Printed panels are half-letter (5.5 × 8.5 in), and the build folds them into a
+booklet with `template/fold.typ`.
+The same source also makes a landscape iPad page. See `outputs.md`.
 The consequence for authoring is a fixed panel budget per game rather than
 free-flowing text, which forces the editing a Teach needs anyway.
 

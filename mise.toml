@@ -3,8 +3,12 @@
 TYPST_FONT_PATHS = "{{config_root}}/template/fonts"
 
 [tasks.build]
-description = "Compile changed teach sheets to out/ as print-ready PDFs, or every sheet with --all"
+description = "Build changed sheets for the iPad and for printing, or every sheet with --all"
 run = "scripts/build.sh"
+
+[tasks.changes]
+description = "Show what changed since a printout, e.g. mise run changes risk-europe 2027-01-02 a1b2c3d"
+run = "scripts/changes.sh"
 
 [tasks.format]
 description = "Format Typst, markdown, and TOML sources"
@@ -23,8 +27,8 @@ description = "Spell-check all sources with typos"
 run = "typos"
 
 [tasks.watch]
-description = "Watch one game and recompile on save, e.g. mise run watch wavelength"
-run = 'game="{{arg(name="game")}}" && for d in teaches archive; do if [ -d "$d/$game" ]; then [ "$d" = archive ] && o=out/archive || o=out; mkdir -p "$o"; exec typst watch --root . "$d/$game/$game.typ" "$o/$game.pdf"; fi; done; echo "no game called $game" >&2; exit 1'
+description = "Watch one game and recompile the iPad pages on save, e.g. mise run watch wavelength"
+run = 'game="{{arg(name="game")}}" && for d in teaches archive; do if [ -d "$d/$game" ]; then mkdir -p out/watch; exec typst watch --root . --input target=ipad "$d/$game/$game.typ" "out/watch/$game.pdf"; fi; done; echo "no game called $game" >&2; exit 1'
 
 [tools]
 taplo = "latest"

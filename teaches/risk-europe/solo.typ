@@ -1,23 +1,18 @@
 // Rival kingdoms for the free cities rules: play alone against two, or fill an
 // empty seat. A house rule on trial. The rivals are COURT and RULERS in
 // scripts/risk-europe-sim.mjs, so change both together.
-// Three landscape letter sheets, two pages to a side.
-#import "../../template/teach.typ": hairline, muted
-#import "art/art.typ": arrow, at, castle, gold, ink, mid, unit, wash
-#import "art/booklet.typ": (
-  body-w, captions, cell-inset, coin, gap, icon, label-w, lead, move, page-h,
-  page-w, part, rows, ruled, run, sheet, small, strip,
-)
-#import "art/theme.typ": arms, display, double-rule, numeral
+// Seven pages, so the printed booklet has a blank back. The two pages you use on a
+// rival's turn face each other, and the rulers can be cut out without losing a rule.
+#import "../../template/teach.typ": muted, next-column, see
+#import "art/art.typ": arrow, at, castle, ink, mid, unit
+#import "art/booklet.typ": *
+#import "art/theme.typ": arms, display, numeral
 
-#set document(title: "Risk: Europe rival kingdoms")
-#set page(width: 2 * page-w, height: page-h, margin: 0pt)
-#set text(font: "Libertinus Serif", size: 11.5pt, number-type: "lining")
-#set par(justify: false, leading: 0.5em, spacing: 0.75em)
+#show: booklet.with(title: "Risk: Europe rival kingdoms")
 
-// ---------- 1: setup ----------
+// ---------- setup ----------
 
-#let setup = sheet(1, left-side: true, [Rival kingdoms], mark: "throne")[
+#sheet("Setup", [Rival kingdoms], mark: "throne")[
   #lead[P][lay alone against two rivals, or with two people and one rival. Rivals can win. Use the booklet's rules for three players, and change only what's here.]
   #rows(
     open: true,
@@ -27,7 +22,7 @@
     ),
     (
       [Rulers],
-      [Shuffle the four ruler cards from page 5 and deal one to each rival. The ruler changes one rule],
+      [Shuffle the four ruler cards from #see("Rulers") and deal one to each rival. The ruler changes one rule],
     ),
     ([First player], [Draw a color at random. Nobody bids]),
     (
@@ -39,10 +34,11 @@
       [Deal the second cities, place the units and guards, and collect coins as usual. A rival's units all start in its cities],
     ),
   )
+  #next-column
   #part[Difficulty]
   #let level(name, price, one, two) = (strong(name), price, one, two)
   #grid(
-    columns: (label-w + gap, 1fr, 62pt, 62pt),
+    columns: (60pt, 1fr, 46pt, 46pt),
     align: (left + horizon, left + horizon, center + horizon, center + horizon),
     inset: cell-inset(),
     stroke: ruled(),
@@ -64,9 +60,9 @@
   The card still costs 10. The percentages are how often a person won in 1,500 simulated games, and even odds are 33% and 67%. Nobody has played this at a table yet.
 ]
 
-// ---------- 2: the round and battles ----------
+// ---------- the round and battles ----------
 
-#let turns = sheet(2, left-side: false, [Each round], mark: "quill")[
+#sheet("Round", [Each round], mark: "quill")[
   #let step(n, name, body) = (numeral(n, size: 21pt), [*#name* \ #body])
   #grid(
     columns: (28pt, 1fr),
@@ -86,7 +82,7 @@
     ..step(
       3,
       [Play the cards in turn order],
-      [On a rival's turn, find its card on page 3. If the card moves units, use page 4],
+      [On a rival's turn, find its card on #see("Its card"). If the card moves units, use #see("Moving")],
     ),
     ..step(
       4,
@@ -94,7 +90,13 @@
       [After round 3, shuffle all 8 of a rival's cards again],
     ),
   )
-  #part[Battles with a rival]
+  #part[What a rival ignores]
+  A rival doesn't use city bonuses, except the 2 crowns in Rome. It scores crowns, gets permanent ones, and can be knocked out the same way you can.
+]
+
+// ---------- battles ----------
+
+#sheet("Battles", [Battles with a rival], mark: "swords")[
   #rows(
     (
       [Rolling],
@@ -117,20 +119,38 @@
       [If a rival has it, roll to see which battle comes first],
     ),
   )
-  #part[What a rival ignores]
-  A rival doesn't use city bonuses, except the 2 crowns in Rome. It scores crowns, gets permanent ones, and can be knocked out the same way you can.
+  #next-column
+  #part[What to expect]
+  #rows(
+    (
+      [Length],
+      [5 rounds and 8 or 9 battles in a simulated game alone. We haven't timed one],
+    ),
+    (
+      [Hardest rulers],
+      [You win 25% of games against two Bankers or two Warlords, 28% against two Foxes, and 33% against two Masons, all on Normal],
+    ),
+    (
+      [Your edge],
+      [The simulated player never looks at a rival's face-up card. You can, so expect to do a little better],
+    ),
+    (
+      [If it's unclear],
+      [Do what hurts you most, and write down the question],
+    ),
+  )
 ]
 
-// ---------- 3: what each card does ----------
+// ---------- what each card does ----------
 
 #let card-row(count, name, does) = (
   [#display(15pt, name) \ #text(size: small, fill: muted)[#count in the deck]],
   does,
 )
-#let orders = sheet(3, left-side: true, [A rival's card], mark: "scroll")[
+#sheet("Its card", [A rival's card], mark: "scroll")[
   #lead(
     below: 10pt,
-  )[I][ts *front city* is the one next to the strongest enemy army. Guards count as enemies, and page 4 shows how to count strength.]
+  )[I][ts *front city* is the one next to the strongest enemy army. Guards count as enemies, and #see("Moving") shows how to count strength.]
   #grid(
     columns: (label-w + gap, 1fr),
     inset: cell-inset(open: true),
@@ -175,10 +195,10 @@
   )
 ]
 
-// ---------- 4: moving ----------
+// ---------- moving ----------
 
 #let ladder = {
-  let (x0, bw) = (13pt, body-w - 13pt)
+  let (x0, bw) = (13pt, column-w - 13pt)
   let (tall, step) = (38pt, 13pt)
   let y(n) = (n - 1) * (tall + step)
   let items = (
@@ -188,7 +208,7 @@
     ),
     (
       [An enemy city it can beat],
-      [Whoever has the most crowns, then as above. Free cities last],
+      [The leader's, then as above. Free cities last],
     ),
     (
       [Empty land next to a city it doesn't own],
@@ -203,7 +223,7 @@
       [Its strongest army with no enemy next to it goes up to 2 steps, to its own territory facing the strongest enemy],
     ),
   )
-  box(width: body-w, height: y(5) + tall + 8pt, {
+  box(width: column-w, height: y(5) + tall + 8pt, {
     for (i, (name, note)) in items.enumerate() {
       let n = i + 1
       let h = if n == 5 { tall + 8pt } else { tall }
@@ -234,12 +254,7 @@
     }
   })
 }
-#let moving = sheet(
-  4,
-  left-side: false,
-  [Where a rival moves],
-  mark: "cavalry",
-)[
+#sheet("Moving", [Where a rival moves], mark: "cavalry")[
   #lead(
     below: 9pt,
   )[G][o down the list and do the first thing one of its armies can do. If several can, send the strongest. Roll for ties.]
@@ -275,61 +290,9 @@
   )
 ]
 
-// ---------- 5: the rulers ----------
+// ---------- a worked example ----------
 
-#let (card-w, card-h) = (2.3in, 3.45in)
-#let cut = (paint: luma(60%), thickness: 0.6pt, dash: "dashed")
-#let ruler(kind, name, motto, rule) = box(
-  width: card-w,
-  height: card-h,
-  stroke: cut,
-  inset: 8pt,
-  {
-    place(rect(
-      width: 100%,
-      height: 100%,
-      radius: 6pt,
-      stroke: 1.2pt + ink,
-    ))
-    place(center + horizon, rect(
-      width: 100% - 6pt,
-      height: 100% - 6pt,
-      radius: 4pt,
-      stroke: 0.4pt + ink,
-    ))
-    set align(center)
-    block(inset: (x: 11pt, top: 14pt), stack(
-      spacing: 9pt,
-      arms(kind, size: 88pt),
-      display(23pt, top-edge: "cap-height", bottom-edge: "baseline", name),
-      text(size: small, style: "italic", motto),
-      line(length: 100%, stroke: 0.5pt + ink),
-      rule,
-    ))
-  },
-)
-#let rulers = sheet(5, left-side: true, [Rulers], mark: "lion")[
-  #grid(
-    columns: 2,
-    ruler("chest", [The Banker], [Everything has a price])[
-      Buys a crown card with 11 coins on Normal, and for only 6 on Hard or Cruel. Leave out on Easy
-    ],
-    ruler("lion", [The Warlord], [Fortune favors the bold])[
-      Attacks when its strength is equal to the defenders' or higher
-    ],
-
-    ruler("tower", [The Mason], [Stone outlasts kings])[
-      Starts with a castle in both cities, and leaves 3 units in a city when it moves
-    ],
-    ruler("fox", [The Fox], [Why storm a gate that's open?])[
-      Attacks the weakest city it can beat, whoever owns it
-    ],
-  )
-]
-
-// ---------- 6: a worked example ----------
-
-#let practice = sheet(6, left-side: false, [A practice turn], mark: "tent")[
+#sheet("Practice", [A practice turn], mark: "tent")[
   #lead(
     below: 10pt,
   )[T][he rival holds Paris and plays Fortify. Next door are a free city and some empty land that borders it.]
@@ -340,13 +303,23 @@
         31,
         "other",
         [free city],
-        run(size: 21pt, side: "def", ("footman", 3), ("cavalry", 1)),
+        run(
+          size: 17pt,
+          side: "def",
+          ("footman", 3),
+          ("cavalry", 1),
+        ),
       ),
       (
         48,
         "yours",
         [Paris],
-        run(size: 21pt, ("footman", 4), ("archer", 1), ("cavalry", 1)),
+        run(
+          size: 17pt,
+          ("footman", 4),
+          ("archer", 1),
+          ("cavalry", 1),
+        ),
       ),
       (21, "other", [empty], none),
     ),
@@ -380,33 +353,71 @@
   )
   #v(2pt)
   Without the 3 footmen, only 6 could go. That's 1 short, so it would take the empty land.
-  #part[What to expect]
-  #rows(
-    (
-      [Length],
-      [5 rounds and 8 or 9 battles in a simulated game alone. We haven't timed one],
-    ),
-    (
-      [Hardest rulers],
-      [You win 25% of games against two Bankers or two Warlords, 28% against two Foxes, and 33% against two Masons, all on Normal],
-    ),
-    (
-      [Your edge],
-      [The simulated player never looks at a rival's face-up card. You can, so expect to do a little better],
-    ),
-    (
-      [If it's unclear],
-      [Do what hurts you most, and write down the question],
-    ),
+  #next-column
+  #part[Our games]
+  #let line = ([], [], [], [], [])
+  #grid(
+    columns: (1fr, 1.3fr, 1.7fr, 1.3fr, 0.8fr),
+    inset: (x, y) => (y: if y == 0 { 4pt } else { 10pt }),
+    stroke: ruled(),
+    ..([Date], [Difficulty], [Rulers], [Who won], [Time]).map(t => text(
+      size: small,
+      fill: muted,
+      t,
+    )),
+    ..line, ..line, ..line,
+    grid.cell(colspan: 5, []),
   )
 ]
 
-#let side(l, r) = grid(
-  columns: (page-w, page-w),
-  l, r,
+// ---------- the rulers ----------
+
+#let (card-w, card-h) = (1.98in, 3.35in)
+#let cut = (paint: luma(60%), thickness: 0.6pt, dash: "dashed")
+#let ruler(kind, name, motto, rule) = box(
+  width: card-w,
+  height: card-h,
+  stroke: cut,
+  inset: 6pt,
+  {
+    place(rect(
+      width: 100%,
+      height: 100%,
+      radius: 6pt,
+      stroke: 1.2pt + ink,
+    ))
+    place(center + horizon, rect(
+      width: 100% - 6pt,
+      height: 100% - 6pt,
+      radius: 4pt,
+      stroke: 0.4pt + ink,
+    ))
+    set align(center)
+    block(inset: (x: 9pt, top: 13pt), stack(
+      spacing: 9pt,
+      arms(kind, size: 78pt),
+      display(23pt, top-edge: "cap-height", bottom-edge: "baseline", name),
+      text(size: small, style: "italic", motto),
+      line(length: 100%, stroke: 0.5pt + ink),
+      rule,
+    ))
+  },
 )
-#side[#setup <p1>][#turns]
-#pagebreak()
-#side(orders, moving)
-#pagebreak()
-#side(rulers, practice)
+#let court = (
+  ruler("chest", [The Banker], [Everything has a price])[
+    Buys a crown card with 11 coins on Normal, and for only 6 on Hard or Cruel. Leave out on Easy
+  ],
+  ruler("lion", [The Warlord], [Fortune favors the bold])[
+    Attacks when its strength is equal to the defenders' or higher
+  ],
+  ruler("tower", [The Mason], [Stone outlasts kings])[
+    Starts with a castle in both cities, and leaves 3 units in a city when it moves
+  ],
+  ruler("fox", [The Fox], [Why storm an open gate?])[
+    Attacks the weakest city it can beat, whoever owns it
+  ],
+)
+#sheet("Rulers", [Rulers], mark: "lion", align(
+  center,
+  grid(columns: 2, ..court),
+))

@@ -8,11 +8,16 @@
   align(center, body),
 )
 #let to = sym.arrow.r
-#let flow(between: to, ..steps) = align(center, stack(
-  dir: ltr,
-  spacing: 5pt,
-  ..steps.pos().intersperse(align(horizon, between)),
-))
+// Shrinks to fit the narrower column on the iPad.
+#let flow(between: to, ..steps) = layout(room => {
+  let row = stack(
+    dir: ltr,
+    spacing: 5pt,
+    ..steps.pos().intersperse(align(horizon, between)),
+  )
+  let fit = calc.min(100%, room.width / measure(row).width * 100%)
+  align(center, scale(fit, reflow: true, row))
+})
 
 #show: teach-sheet.with(
   title: [Risk: Europe],

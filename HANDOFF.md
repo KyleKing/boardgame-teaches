@@ -30,7 +30,8 @@ Kyle asked to pick these up then. Each has a `tk` reminder.
 - `scripts/set-a-watch-sim.mjs`: whole games, tuned to win rates people report on BGG. It treats every Ability card alike
 - `docs/visual-guides.md`: Sky Team setup cards, Clank! trigger cards, and an iPad table view, with ideas for an app. None used at a table. The table view was opened in desktop Chrome, and not yet on an iPad
 - `unstoppable/reference.typ`: a drawn two-player reference meant to replace the rulebook at the table. The drawing code is in `unstoppable/art/draw.typ`
-- `scripts/build.sh` rebuilds only the sheets that changed, copies them to iCloud Drive, and moves PDFs that no sheet builds to the Trash. On an older branch it can trash or overwrite newer copies, so compile to a scratch folder there
+- `scripts/build.sh` rebuilds only the sheets that changed, as landscape iPad pages in `out/ipad/` and folded booklets in `out/print/`. Only the iPad pages go to iCloud Drive. Copies with notes on them are renamed and kept. On an older branch it can replace newer copies, so compile to a scratch folder there. `docs/outputs.md` has the comparison and the reasons. Not yet looked at on an iPad, or printed
+- Every printout has a version, and `mise run changes <game> <version>` shows what changed since
 
 ## New on 2026-12-28
 
@@ -48,13 +49,10 @@ Kyle asked to pick these up then. Each has a `tk` reminder.
 - New teaches: `sky-team` (with every module, Turbulence, and a flight table), `fantasy-realms` (with Cursed Hoard, promos, and Chaos Realms, now in `archive/`), and `unstoppable` (solo and two players). All were written from the full official rulebooks. A second reader then checked them against the rulebooks, and its fixes are in. None has been taught yet, so the Likert scores are blank
 - `forest-shuffle/all-expansions.typ`: removal counts for all four sets, what mixing does to deer and butterflies, two optional trims, and the publisher's Draft mode
 - `risk-europe/patches.typ`: 2 and 3 player setup, city bonuses, and battle odds
-- `risk-europe/pace.typ`: two house rules on trial, two coronations or the race with a stop, plus a timing log. Chosen with `scripts/risk-europe-sim.mjs`, unplayed
-- `risk-europe/regent.typ`: a card-driven opponent for solo play or empty seats, cut-out cards, and uses for a second Risk box. Balanced in simulation, unplayed
 - `risk-europe/ideas.toml`: every house rule considered, with its status, reason, and drop rule. Retired ideas stay, so nobody tests them twice
-- `risk-europe/tonight.typ`: a three-player evening on the iPad, official rules plus the round 8 stop, with picture pages for battles and movement. The art is in `risk-europe/art/`
-- `risk-europe/free-cities.typ`: 12 half-letter pages of house rules for two or three players, all on one grid. The round is on the cover, and what changed from the official game is on the back. `free-cities-print.typ` is the same booklet laid out to fold: 3 letter sheets in color, landscape, both sides, flipped on the short edge at 100 percent. The medieval look is in `art/theme.typ`: line art, pale tints, and titles in Pirata One from `template/fonts/`. The pages live in `art/booklet.typ`, and the build stops if one overflows. Rules: guarded cities in place of the mercenaries, permanent crowns for taking a player's city, dealt cities, mixed starting armies, archers that shoot from next door, 5 dice against 3 in the General Attack, archers or Siege Weapons on a Siege Assault, and six rounds
+- `risk-europe/free-cities.typ`: 12 half-letter pages of house rules for two or three players, all on one grid. The round is on the cover, and what changed from the official game is on the back. The printed one folds from 3 letter sheets in color, and the iPad one puts each page in two columns. An H on a shield marks every rule we changed, and the cover has boxes to tick for the variants. The medieval look is in `art/theme.typ`: line art, pale tints, and titles in Pirata One from `template/fonts/`. The drawing helpers live in `art/booklet.typ`, and the build stops if a page overflows. Rules: guarded cities in place of the mercenaries, permanent crowns for taking a player's city, dealt cities, mixed starting armies, archers that shoot from next door, 5 dice against 3 in the General Attack, archers or Siege Weapons on a Siege Assault, and six rounds
 - `risk-europe/reference.typ`: a card for each player with the round, costs, and battle ranks, four to a sheet. It replaces the reminder cards in the box, which don't match the house rules
-- `risk-europe/solo.typ`: rival kingdoms for the free cities rules, alone or in an empty seat. Rivals use their own order cards, judge strength, use archers and Siege Assaults, and follow one of four rulers. Tuned in simulation, with four difficulties, unplayed. `regent.typ` stays for the official four-kingdom setup
+- `risk-europe/solo.typ`: rival kingdoms for the free cities rules, alone or in an empty seat. Rivals use their own order cards, judge strength, use archers and Siege Assaults, and follow one of four rulers. Tuned in simulation, with four difficulties, unplayed.
 - `risk-europe/score.typ`: a score sheet for one game, two to a page. `army-boxes.typ`: a box for each city, for armies that don't fit on the map
 - `risk-europe/testkit.typ`: letter pages to annotate on the iPad, with a battle bench, four mid-game boards, a game log, and a verdict page printed from `ideas.toml`. Its free cities section tests solo play, loot dice, and barbarian camps
 - `pax-pamir-2e`: corrections from a second rulebook check, plus `goal-cards.typ`, a printable set of six optional goals
@@ -103,7 +101,7 @@ No PRs are open. The branch `claude/keen-ptolemy-ykildg` has newer Risk: Europe 
 ## Gotchas
 
 - The `hk` pre-commit hook reformats files after staging, so check `git status` after each commit
-- Chrome refuses `file://`. Serve `out/` with `python3 -m http.server 8765 --bind 127.0.0.1`. Ask before stopping a server already on that port
+- Chrome refuses `file://`. Serve `out/ipad/` with `python3 -m http.server 8765 --bind 127.0.0.1`. Ask before stopping a server already on that port
 - Chrome's PDF viewer ignores `#page=N`. Rasterize with `pdftoppm -r 110`
 - BGG opens in Kyle's signed-in Chrome (2026-12-29). Reddit does not, because the extension refuses it
 - On BGG, forum lists read well with `get_page_text`, but on a thread it returns one post per page and `javascript_tool` is blocked on long text. Do not work around the block

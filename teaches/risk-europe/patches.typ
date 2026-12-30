@@ -68,8 +68,6 @@
   "~4",
 )[Write down crowns after the battles of rounds 4 and 8. With three players, bid for the mercenaries only in rounds 1 and 5, and the winner runs them for four rounds.]
 
-Clock and log: `pace.typ`. Card-driven opponent: `regent.typ`.
-
 #section[City bonuses]
 
 A bonus works from the turn after you gain the city.

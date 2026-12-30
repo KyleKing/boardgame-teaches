@@ -31,7 +31,7 @@ Reddit returned a network-policy block to curl. BGG returned 403, so the threads
 
 **House rules**
 
-- None found in play reports. The Kingdom Missions and Mercenary rules are official variants (S4), not house rules. The only `°` rules are our own, on `pace.typ`, and none has been played.
+- None found in play reports. The Kingdom Missions and Mercenary rules are official variants (S4), not house rules. The only `°` rules are our own, listed in `ideas.toml`.
 - The one recurring opinion is that 2 and 3 players play worse than 4 (S5). It is an opinion, not a rule change.
 
 **Common confusions**
@@ -100,13 +100,13 @@ Rounds are the 10th, 50th, and 90th percentile, and 25 is the simulation limit. 
 
 **Every rule tried, and why some are out:** `ideas.toml`.
 
-**Limits:** no report gives rounds and minutes together, so the clock on `pace.typ` is a guess. Bots don't negotiate, bluff, or gang up. Bots were trained on the official rules, not the coronation rules. Mercenary bids are random, Kiev's tax value is assumed to be 2, and two city bonuses are left out.
+**Limits:** no report gives rounds and minutes together, so the 11 minutes a round on `testkit.typ` is a guess. Bots don't negotiate, bluff, or gang up. Bots were trained on the official rules, not the coronation rules. Mercenary bids are random, Kiev's tax value is assumed to be 2, and two city bonuses are left out.
 
 ## Regents
 
-No official solo mode turned up. Fan rules and an app exist (S18). They look up each purchase in a table and each attack in another, so `regent.typ` puts the decisions on eight cards and one priority list instead. It borrows no text from them.
+No official solo mode turned up. Fan rules and an app exist (S18). They look up each purchase in a table and each attack in another, so the Regents put the decisions on eight cards and one priority list instead, with no text borrowed. Rival kingdoms in `solo.typ` replaced them, and `regent.typ` is only in git history now.
 
-`node scripts/risk-europe-sim.mjs 300 regents` plays the sheet as written, under two coronations. A Regent wins:
+`node scripts/risk-europe-sim.mjs 300 regents` plays them as they were written, under two coronations. A Regent wins:
 
 | Table               | Fair share | Easy | Normal | Hard | Normal, against people who buy no crown cards |
 | ------------------- | ---------- | ---- | ------ | ---- | --------------------------------------------- |
@@ -137,11 +137,9 @@ Inis rules were read in full in the [official rulebook](https://gamers-hq.de/med
 
 **Early reset.** Taking all eight cards back after three rounds was tried under the official three-player rules with the round 8 stop, 400 games a cell. Length stays at 5 / 6 / 8 rounds. Cities taken rise from 2.5 to 2.8 when all buy crown cards, and from 3.9 to 4.5 when nobody does. The bots don't save cards for later, so the lost bluffing is not measured. Rerun with `node scripts/risk-europe-sim.mjs try 3 400 coronation=0 cap=8 mercenaries=bid spare=2`.
 
-**Next:** play `tonight.typ`, then run `testkit.typ` from step 1.
-
 ## The first game, and free cities
 
-Reported 2026-12-29: three players, five rounds in about two hours with `tonight.typ`, including rule checks. That is about 24 minutes a round. The old guess that eight rounds would fit in two hours is wrong for a first game. `free-cities.typ` answers what came up, and nobody has played it.
+Reported 2026-12-29: three players, five rounds in about two hours with an iPad guide to the official rules, including rule checks. That is about 24 minutes a round. The old guess that eight rounds would fit in two hours is wrong for a first game. `free-cities.typ` answers what came up, and nobody has played it.
 
 **What other people recommend.** No source has a fix for archers, crowding, or battle length. Most advice is about player count:
 
@@ -261,9 +259,9 @@ Earlier runs had simulated players judge every fight by the official odds, so ne
 
 `free-cities.typ` uses 5 against 3, with archers or Siege Weapons on the assault. With those dice, 6 footmen hold off 12 footmen 4% of the time, or 35% with 3 archers next door.
 
-## Tonight's guide
+## The first iPad guide
 
-`tonight.typ` is for three players on an iPad. Its text is in `art/guide.typ`, shared with `free-cities.typ`. Everything on it was checked against S1 page images (p. 6 to 22, and p. 24). The round 8 stop is the only house rule.
+The iPad guide used for the first game is only in git history now, and `free-cities.typ` started from its text. Everything on it was checked against S1 page images (p. 6 to 22, and p. 24). The round 8 stop is the only house rule.
 
 - **Inferred:** Expand across dashed sea lines. S1 names sea lines for Manoeuvre and Tax (p. 11 and 24) and bars only Siege Assault from crossing them (p. 13), but no line states Expand. The page says so
 - **Also inferred:** bidding stops once the mercenaries are out

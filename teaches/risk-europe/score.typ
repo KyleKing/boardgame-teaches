@@ -1,9 +1,15 @@
 // A score sheet for one game of free-cities.typ, half a letter page. Prints two up.
-#import "../../template/teach.typ": hairline, muted
+// outputs: print
+#import "../../template/teach.typ": corner-version, hairline, muted
 #import "art/theme.typ": display
 
 #set document(title: "Risk: Europe score sheet")
-#set page(width: 11in, height: 8.5in, margin: (x: 0.4in, y: 0.4in))
+#set page(
+  width: 11in,
+  height: 8.5in,
+  margin: (x: 0.4in, y: 0.4in),
+  foreground: corner-version,
+)
 #set text(font: "Libertinus Serif", size: 12pt)
 
 #let half = {

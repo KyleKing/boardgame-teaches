@@ -1,3 +1,4 @@
+// outputs: ipad
 #import "../../template/teach.typ": accent, hairline, muted
 
 // Letter pages, close to the shape of an iPad, with room for a Pencil.
@@ -103,12 +104,6 @@ Try each rule in the smallest piece of play that could kill it. *Stop as soon as
   [30 min],
   [Rounds 7 and 8. First, everyone writes down who will win],
   [Everyone names the same winner, and is right on two boards],
-
-  tick,
-  [*Regent check* \ you],
-  [20 min],
-  [Midgame with four. Seat D swaps its orders for a full Regent deck],
-  [You stop to interpret the same card twice],
 
   tick,
   [#link(<game>)[*4. Half game*] \ your group],
@@ -364,7 +359,7 @@ Footmen only, no castle. Play both sides. Tally the passes. Before each pass, ma
   #play([First play], [as printed, two coronations])
   #play(
     [Replay],
-    [reset, then add one: #h(4pt) #tick Withdraw #h(6pt) #tick Plunder #h(6pt) #tick Conqueror (from now) #h(6pt) #tick Regent],
+    [reset, then add one: #h(4pt) #tick Withdraw #h(6pt) #tick Plunder #h(6pt) #tick Conqueror (from now)],
   )
   #for (q, room) in questions { box-for(q, room) }
 ]
@@ -412,7 +407,7 @@ Footmen only, no castle. Play both sides. Tally the passes. Before each pass, ma
 
 Date #box(width: 1.2in, line(length: 100%, stroke: hairline)) #h(6pt) Players #box(width: 0.6in, line(length: 100%, stroke: hairline)) #h(6pt) New to it #box(width: 0.6in, line(length: 100%, stroke: hairline)) #h(6pt) Rules in play #box(width: 2in, line(length: 100%, stroke: hairline))
 
-#small[Start a stopwatch as the teach begins. A to D are crowns. A mercenary army or Regent takes a column too. Target is a guess at 11 minutes a round.]
+#small[Start a stopwatch as the teach begins. A to D are crowns. A mercenary army takes a column too. Target is a guess at 11 minutes a round.]
 
 #table(
   columns: (auto, auto, 1fr, 1fr, 0.8fr, ..range(4).map(_ => 0.65fr)),
