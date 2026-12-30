@@ -1,12 +1,13 @@
 // A score sheet for one game of free-cities.typ, half a letter page. Prints two up.
 #import "../../template/teach.typ": hairline, muted
+#import "art/theme.typ": display
 
 #set document(title: "Risk: Europe score sheet")
 #set page(width: 11in, height: 8.5in, margin: (x: 0.4in, y: 0.4in))
 #set text(font: "Libertinus Serif", size: 12pt)
 
 #let half = {
-  text(size: 20pt, strong[Score])
+  display(27pt)[Score]
   v(-6pt)
   [Names go across the top. Count crowns after each round's last battle.]
   let note(body) = [\ #text(size: 9pt, fill: muted, body)]
@@ -29,7 +30,7 @@
       .flatten(),
   )
   v(4pt)
-  text(size: 14pt, strong[Before everyone leaves])
+  display(18pt)[Before everyone leaves]
   let ask(q, ..a) = (q, a.pos().join(std.h(16pt)))
   grid(
     columns: (170pt, 1fr),

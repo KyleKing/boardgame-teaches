@@ -17,10 +17,10 @@ Render every page and open each one at full size. Contact sheets hide bad spacin
 
 ```sh
 d=$(mktemp -d)
-typst compile --root . --ppi 144 teaches/<game>/<sheet>.typ "$d/{0p}.png"
+typst compile --root . --font-path template/fonts --ppi 144 teaches/<game>/<sheet>.typ "$d/{0p}.png"
 ```
 
-Without the `typst` CLI, use the Python package: `typst.compile(file, output="page-{0p}.png", root=".", format="png", ppi=144)`. For a prototype, take screenshots at the size of the device it's for.
+Without the `typst` CLI, use the Python package: `typst.compile(file, output="page-{0p}.png", root=".", font_paths=["template/fonts"], format="png", ppi=144)`. For a prototype, take screenshots at the size of the device it's for.
 
 Judge each card or panel alone too, because the front and back of a card are never seen together.
 

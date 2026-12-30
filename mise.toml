@@ -1,3 +1,7 @@
+[env]
+# Fonts the sheets use that Typst doesn't ship with.
+TYPST_FONT_PATHS = "{{config_root}}/template/fonts"
+
 [tasks.build]
 description = "Compile changed teach sheets to out/ as print-ready PDFs, or every sheet with --all"
 run = "scripts/build.sh"

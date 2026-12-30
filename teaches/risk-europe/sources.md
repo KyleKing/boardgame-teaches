@@ -269,7 +269,7 @@ Earlier runs had simulated players judge every fight by the official odds, so ne
 - **Also inferred:** bidding stops once the mercenaries are out
 - **Corrected on the arbitration sheet:** Expand always leaves 1 unit (p. 10), an unowned castle needs no Siege Weapon (p. 14), a new castle can go in any territory you control (p. 14), and the holder of the First Player Marker after both cards picks the battle order (p. 15)
 
-**Icons.** From [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recolored and placed on shields: swordman by Cathelineau, bowman, queen-crown, and crossed-swords by Lorc, mounted-knight by Skoll, and catapult by HeavenlyDog. The castle, dice, and marks are ours.
+**Icons.** From [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recolored and placed on shields: swordman by Cathelineau, bowman, queen-crown, and crossed-swords by Lorc, mounted-knight by Skoll, and catapult by HeavenlyDog. The emblems are drawn as outlines: lion, tied-scroll, fox-head, castle, locked-chest, and curling-vines by Lorc, and griffin-symbol, fleur-de-lys, scroll-quill, trumpet-flag, throne-king, and medieval-pavilion by Delapouite. Titles are set in Pirata One by Rodrigo Fuenzalida and Nicolas Massi, under the [SIL Open Font License](https://openfontlicense.org), in `template/fonts/`. The castle, dice, and marks are ours.
 
 Raw excerpts: `research/cache/risk-europe/`.
 
