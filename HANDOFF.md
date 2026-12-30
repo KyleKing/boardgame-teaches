@@ -68,7 +68,7 @@ Kyle asked to pick these up then. Each has a `tk` reminder.
 1. Teach one of the new sheets, score the 8 Likert items in its `sources.md`, and treat any item below 4 as a fix
 1. Compare the trigger cards and the table view on Clank!, then build only the winner for a second game
 1. Pax Pamir: play once with the goal cards face up, then note whether new players said their choices were their own
-1. Read the Risk pages in `docs/chrome-reading-list.md` with Claude in Chrome, starting with Empires and House rules 2018
+1. Read the Risk pages in `docs/chrome-reading-list.md` with Claude in Chrome, starting with House rules 2018 and the Empires discussion
 1. Read these BGG threads in Kyle's signed-in Chrome, since fetch tools are blocked. The most useful first:
    - Forest Shuffle 3250577 and 3173973 (deer and wolves), and file 281986 (goal cards)
    - Clank! 1666488 ("Lack of trashing mechanics and thoughts on buying variant", if it is about Clank!), and the variants forum for the Dungeon Row
