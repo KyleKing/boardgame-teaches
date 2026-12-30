@@ -1,9 +1,11 @@
 // One setup card per flight, four to a letter page. Cut along the dashes.
 // One flight only: typst compile --root . --input code=SXM setup-cards.typ
+// outputs: print
 #let data = toml("flights.toml")
 #let only = sys.inputs.at("code", default: none)
 
-#set page(paper: "us-letter", margin: 0pt)
+#import "../../template/teach.typ": corner-version
+#set page(paper: "us-letter", margin: 0pt, foreground: corner-version)
 #set text(font: "Libertinus Serif", size: 9.5pt)
 #set par(leading: 0.5em)
 

@@ -4,17 +4,19 @@
 //
 // The sheet has a margin on every side because home printers clip the edge.
 // The build stops if a card overflows.
+// outputs: print
 #let margin = 0.25in
 #let (face-w, face-h) = ((8.5in - 2 * margin) / 4, (11in - 2 * margin) / 4)
 #let pad = 0.17in
 #let (small, normal, large, huge) = (9pt, 10pt, 12.5pt, 15pt)
 
 #set document(title: "Clank! trigger cards")
+#import "../../template/teach.typ": version
 #set page(paper: "us-letter", margin: margin)
 #set text(font: "Libertinus Serif", size: normal)
 #set par(leading: 0.5em, spacing: 10.5pt)
 
-#let face(name, ..parts) = box(
+#let face(name, stamp: none, ..parts) = box(
   width: face-w,
   height: face-h,
   inset: pad,
@@ -24,6 +26,12 @@
     assert(used <= face-h - 2 * pad, message: "card overflows: " + name)
     place(top + left, stacked.first())
     if stacked.len() > 1 { place(bottom + left, stacked.last()) }
+    // Below the text, so a loose card still says which version it is.
+    place(bottom + right, dy: pad - 5pt, text(
+      size: 7pt,
+      fill: luma(45%),
+      stamp,
+    ))
   },
 )
 
@@ -38,7 +46,7 @@
     labelled([Put me by], text(size: huge, weight: "bold", place-on)),
     labelled([Turn me over when], text(size: large, when)),
   ),
-  face(title, {
+  face(title, stamp: version, {
     block(below: 11pt, text(size: large, weight: "bold", title))
     body
   }),

@@ -1,10 +1,15 @@
 // One printed letter page with a box for each city, for armies that don't fit on
 // the map. Tax values match scripts/risk-europe-sim.mjs. Kiev's is assumed.
-#import "../../template/teach.typ": muted
+// outputs: print
+#import "../../template/teach.typ": muted, version
 #import "art/art.typ": crown, ink
 
 #set document(title: "Risk: Europe army boxes")
-#set page(width: 11in, height: 8.5in, margin: (x: 0.35in, y: 0.3in))
+#set page(
+  width: 11in,
+  height: 8.5in,
+  margin: (x: 0.35in, y: 0.3in),
+)
 #set text(font: "Libertinus Serif", size: 12pt)
 #set par(leading: 0.5em)
 
@@ -42,7 +47,7 @@
 #grid(
   rows: (auto, 1fr),
   row-gutter: 8pt,
-  [#text(size: 18pt, strong[Army boxes]) #h(8pt) If an army doesn't fit on the map, leave 1 unit there and stand the rest in its box. All of them still count as being in that territory. Attackers go on the right, with 1 unit left on the map too.],
+  [#text(size: 18pt, strong[Army boxes]) #h(8pt) If an army doesn't fit on the map, leave 1 unit there and stand the rest in its box. All of them still count as being in that territory. Attackers go on the right, with 1 unit left on the map too. #h(1fr) #text(size: 7pt, fill: muted, version)],
   grid(
     columns: (1fr,) * 4,
     rows: (1fr,) * 4,

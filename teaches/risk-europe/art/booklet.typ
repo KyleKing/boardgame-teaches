@@ -1,5 +1,8 @@
-// The house rules as 12 half-letter pages. The same pages come out in reading
-// order, or two to a side for a folded booklet.
+// The house rules, from one source, in two layouts:
+//   print: 12 half-letter pages, which scripts/build.sh folds into a booklet
+//   ipad: 12 landscape pages with two columns and tabs along the bottom
+// Each sheet is written as two blocks. Print stacks them, and the iPad puts them
+// side by side.
 //
 // One system for every page:
 //   labels sit in a fixed left column, rules in the right, pictures run full width
@@ -7,8 +10,11 @@
 //   a crown is a crown, a tick is allowed, a cross is not
 //   a block arrow moves units, a thin arrow shoots
 //   tan land belongs to the black units, gold is crowns and coins, red is a hit
+//   an H on a shield marks a rule we changed
 // The medieval parts come from theme.typ: titles, initials, emblems, and rules.
-#import "../../../template/teach.typ": hairline, muted
+#import "../../../template/teach.typ": (
+  hairline, house, ipad, ipad-h, ipad-w, muted, tab, tabs, version,
+)
 #import "art.typ": (
   arrow, at, away, block-arrow, castle, crown, die, gold, hit-faces, hot, ink,
   mid, nope, tick, unit, wash,
@@ -18,15 +24,18 @@
 
 // ---------- the grid ----------
 
-#let (page-w, page-h) = (5.5in, 8.5in)
+#let (page-w, page-h) = if ipad { (ipad-w, ipad-h) } else { (5.5in, 8.5in) }
 // Home printers leave a quarter inch blank, so nothing sits closer than 0.38in.
-#let (outer, inner) = (0.38in, 0.46in)
-#let body-w = page-w - outer - inner
-#let (top, foot) = (0.39in, 0.4in)
+#let (outer, inner) = if ipad { (0.36in, 0.36in) } else { (0.38in, 0.46in) }
+#let col-gap = 24pt
+#let text-w = page-w - outer - inner
+// One column: the whole page in print, half of it on the iPad.
+#let body-w = if ipad { (text-w - col-gap) / 2 } else { text-w }
+#let (top, foot) = if ipad { (0.3in, 0.36in) } else { (0.39in, 0.4in) }
 #let label-w = 82pt
 #let gap = 10pt
 #let small = 10pt
-#let icon = 24pt
+#let icon = if ipad { 20pt } else { 24pt }
 
 // Every table hangs from a line: the page title's, a section's, or its own
 // hairline when it is open. Gaps come from insets, not gutters, so the lines run
@@ -41,10 +50,17 @@
 // Rows of a label and its rule, split by hairlines.
 #let rows(open: false, ..items) = grid(
   columns: (label-w + gap, 1fr),
-  inset: cell-inset(open: open),
+  inset: (x, y) => (
+    ..cell-inset(open: open)(x, y),
+    right: if x == 0 { gap } else { 0pt },
+  ),
   stroke: ruled(open: open),
   ..items.pos().map(((label, body)) => (strong(label), body)).flatten(),
 )
+// The rest of a table that started in the other block.
+#let more(..items) = block(above: 0pt, rows(open: not ipad, ..items))
+// Marks a rule we changed, after its name.
+#let ours = [#std.h(3pt)#house(size: 10pt)]
 // The opening words of a page, after a decorated initial.
 #let lead(below: 13pt, first, body) = block(above: 0pt, below: below, grid(
   columns: (33pt, 1fr),
@@ -61,38 +77,58 @@
 
 // The pages are fixed boxes, so stop the build when one overflows.
 #let head-h = 41pt
-// On a folded booklet even pages are on the left. Pass left-side for other layouts.
-#let sheet(n, title, mark: none, left-side: auto, body) = box(
-  width: page-w,
-  height: page-h,
-  {
-    let left-side = if left-side == auto { calc.even(n) } else { left-side }
-    let x = if left-side { outer } else { inner }
-    let room = page-h - top - head-h - foot - 14pt
-    at(x, top, box(width: body-w, {
+#let sheet(n, title, mark: none, name: none, ours: false, left, right) = {
+  let head(w) = {
+    at(0pt, 0pt, box(width: w, {
       set text(top-edge: "cap-height", bottom-edge: "baseline")
       display(29pt, title)
+      if ours { std.h(8pt) + house(size: 19pt) }
     }))
-    if mark != none {
-      at(x + body-w - 37pt, top - 10pt, emblem(mark, size: 36pt))
-    }
-    at(x, top + 28pt, box(width: body-w, double-rule))
-    at(x, top + head-h, box(width: body-w, height: room, context {
-      let tall = measure(block(width: body-w, body)).height
+    if mark != none { at(w - 37pt, -10pt, emblem(mark, size: 36pt)) }
+    at(0pt, 28pt, box(width: w, double-rule))
+  }
+  // Even pages are on the left of a folded booklet.
+  let left-side = calc.even(n)
+  let x = if left-side { outer } else { inner }
+  let room = page-h - top - head-h - foot - 14pt
+  let column(dx, part) = at(dx, top + head-h, box(
+    width: body-w,
+    height: room,
+    context {
+      let tall = measure(block(width: body-w, part)).height
       assert(
         tall <= room,
         message: repr(title) + " is too tall by " + repr(tall - room),
       )
-      body
-    }))
-    place(
-      if left-side { bottom + left } else { bottom + right },
-      dx: if left-side { outer } else { -outer },
-      dy: -foot + 6pt,
-      link(<p1>, display(14pt, str(n))),
-    )
-  },
-)
+      part
+    },
+  ))
+  box(width: page-w, height: page-h, {
+    if ipad { tab(if name == none { title } else { name }) }
+    at(x, top, box(width: text-w, head(text-w)))
+    if ipad {
+      column(x, left)
+      column(x + body-w + col-gap, right)
+      place(bottom + std.left, dx: x, dy: -5pt, box(width: text-w, tabs()))
+    } else {
+      column(x, left + right)
+      place(
+        bottom + std.left,
+        dx: x,
+        dy: -foot + 6pt,
+        box(width: text-w, {
+          let number = link(<p1>, display(14pt, str(n)))
+          let stamp = text(size: 8pt, fill: muted, version)
+          if left-side {
+            number + std.h(1fr) + stamp
+          } else {
+            stamp + std.h(1fr) + number
+          }
+        }),
+      )
+    }
+  })
+}
 
 // ---------- pieces ----------
 
@@ -125,7 +161,7 @@
 // else is centred on one line. kind: "yours" | "other" | "dispute" | "sea"
 #let strip-h = 54pt
 #let line-y = 34pt
-#let strip(below: 14pt, cells, ..marks) = block(above: 5pt, below: below, box(
+#let strip(below: 12pt, cells, ..marks) = block(above: 5pt, below: below, box(
   width: body-w,
   height: strip-h,
   {
@@ -199,93 +235,157 @@
 
 // ---------- 1: the round ----------
 
-#let front = box(width: page-w, height: page-h, {
-  at(inner, top, box(width: body-w, height: page-h - top - foot, {
-    set text(top-edge: "cap-height", bottom-edge: "baseline")
-    set block(above: 0pt, below: 0pt)
-    align(center, stack(
-      spacing: 9pt,
-      achievement(body-w, height: 74pt),
-      display(44pt)[Risk: Europe],
-      text(size: 13pt)[House rules for 2 or 3 players],
-      double-rule,
-    ))
-    v(9pt)
-    set text(top-edge: "ascender", bottom-edge: "descender")
-    set par(leading: 0.18em)
+// A box to tick with a pencil.
+#let tick-box = box(
+  width: 9pt,
+  height: 9pt,
+  baseline: 1pt,
+  stroke: 0.8pt + ink,
+)
+// Rules that are only in the game when the table ticks them.
+#let ideas = toml("../ideas.toml").ideas
+#let idea(id) = ideas.find(i => i.id == id)
+#let variants = ("loot-dice", "barbarian-camps", "rival-kingdoms").map(idea)
+
+#let title-block(size: 44pt, name, subtitle) = align(center, stack(
+  spacing: 9pt,
+  achievement(body-w, height: 74pt),
+  display(size, top-edge: "cap-height", bottom-edge: "baseline", name),
+  v(6pt),
+  text(size: 13pt, subtitle),
+  double-rule,
+))
+#let goal = {
+  set par(leading: 0.42em)
+  text(
+    size: 13.5pt,
+  )[*Have 9 crowns at the end of a round to win,* or 11 with two players. After round 6, whoever has the most wins.#ours]
+}
+#let round-steps = {
+  let step(n, name, body, ..refs) = (
+    numeral(n, size: 21pt),
+    [*#name* \ #body],
     text(
-      size: 13.5pt,
-    )[*Have 9 crowns at the end of a round to win,* or 11 with two players. After round 6, whoever has the most wins.]
-    v(6pt)
-    let step(n, name, body, page: none) = (
-      numeral(n, size: 21pt),
-      [*#name* \ #body],
-      if page != none { text(size: small, fill: muted, see(page)) },
-    )
-    grid(
-      columns: (28pt, 1fr, 40pt),
-      align: (left + horizon, left, right),
-      inset: (y: 5.5pt),
-      stroke: (top: hairline),
-      ..step(
-        1,
-        [Turn over a card for the free cities],
-        [The guards play it in step 5, so you can plan around it],
-      ),
-      ..step(
-        2,
-        [Choose two order cards],
-        [Stack them face down, with the first one on top],
-      ),
-      ..step(
-        3,
-        [Play the top cards],
-        [Start with the First Player Marker and go clockwise],
-        page: 4,
-      ),
-      ..step(
-        4,
-        [Play the bottom cards],
-        [Keep the same order, even if the marker moved],
-      ),
-      ..step(
-        5,
-        [Play the free cities' card],
-        [Add guards, or raid the leader],
-        page: 11,
-      ),
-      ..step(
-        6,
-        [Fight the battles],
-        [Whoever has the marker chooses the order],
-        page: 6,
-      ),
-      ..step(
-        7,
-        [Count crowns],
-        [If nobody has won, start again from step 1],
-        page: 10,
-      ),
-    )
-    v(1fr)
-    // Where the hand resets and the game stops.
-    grid(
-      columns: (1fr,) * 6,
-      stroke: 0.9pt + ink,
-      ..range(1, 7).map(r => box(width: 100%, height: 40pt, align(
-        center + horizon,
-        {
-          display(18pt, str(r))
-          linebreak()
-          text(
-            size: small,
-            if r == 1 [round] else if r == 3 [cards back] else if r
-              == 6 [last one] else { sym.space.nobreak },
-          )
-        },
-      )))
-    )
+      size: small,
+      fill: muted,
+      refs
+        .pos()
+        .map(((what, page)) => link(label("p" + str(page)))[#what #page])
+        .join(linebreak()),
+    ),
+  )
+  grid(
+    columns: (28pt, 1fr, auto),
+    align: (std.left + horizon, std.left, std.right),
+    inset: (x, y) => (y: 5.5pt, left: if x == 2 { 6pt } else { 0pt }),
+    stroke: ruled(open: not ipad),
+    ..step(
+      1,
+      [Turn over the free cities' card#ours],
+      [You'll see a raid coming before you plan],
+      ([free cities], 11),
+    ),
+    ..step(
+      2,
+      [Choose two order cards],
+      [Stack them face down, with the first on top],
+    ),
+    ..step(
+      3,
+      [Play the top cards],
+      [Go clockwise from the First Player Marker],
+      ([cards 4, moving], 5),
+      ([money 8, bonuses], 9),
+    ),
+    ..step(
+      4,
+      [Play the bottom cards],
+      [Keep the same order, even if the marker moved],
+    ),
+    ..step(
+      5,
+      [Play the free cities' card#ours],
+      [Add guards, or raid the leader],
+      ([free cities], 11),
+    ),
+    ..step(
+      6,
+      [Fight the battles],
+      [Whoever has the marker chooses the order],
+      ([battles], 6),
+      ([archers], 7),
+    ),
+    ..step(
+      7,
+      [Count crowns],
+      [If nobody has won, start again from step 1],
+      ([crowns], 10),
+    ),
+  )
+}
+// Where the hand resets and the game stops.
+#let round-track = grid(
+  columns: (1fr,) * 6,
+  stroke: 0.9pt + ink,
+  ..range(1, 7).map(r => box(width: 100%, height: 38pt, align(
+    center + horizon,
+    {
+      display(18pt, str(r))
+      linebreak()
+      text(
+        size: small,
+        if r == 1 [round] else if r == 3 [cards back] else if r
+          == 6 [last one] else { sym.space.nobreak },
+      )
+    },
+  )))
+)
+#let playing-with = text(size: small, {
+  [*Playing with:*]
+  for i in variants { std.h(7pt) + tick-box + std.h(3pt) + lower(i.name) }
+})
+#let legend = text(
+  size: small,
+)[#house(size: 10pt) is a rule we changed. The official ones are on #see(12).]
+
+#let front = box(width: page-w, height: page-h, {
+  let room = page-h - top - foot
+  let column(dx, body) = at(dx, top, box(width: body-w, height: room, {
+    context {
+      let tall = measure(block(width: body-w, body)).height
+      assert(
+        tall <= room,
+        message: "The cover is too tall: " + repr(tall - room),
+      )
+    }
+    body
   }))
+  let first = {
+    title-block([Risk: Europe], [House rules for 2 or 3 players])
+    v(9pt, weak: true)
+    goal
+  }
+  let last = {
+    round-track
+    v(8pt, weak: true)
+    playing-with
+    v(6pt, weak: true)
+    legend
+  }
+  if ipad {
+    tab[Round]
+    column(outer, first + v(14pt, weak: true) + last)
+    column(outer + body-w + col-gap, round-steps)
+    place(bottom + left, dx: outer, dy: -5pt, box(width: text-w, tabs()))
+  } else {
+    column(inner, {
+      first
+      v(8pt, weak: true)
+      round-steps
+      v(1fr)
+      last
+    })
+  }
 })
 
 // ---------- 2 and 3: setup ----------
@@ -294,10 +394,10 @@
   #rows(
     (
       [Each player],
-      [An army with its war banner and 8 order cards, a reference card, 5 coins, and a castle],
+      [An army with its war banner and 8 order cards, 5 coins, a castle, and our reference card. Leave the reminder cards in the box],
     ),
     (
-      [Guards],
+      [Guards#ours],
       [Shuffle the order cards of a spare army and put them face down],
     ),
     ([Teach], [Read page 3 aloud]),
@@ -310,15 +410,16 @@
       [In turn order, pick a city with a gold crown. The bonuses are on #see(9)],
     ),
     (
-      [Second city],
+      [Second city#ours],
       [Shuffle the bonus tiles of the other gold-crown cities and deal one each. With two players, deal two each],
     ),
     (
       [Collect],
-      [The bonus tile and the tax value in coins for each of your cities. Move your war banner to your number of crowns],
+      [Each city's bonus tile, and its tax value in coins. Move your war banner to your number of crowns],
     ),
   )
-  #part[What goes in each city]
+][
+  #part[What goes in each city#ours]
   #grid(
     columns: (label-w + gap, 1fr),
     align: horizon,
@@ -344,24 +445,27 @@
   Rome gets 2 crowns. Your units can start in one neighboring territory too, if it has no city. With two players, take a second castle for one of the cities you were dealt.
 ]
 
-#let aloud = sheet(3, [Read this aloud], mark: "trumpet")[
+#let aloud = sheet(3, [Read this aloud], name: [Aloud], mark: "trumpet")[
   #rows(
     (
-      [Winning],
+      [Winning#ours],
       [We're rival monarchs, and you win by having nine crowns at the end of a round, or eleven if it's just two of us. If nobody has that many after round six, whoever has the most wins.],
     ),
     (
-      [Crowns],
+      [Crowns#ours],
       [Most crowns come from cities. Some are empty and you can walk right in, and the rest you have to fight for. If you take a city from another player, you also get a crown that you keep even if you lose the city. You can buy crowns for ten coins too.],
     ),
     (
-      [Cards],
+      [Cards#ours],
       [We all have the same eight order cards. Every round we each pick two in secret and stack them face down. We go around playing our top cards, and then around again for the bottom ones. You get your cards back after round three.],
     ),
     (
       [Orders],
       [Each card gives you a choice of two orders. Three of the cards let you tax or spend, and the others move your army. Expand takes you into new land, and Manoeuvre moves you around your own.],
     ),
+  )
+][
+  #more(
     (
       [Planning],
       [You can't switch your cards once they're down, so if you want to tax and then spend that money, put tax on top.],
@@ -371,7 +475,7 @@
       [To attack someone, you just move in. The fighting waits until the end of the round, so you both have time to send help.],
     ),
     (
-      [Guards],
+      [Guards#ours],
       [The cities nobody owns have guards, and they get a card too. We turn it over before we pick ours, so you'll see a raid coming.],
     ),
   )
@@ -424,25 +528,40 @@
   })
 }
 
-#let orders = sheet(4, [Order cards], mark: "quill")[
+// Who fires in a Siege Assault, and what hits.
+#let firing = [
+  #shots(
+    ("siege", [Siege Weapon], [2 dice each], 3),
+    ("archer", [Archer], [1 die each], 5),
+  )
+  #v(2pt)
+  You can't fire from a disputed territory or into one. Units that fire can still fight this round.
+]
+
+#let orders = sheet(4, [Order cards], name: [Cards], mark: "quill")[
   #lead[D][o one of the two orders. If the card has a bonus at the top, you get that too, before or after the order.]
-  #grid(
-    columns: (auto, 1fr, auto, 1fr, auto, 1fr, auto, 1fr, auto),
+  #let cards = (
     order-card(2, [Tax], [Spend], none),
-    [],
     order-card(1, [Tax], [Spend], [King Me]),
-    [],
     order-card(2, [Expand], [Manoeuvre], [Fortify]),
-    [],
     order-card(1, [Expand], [Manoeuvre], [Siege \ Assault]),
-    [],
     order-card(2, [Split Expand], [Manoeuvre], none),
   )
+  #if ipad {
+    grid(columns: 3, column-gutter: 1fr, row-gutter: 3pt, ..cards)
+    firing
+  } else {
+    grid(
+      columns: (auto, 1fr, auto, 1fr, auto, 1fr, auto, 1fr, auto),
+      ..cards.intersperse([]),
+    )
+  }
+][
   #part[Bonuses]
   #rows(
     (
       [King Me],
-      [Take the First Player Marker. Whoever has it at the end of the round chooses the order of battles and starts the next round],
+      [Take the First Player Marker. Whoever ends the round with it chooses the order of battles and starts the next one],
     ),
     (
       [Fortify],
@@ -450,15 +569,10 @@
     ),
     (
       [Siege Assault],
-      [Pick a territory of yours and an enemy one that shares a land border. Fire all your Siege Weapons there, or all your archers. The enemy removes a unit for each hit and doesn't fire back],
+      [Pick a territory of yours and an enemy one that shares a land border. Fire all your Siege Weapons there, or all your archers#ours. The enemy removes a unit for each hit and doesn't fire back],
     ),
   )
-  #shots(
-    ("siege", [Siege Weapon], [2 dice each], 3),
-    ("archer", [Archer], [1 die each], 5),
-  )
-  #v(2pt)
-  You can't fire from a disputed territory or into one. Units that fire can still fight this round.
+  #if not ipad { firing }
 ]
 
 #let two(a, b) = run((a, 1), (b, 1))
@@ -507,6 +621,7 @@
     move(32, 10),
     move(66, 75.5),
   )
+][
   #rows(
     (
       [Castles],
@@ -542,7 +657,9 @@
     move(28.5, 11, ok: false, mark: 0.5),
     move(71.5, 89, ok: true, mark: 0.5),
   )
-  Dashed sea lines count as borders. The rulebook only says so for Manoeuvre and Tax, so for Expand it's our interpretation.
+  Dashed sea lines count as borders. For Expand, that's our interpretation#ours.
+
+  If an army doesn't fit, leave 1 unit on the map and put the rest next to the board, with a cord between them#ours.
 ]
 
 // ---------- 6 and 7: battles ----------
@@ -550,8 +667,9 @@
 // Sorted dice in columns, so each pair sits one above the other.
 #let general-attack = {
   let (a, d) = ((6, 4, 3, 2, 1), (5, 4, 1))
+  let dice = if ipad { 18pt } else { 21pt }
   let won = (true, false, true)
-  let face(v, i, mine) = die(v, size: 21pt, state: if i > 2 {
+  let face(v, i, mine) = die(v, size: dice, state: if i > 2 {
     "miss"
   } else if won.at(i) == mine {
     "hit"
@@ -559,7 +677,7 @@
     "plain"
   })
   grid(
-    columns: (icon,) + (21pt,) * 5 + (1fr,),
+    columns: (icon,) + (dice,) * 5 + (1fr,),
     column-gutter: (10pt,) + (5pt,) * 4 + (12pt,),
     row-gutter: 5pt,
     align: (x, y) => if x == 6 { left + horizon } else { center + horizon },
@@ -587,11 +705,11 @@
   let station(n, kind, name, note, need) = box-at(n, tall, 0.9pt, align(
     horizon,
     grid(
-      columns: (40pt, 1fr, auto),
+      columns: (if ipad { 34pt } else { 40pt }, 1fr, auto),
       align: horizon,
-      unit(kind, size: 29pt),
+      unit(kind, size: if ipad { 26pt } else { 29pt }),
       [*#name* \ #text(size: small, note)],
-      hit-faces(need, size: 18pt, gap: 2pt),
+      hit-faces(need, size: if ipad { 14.5pt } else { 18pt }, gap: 2pt),
     ),
   ))
   let down(from) = {
@@ -608,7 +726,7 @@
     )[remove losses])
   }
   let ask = y(4) + last + step
-  let (pill-w, pill-h) = (148pt, 23pt)
+  let (pill-w, pill-h) = (if ipad { 136pt } else { 148pt }, 23pt)
   let mid-y = ask + pill-h / 2
   box(width: body-w, height: ask + pill-h, {
     station(1, "siege", [Siege Weapons], [2 dice each], 3)
@@ -616,7 +734,7 @@
       2,
       "archer",
       [Archers],
-      [1 die each, plus #link(<p7>)[supporters]],
+      if ipad [1 die, plus #link(<p7>)[supporters]] else [1 die each, plus #link(<p7>)[supporters]],
       5,
     )
     station(3, "cavalry", [Cavalry], [1 die each], 3)
@@ -624,7 +742,7 @@
     box-at(4, last, 1.6pt, {
       set text(top-edge: "cap-height", bottom-edge: "baseline")
       v(10pt)
-      [*General Attack* #h(6pt) #text(size: small)[every unit left rolls 1 die]]
+      [*General Attack*#ours #h(6pt) #text(size: small)[every unit rolls 1 die]]
       block(above: 9pt, below: 9pt, general-attack)
       text(
         size: small,
@@ -655,15 +773,20 @@
     mid(out + 11pt, mid-y - 8pt, text(size: small)[*no*])
     at(out + 33pt, ask, box(width: body-w - out - 33pt, height: pill-h, align(
       horizon,
-      text(size: small)[The winner gets the land, city, and castle],
+      text(
+        size: small,
+        if ipad [The winner gets the land] else [The winner gets the land, city, and castle],
+      ),
     )))
   })
 }
 
+#let opening = lead[B][oth sides roll a rank at the same time. Then each side chooses which units to lose, one for every hit. Red dice are hits.]
 #let battle = sheet(6, [Battles], mark: "swords")[
-  #lead[B][oth sides roll a rank at the same time. Then each side chooses which units to lose, one for every hit. Red dice are hits.]
+  #if not ipad { opening }
   #battle-flow
-  #v(7pt)
+][
+  #if ipad { opening } else { v(7pt) }
   #rows(
     open: true,
     (
@@ -681,7 +804,13 @@
   )
 ]
 
-#let archers = sheet(7, [Supporting archers], mark: "archer")[
+#let archers = sheet(
+  7,
+  [Supporting archers],
+  name: [Archers],
+  ours: true,
+  mark: "archer",
+)[
   #lead[A][rchers can roll in a battle from a territory of yours next to it, or across a dashed sea line.]
   #strip(
     (
@@ -723,6 +852,7 @@
       [An archer can support one battle a round, and none if its own territory is disputed],
     ),
   )
+][
   #part[During the battle]
   #rows(
     (
@@ -764,7 +894,7 @@
   (castle(size: 28pt), 12, [Castle]),
   (crown(size: 30pt), 10, [Crown card]),
 )
-#let coins = sheet(8, [Tax and Spend], mark: "chest")[
+#let coins = sheet(8, [Tax and Spend], name: [Money], mark: "chest")[
   #rows(
     (
       [Tax],
@@ -788,7 +918,8 @@
     bracket(40, [4 coins]),
   ))
   Land borders and dashed sea lines connect. A disputed territory pays nothing and breaks the connection, so here you'd choose a side.
-  #v(9pt)
+  #if not ipad { v(9pt) }
+][
   #rows(([Spend], [Buy as much as you can afford]))
   #v(3pt)
   #grid(
@@ -809,29 +940,38 @@
   )
 ]
 
-#let bonuses = sheet(9, [City bonuses], mark: "tower")[
+#let bonus(city, when, get) = (strong(city), when, get)
+#let bonus-table(head: false, ..cells) = block(above: 0pt, below: 0pt, grid(
+  columns: (label-w + gap, 1fr, 4 * icon + 6pt),
+  align: left + horizon,
+  inset: cell-inset(open: not head),
+  stroke: ruled(open: not head),
+  ..if head {
+    ([City], [When you], [You get]).map(t => text(size: small, fill: muted, t))
+  },
+  ..cells
+))
+#let bonuses = sheet(9, [City bonuses], name: [Bonuses], mark: "tower")[
   #lead(below: 14pt)[A][bonus starts on the turn after you take the city.]
-  #let row(city, when, get) = (strong(city), when, get)
-  #grid(
-    columns: (label-w + gap, 1fr, 4 * icon + 6pt),
-    align: left + horizon,
-    inset: cell-inset(),
-    stroke: ruled(),
-    text(size: small, fill: muted)[City],
-    text(size: small, fill: muted)[When you],
-    text(size: small, fill: muted)[You get],
-    ..row([London], [Tax London], run(("archer", 2))),
-    ..row([Paris], [Tax Paris], run(("cavalry", 1), ("footman", 1))),
-    ..row([Madrid], [Tax Madrid], run(("footman", 4))),
-    ..row(
-      [Constantinople],
-      [Buy a Siege Weapon],
-      run(("footman", 4)),
-    ),
-    ..row([Stockholm], [Attack and win the battle], pad(left: 1.5pt, coin(4))),
-    ..row([Berlin], [Buy a castle], [it for 9 coins]),
-    ..row([], [Expand or Split Expand], [a Manoeuvre after]),
-    ..row([Rome], [Own it], run(("crown", 2))),
+  #bonus-table(
+    head: true,
+    ..bonus([London], [Tax London], run(("archer", 2))),
+    ..bonus([Paris], [Tax Paris], run(("cavalry", 1), ("footman", 1))),
+    ..bonus([Madrid], [Tax Madrid], run(("footman", 4))),
+    ..bonus([Constantinople], [Buy a Siege Weapon], run(("footman", 4))),
+    ..bonus([Stockholm], [Attack and win the battle], pad(
+      left: 1.5pt,
+      coin(
+        4,
+      ),
+    )),
+  )
+][
+  #bonus-table(
+    head: ipad,
+    ..bonus([Berlin], [Buy a castle], [it for 9 coins]),
+    ..bonus([], [Expand or Split Expand], [a Manoeuvre after]),
+    ..bonus([Rome], [Own it], run(("crown", 2))),
     strong[Kiev],
     grid.cell(
       colspan: 2,
@@ -860,8 +1000,12 @@
     text(size: small, fill: muted)[Coins],
 
     [Move into an empty city], crown(size: icon), [], [tax value],
-    [Beat a free city's guards], crown(size: icon), [], [tax value],
-    [Take a city from a player], crown(size: icon), crown(size: icon), [none],
+    [Beat a free city's guards#ours], crown(size: icon), [], [tax value],
+    [Take a city from a player#ours],
+    crown(size: icon),
+    crown(size: icon),
+    [none],
+
     [Buy a crown card], [], crown(size: icon), [pay 10],
   )
   #rows(
@@ -871,9 +1015,12 @@
       [Goes to the player who takes the city, or to the supply if guards do. Rome has 2],
     ),
     (
-      [Permanent],
+      [Permanent#ours],
       [Yours for the rest of the game. Get one a round by taking a city, and one by buying a card],
     ),
+  )
+][
+  #more(
     (
       [Keep track],
       [Move your war banner for every crown you gain or lose. Take one of the other player's spare footmen for each permanent crown from a city],
@@ -887,7 +1034,7 @@
       [You're out at the end of the round. With a permanent crown, you get one more round to take a city, but you can't tax until you do],
     ),
     (
-      [Winning],
+      [Winning#ours],
       [9 crowns at the end of a round, or 11 with two players. After round 6, the most crowns],
     ),
     (
@@ -897,7 +1044,13 @@
   )
 ]
 
-#let cities = sheet(11, [Free cities], mark: "griffin")[
+#let cities = sheet(
+  11,
+  [Free cities],
+  name: [Guards],
+  ours: true,
+  mark: "griffin",
+)[
   #lead[N][obody owns a free city. Its guards follow the card you turned over at the start of the round.]
   #rows(
     open: true,
@@ -927,6 +1080,7 @@
     (42, [1 guard stays]),
     (31, [3 and 3 is a tie]),
   )
+][
   #rows(
     open: true,
     ([Leader], [Whoever has the most crowns, then most coins]),
@@ -948,62 +1102,62 @@
 
 // ---------- 12: what changed ----------
 
-#let back = sheet(12, [What we changed], mark: "scroll")[
-  #lead(
-    below: 18pt,
-  )[F][or anyone who has played the official game. Everything else is the same, and nobody has tried these together yet.]
-  #let row(what, was, now) = (strong(what), was, now)
-  #grid(
-    columns: (label-w + gap, 1fr, 1fr),
-    column-gutter: 0pt,
-    inset: (x, y) => (
-      ..cell-inset()(x, y),
-      right: if x == 1 { 8pt } else { 0pt },
-    ),
-    stroke: ruled(),
-    [],
-    text(size: small, fill: muted)[Official, 3 players],
-    text(size: small, fill: muted)[Ours],
-    ..row([Spare army], [Mercenaries, by bid], [Guards in the free cities]),
-    ..row([Second city], [You pick it], [You're dealt it]),
-    ..row(
+// The version, and how to see what changed since.
+#let printing(game) = text(size: 8.5pt, fill: muted)[
+  Version #version. For every change since, run #raw("mise run changes " + game + " " + version.split(" ").last().trim("+")).
+]
+
+#let change(what, was, now) = (strong(what), was, now)
+#let change-table(head: false, ..cells) = block(above: 0pt, below: 0pt, grid(
+  columns: (label-w + gap, 1fr, 1fr),
+  inset: (x, y) => (
+    ..cell-inset(open: not head)(x, y),
+    right: if x == 1 { 8pt } else { 0pt },
+  ),
+  stroke: ruled(open: not head),
+  ..if head {
+    ([], [Official, 3 players], [Ours]).map(t => text(
+      size: small,
+      fill: muted,
+      t,
+    ))
+  },
+  ..cells
+))
+#let back = sheet(12, [What we changed], name: [Changes], mark: "scroll")[
+  #change-table(
+    head: true,
+    ..change([Spare army], [Mercenaries, by bid], [Guards in the free cities]),
+    ..change([Second city], [You pick it], [You're dealt it]),
+    ..change(
       [Starting units],
       [5 footmen a city],
-      [4 footmen, 1 archer, and 1 cavalry a city, plus a Siege Weapon],
+      [Mixed units, on #see(2)],
     ),
-    ..row(
-      [Take a city],
-      [Its crown],
-      [Its crown, plus a permanent one],
-    ),
-    ..row(
+    ..change([Take a city], [Its crown], [Its crown, plus a permanent one]),
+    ..change(
       [To win],
       [8 crowns],
       [9, or 11 with two players, or the most after round 6],
     ),
-    ..row([Cards back], [After round 4], [After round 3]),
-    ..row([General Attack], [3 dice against 2], [5 dice against 3]),
-    ..row(
-      [Siege Assault],
-      [Siege Weapons],
-      [Siege Weapons or archers],
-    ),
-    ..row(
-      [Archers],
-      [Roll in their own battle],
-      [Can support a battle too],
-    ),
+    ..change([Cards back], [After round 4], [After round 3]),
+    ..change([General Attack], [3 dice against 2], [5 dice against 3]),
   )
-  #part[Crowded territories]
-  If an army doesn't fit, leave 1 unit on the map and put the rest next to the board, with a cord between them.
-  #part[Reference cards]
-  Leave the reminder cards in the box and use ours. They're on their own sheet, with the round, costs, and battle ranks.
-  #v(1fr)
+][
+  #change-table(
+    ..change([Siege Assault], [Siege Weapons], [Siege Weapons or archers]),
+    ..change([Archers], [Roll in their own battle], [Can support a battle too]),
+  )
+  #part[Variants]
+  These aren't in the game unless you tick them on #link(<p1>)[page 1].
+  #v(3pt)
+  #rows(..variants.map(i => (i.name, i.at("short", default: i.rule))))
+  #v(1pt)
+  #printing("risk-europe")
   #text(
     size: 8pt,
     fill: muted,
   )[Icons: game-icons.net, CC BY 3.0, by Lorc, Delapouite, Cathelineau, Skoll, and HeavenlyDog, changed]
-  #v(8pt)
 ]
 
 #let sheets = (
@@ -1021,31 +1175,15 @@
   back,
 )
 
-// folded: two pages to a side, ordered so 3 sheets nest into one booklet.
-#let booklet(folded: false) = {
-  set document(title: "Risk: Europe house rules")
-  set page(
-    width: if folded { 2 * page-w } else { page-w },
-    height: page-h,
-    margin: 0pt,
-  )
+// Every sheet on its own page. scripts/build.sh folds the printed one.
+#let book(title: none, sheets) = {
+  set document(title: title)
+  set page(width: page-w, height: page-h, margin: 0pt)
   set text(font: "Libertinus Serif", size: 11.5pt, number-type: "lining")
   set par(justify: false, leading: 0.5em, spacing: 0.75em)
-  let put(i) = [#sheets.at(i)#label("p" + str(i + 1))]
-  let count = sheets.len()
-  if folded {
-    range(calc.quo(count, 2))
-      .map(side => {
-        let (low, high) = (side, count - 1 - side)
-        // Fronts have the later page on the left. Backs have it on the right.
-        let (l, r) = if calc.even(side) { (high, low) } else { (low, high) }
-        grid(
-          columns: (page-w, page-w),
-          put(l), put(r),
-        )
-      })
-      .join(pagebreak())
-  } else {
-    range(count).map(put).join(pagebreak())
-  }
+  sheets
+    .enumerate()
+    .map(((i, s)) => [#s#label("p" + str(i + 1))])
+    .join(pagebreak())
+  [#metadata(sheets.len())<pages>]
 }

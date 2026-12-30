@@ -1,6 +1,7 @@
 // A reference card for each player, in place of the reminder cards in the box.
 // Four to a landscape letter page. Cut along the dashed lines.
-#import "../../template/teach.typ": hairline, muted
+// outputs: print
+#import "../../template/teach.typ": hairline, muted, version
 #import "art/art.typ": castle, crown, hit-faces, ink, unit
 #import "art/booklet.typ": coin
 #import "art/theme.typ": display, numeral
@@ -125,7 +126,7 @@
   place(bottom, text(
     size: small,
     fill: muted,
-  )[Cards back after round 3. Most crowns wins after round 6. Two players need 11 crowns.])
+  )[Cards back after round 3. Most crowns wins after round 6. Two players need 11 crowns. #std.h(1fr) #text(size: 7pt, version)])
 })
 
 #grid(

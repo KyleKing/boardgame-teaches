@@ -53,7 +53,7 @@ The working principles:
 - `teaches/<game>/<game>.typ` is the source for each game, plus any expansion
   patch files
 - `archive/<game>/` has the same layout for games that left the collection. They
-  still build, into `out/archive/`, so a template change can't break them unseen
+  still build, into an `archive/` folder in each output, so a template change can't break them unseen
 - `template/teach.typ` defines the styled functions (`beat`, `say`, `do`,
   `branch`, `rule`, `exception`, `strategy`, `patch`) and the low-ink page
   setup
@@ -85,16 +85,16 @@ The working principles:
 - `docs/scans-needed.md` lists the photos and pages the sheets still need
 - `docs/chrome-reading-list.md` lists BGG pages that need a real browser
 - `HANDOFF.md` lists open questions and next steps
-- Generated PDFs land in `out/` and stay untracked. Print at 100 percent, duplex. `mise run build` also copies them to `Downloads/Boardgame-Teaches` in iCloud Drive, when present, for Preview on the iPad
+- Generated PDFs stay untracked. `out/ipad/` has landscape pages, which `mise run build` also copies to `Downloads/Boardgame-Teaches` in iCloud Drive. `out/print/` has booklets: print at 100 percent on both sides, flipped on the short edge, and fold. `docs/outputs.md` has the reasons
 
 Typst is the authoring format because the content types carry semantics that
 plain markdown can't hold.
-Panels are half-letter, so a duplex letter sheet imposes to a half-fold
-booklet.
+One source builds a folded half-letter booklet and a landscape iPad page.
 Tooling runs through mise and hk (`hk install --mise` once per clone):
 
 ```sh
-mise run build            # PDF for every game
+mise run build            # iPad and print PDFs for every game
+mise run changes clank 2026-12-30 b92e1a8 # what changed since a printout
 mise run watch wavelength # recompile one game on save
 mise run format           # typstyle + mdformat + taplo
 mise run spell            # typos

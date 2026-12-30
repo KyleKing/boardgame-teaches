@@ -1,3 +1,4 @@
+// outputs: ipad
 #import "../../template/teach.typ": accent, hairline, muted
 
 // Letter pages, close to the shape of an iPad, with room for a Pencil.
