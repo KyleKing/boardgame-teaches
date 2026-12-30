@@ -17,7 +17,7 @@ Risk: Europe (Hasbro, 2015) is a 2 to 4 player medieval game with King's Orders 
 | S11 | https://spieletest.at/gesellschaftsspiel/24013/Risiko-Europa                                                  | review (German)                                        | a player left alone can win quickly without winning battles                                      | opinion, read in full                                                                |
 | S12 | https://letsplayriskonline.com/risk-board-games/risk-europe/                                                  | review                                                 | "normally" 60 to 90 minutes, player count not given                                              | opinion, read in full                                                                |
 | S13 | https://boardgamegeek.com/thread/2283050/automatedbot-player-for-risk-europe                                  | thread                                                 | mercenary bidding can be unsatisfying                                                            | opinion, search summary only                                                         |
-| S14 | https://boardgamegeek.com/filepage/137627/empires-alternate-rules-for-2-or-3-players                          | fan rules page                                         | replaces mercenaries because they are unpredictable                                              | opinion, search summary only                                                         |
+| S14 | https://boardgamegeek.com/filepage/137627/empires-alternate-rules-for-2-or-3-players                          | fan rules page                                         | replaces mercenaries because they are unpredictable                                              | fan, PDF read in full                                                                |
 | S15 | https://fischpott.com/risiko-europa-brettspiel/                                                               | review (German)                                        | three tax or spend turns, then five other orders before the next                                 | first-hand, read in full                                                             |
 | S16 | https://parzivalsplace.blogspot.com/2020/01/i-resolve-to-conquer-europe-well-on.html                          | session report, 4 players, two games                   | game 1 won in about 3 rounds with no battle, by buying crowns; game 2 longer, won by taking Rome | first-hand, read in full                                                             |
 | S17 | https://bsgames.ca/family-game-review-risk-europe/                                                            | session report, 3 players                              | a first game that finished, with the lead changing at the end                                    | first-hand, no times, read in full                                                   |
@@ -146,7 +146,7 @@ Reported 2026-12-29: three players, five rounds in about two hours with `tonight
 **What other people recommend.** No source has a fix for archers, crowding, or battle length. Most advice is about player count:
 
 - S5 says the 2 and 3 player rules "aren't satisfying" and to play with 4
-- S14 (Empires) replaces the mercenaries with guarded empires, plus optional camps of 2 footmen and 2 archers. One player there wanted 8 or 9 crowns because it ended as the fighting started. Known from search summaries, since the PDF could not be read
+- S14 (Empires) replaces the mercenaries with guarded empires, plus optional camps of 2 footmen and 2 archers. One player there wanted 8 or 9 crowns because it ended as the fighting started. The rules are at the end of this file. The comment is from a search summary
 - S17 calls the three-player map "a bit sparse", and says the pieces hid a border
 
 **Archers are fairly priced.** Behind the same 6 footmen, 3 archers and 2 cavalry both cost 6 coins and win 90% and 92% against 10 footmen. Twelve footmen for the same 12 coins win 72%. An archer still hits only one time in three, so it feels weak, and cavalry packs more into a small territory.
@@ -269,7 +269,7 @@ Earlier runs had simulated players judge every fight by the official odds, so ne
 - **Also inferred:** bidding stops once the mercenaries are out
 - **Corrected on the arbitration sheet:** Expand always leaves 1 unit (p. 10), an unowned castle needs no Siege Weapon (p. 14), a new castle can go in any territory you control (p. 14), and the holder of the First Player Marker after both cards picks the battle order (p. 15)
 
-**Icons.** From [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recolored and placed on shields: swordman by Cathelineau, bowman, queen-crown, and crossed-swords by Lorc, mounted-knight by Skoll, and catapult by HeavenlyDog. The castle, dice, and marks are ours.
+**Icons.** From [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recolored and placed on shields: swordman by Cathelineau, bowman, queen-crown, and crossed-swords by Lorc, mounted-knight by Skoll, and catapult by HeavenlyDog. The emblems are drawn as outlines: lion, tied-scroll, fox-head, castle, locked-chest, and curling-vines by Lorc, and griffin-symbol, fleur-de-lys, scroll-quill, trumpet-flag, throne-king, and medieval-pavilion by Delapouite. Titles are set in Pirata One by Rodrigo Fuenzalida and Nicolas Massi, under the [SIL Open Font License](https://openfontlicense.org), in `template/fonts/`. The castle, dice, and marks are ours.
 
 Raw excerpts: `research/cache/risk-europe/`.
 
@@ -286,4 +286,23 @@ Simulated 2026-12-29, 200 games a row, stopping the official game after round 8:
 
 Mercenary bids are random in the simulator, so it can't judge the bidding. `ideas.toml` has the rules used for free cities under its latest `sim` line.
 
-Empires (S14) is still unread. Copies on [Tesera](https://tesera.ru/images/items/1208202/Risk_Europe_Empires.pdf) and [Scribd](https://www.scribd.com/document/866776162/Risk-Europe-Empires) also check for a browser, so open one in Chrome. A search summary says that it plays to 7 crowns, pays the tax value for taking an empire's city, puts a castle only in the capital, and adds a second empire for two players.
+Empires (S14) was read in full on 2026-12-30, from a PDF dated 2016. It replaces the mercenaries with one empire, or two empires with two players, that never moves:
+
+- **An empire** has two gold cities, joined by five territories the players choose. Each city has 4 archers, 2 cavalry, and a Siege Weapon, and the capital has a castle too. Each territory has 3 footmen and 1 cavalry
+- **Beating it** pays 1 die in coins for a territory and 2 dice for a city, plus the city's tax value, crown, and bonus tile. A failed attack on a city refills its garrison. Territories cut off from their cities lose their cavalry
+- **Players** take a gold city with a castle. They add a regular city within three territories and put 5 footmen in each, or put 10 footmen and 1 cavalry in the gold city
+- **Barbarian camps** are optional, 2 to 4 of them with 2 footmen and 2 archers. Beat one and its units join your army
+- **Winning** takes 7 crowns with two or three players
+
+The PDF doesn't say what happens with gold cities that nobody picks, so they follow the 4-player rules. An attacker's chance to win one battle, 6,000 battles each, with official dice except in the last row:
+
+| Defense                            | 5 footmen | 9 footmen | 9 footmen, 1 Siege Weapon | 8 footmen, 2 cavalry, 1 Siege Weapon |
+| ---------------------------------- | --------- | --------- | ------------------------- | ------------------------------------ |
+| Empire's capital                   | can't     | can't     | 25%                       | 71%                                  |
+| Empire's second city               | 0%        | 0%        | 40%                       | 83%                                  |
+| Empire's territory                 | 32%       | 72%       | 100%                      | 100%                                 |
+| Barbarian camp                     | 35%       | 75%       | 100%                      | 100%                                 |
+| Mercenary city, 10 footmen, castle | can't     | can't     | 95%                       | 100%                                 |
+| Free city, 3 footmen and 1 cavalry | 38%       | 82%       | 100%                      | 100%                                 |
+
+"Can't" is the castle rule, since an attack on a castle needs a Siege Weapon. Whole games of Empires weren't simulated.

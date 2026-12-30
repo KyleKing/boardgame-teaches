@@ -3,6 +3,7 @@
 #import "../../template/teach.typ": hairline, muted
 #import "art/art.typ": castle, crown, hit-faces, ink, unit
 #import "art/booklet.typ": coin
+#import "art/theme.typ": display, numeral
 
 #let (w, h) = (5.5in, 4.25in)
 #let small = 9.5pt
@@ -13,7 +14,7 @@
 
 #let head(note: none, body) = block(below: 0pt, width: 100%, {
   block(below: 5pt, {
-    text(size: 13pt, strong(body))
+    display(17pt, body)
     std.h(1fr)
     text(size: small, fill: muted, note)
   })
@@ -22,7 +23,7 @@
 #let lines(columns, align, ..cells) = grid(
   columns: columns,
   align: align,
-  rows: 20pt,
+  rows: 19pt,
   stroke: (x, y) => if y > 0 { (top: hairline) },
   ..cells
 )
@@ -38,10 +39,13 @@
     [Fight the battles],
   )
   lines(
-    (18pt, 1fr),
+    (24pt, 1fr),
     left + horizon,
-    ..steps.enumerate().map(((i, s)) => (strong(str(i + 1)), s)).flatten(),
-    strong[7],
+    ..steps
+      .enumerate()
+      .map(((i, s)) => (numeral(i + 1, size: 16pt), s))
+      .flatten(),
+    numeral(7, size: 16pt),
     [Count crowns, and 9 wins],
   )
 }
@@ -81,7 +85,7 @@
     #v(-1pt)
     #hits
   ]
-  v(8pt)
+  v(6pt)
   grid(
     columns: (1fr, 1fr, 1fr, 1.3fr),
     column-gutter: 10pt,
@@ -110,13 +114,13 @@
   )
 }
 
-#let card = box(width: w, height: h, inset: (x: 0.36in, y: 0.34in), {
+#let card = box(width: w, height: h, inset: (x: 0.36in, y: 0.27in), {
   grid(
     columns: (1fr, 138pt),
     column-gutter: 20pt,
     round, costs,
   )
-  v(11pt)
+  v(8pt)
   battles
   place(bottom, text(
     size: small,

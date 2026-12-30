@@ -48,7 +48,7 @@ build() {
     stamp="$out/.deps/$pdf.stamp"
     if ! $all && is_current "$out/$pdf" "$deps" "$stamp"; then continue; fi
     rm -f "$stamp"
-    typst compile --root . --deps "$deps" --deps-format zero "$f" "$out/$pdf"
+    typst compile --root . --font-path template/fonts --deps "$deps" --deps-format zero "$f" "$out/$pdf"
     stamp_for "$deps" >"$stamp"
     built=$((built + 1))
     echo "Built $out/$pdf"

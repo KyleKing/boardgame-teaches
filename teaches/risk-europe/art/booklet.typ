@@ -7,12 +7,14 @@
 //   a crown is a crown, a tick is allowed, a cross is not
 //   a block arrow moves units, a thin arrow shoots
 //   tan land belongs to the black units, gold is crowns and coins, red is a hit
+// The medieval parts come from theme.typ: titles, initials, emblems, and rules.
 #import "../../../template/teach.typ": hairline, muted
 #import "art.typ": (
   arrow, at, away, block-arrow, castle, crown, die, gold, hit-faces, hot, ink,
   mid, nope, tick, unit, wash,
 )
 #import "panels.typ": stripes
+#import "theme.typ": achievement, display, double-rule, emblem, initial, numeral
 
 // ---------- the grid ----------
 
@@ -20,7 +22,7 @@
 // Home printers leave a quarter inch blank, so nothing sits closer than 0.38in.
 #let (outer, inner) = (0.38in, 0.46in)
 #let body-w = page-w - outer - inner
-#let (top, foot) = (0.42in, 0.4in)
+#let (top, foot) = (0.39in, 0.4in)
 #let label-w = 82pt
 #let gap = 10pt
 #let small = 10pt
@@ -43,40 +45,54 @@
   stroke: ruled(open: open),
   ..items.pos().map(((label, body)) => (strong(label), body)).flatten(),
 )
-#let lead(below: 13pt, body) = block(above: 0pt, below: below, body)
+// The opening words of a page, after a decorated initial.
+#let lead(below: 13pt, first, body) = block(above: 0pt, below: below, grid(
+  columns: (33pt, 1fr),
+  column-gutter: 5pt,
+  align: horizon,
+  initial(first), body,
+))
 // A section title with its own line.
 #let part(body) = block(above: 18pt, below: under + 1pt, sticky: true, {
-  block(below: 6pt, text(size: 13.5pt, strong(body)))
+  block(below: 5pt, display(17pt, body))
   line(length: 100%, stroke: 0.9pt + ink)
 })
 #let see(n) = link(label("p" + str(n)))[page #n]
 
 // The pages are fixed boxes, so stop the build when one overflows.
-#let head-h = 38pt
-#let sheet(n, title, body) = box(width: page-w, height: page-h, {
-  let left-side = calc.even(n)
-  let x = if left-side { outer } else { inner }
-  let room = page-h - top - head-h - foot - 14pt
-  at(x, top, box(width: body-w, {
-    set text(top-edge: "cap-height", bottom-edge: "baseline")
-    text(size: 22pt, strong(title))
-  }))
-  at(x, top + 23pt, line(length: body-w, stroke: 1.2pt + ink))
-  at(x, top + head-h, box(width: body-w, height: room, context {
-    let tall = measure(block(width: body-w, body)).height
-    assert(
-      tall <= room,
-      message: repr(title) + " is too tall by " + repr(tall - room),
+#let head-h = 41pt
+// On a folded booklet even pages are on the left. Pass left-side for other layouts.
+#let sheet(n, title, mark: none, left-side: auto, body) = box(
+  width: page-w,
+  height: page-h,
+  {
+    let left-side = if left-side == auto { calc.even(n) } else { left-side }
+    let x = if left-side { outer } else { inner }
+    let room = page-h - top - head-h - foot - 14pt
+    at(x, top, box(width: body-w, {
+      set text(top-edge: "cap-height", bottom-edge: "baseline")
+      display(29pt, title)
+    }))
+    if mark != none {
+      at(x + body-w - 37pt, top - 10pt, emblem(mark, size: 36pt))
+    }
+    at(x, top + 28pt, box(width: body-w, double-rule))
+    at(x, top + head-h, box(width: body-w, height: room, context {
+      let tall = measure(block(width: body-w, body)).height
+      assert(
+        tall <= room,
+        message: repr(title) + " is too tall by " + repr(tall - room),
+      )
+      body
+    }))
+    place(
+      if left-side { bottom + left } else { bottom + right },
+      dx: if left-side { outer } else { -outer },
+      dy: -foot + 6pt,
+      link(<p1>, display(14pt, str(n))),
     )
-    body
-  }))
-  place(
-    if left-side { bottom + left } else { bottom + right },
-    dx: if left-side { outer } else { -outer },
-    dy: -foot + 6pt,
-    link(<p1>, text(size: small, fill: muted, str(n))),
-  )
-})
+  },
+)
 
 // ---------- pieces ----------
 
@@ -186,16 +202,15 @@
 #let front = box(width: page-w, height: page-h, {
   at(inner, top, box(width: body-w, height: page-h - top - foot, {
     set text(top-edge: "cap-height", bottom-edge: "baseline")
-    grid(
-      columns: (1fr, auto),
-      align: (left + bottom, right + bottom),
-      text(size: 33pt, strong[Risk: Europe]), crown(size: 40pt),
-    )
-    v(3pt)
-    text(size: 13pt)[House rules for 2 or 3 players]
-    v(4pt)
-    line(length: 100%, stroke: 1.2pt + ink)
-    v(6pt)
+    set block(above: 0pt, below: 0pt)
+    align(center, stack(
+      spacing: 9pt,
+      achievement(body-w, height: 74pt),
+      display(44pt)[Risk: Europe],
+      text(size: 13pt)[House rules for 2 or 3 players],
+      double-rule,
+    ))
+    v(9pt)
     set text(top-edge: "ascender", bottom-edge: "descender")
     set par(leading: 0.18em)
     text(
@@ -203,14 +218,14 @@
     )[*Have 9 crowns at the end of a round to win,* or 11 with two players. After round 6, whoever has the most wins.]
     v(6pt)
     let step(n, name, body, page: none) = (
-      text(size: 15pt, strong(str(n))),
+      numeral(n, size: 21pt),
       [*#name* \ #body],
       if page != none { text(size: small, fill: muted, see(page)) },
     )
     grid(
-      columns: (22pt, 1fr, auto),
-      align: (left, left, right),
-      inset: (y: 7pt),
+      columns: (28pt, 1fr, 40pt),
+      align: (left + horizon, left, right),
+      inset: (y: 5.5pt),
       stroke: (top: hairline),
       ..step(
         1,
@@ -220,7 +235,7 @@
       ..step(
         2,
         [Choose two order cards],
-        [Stack them face down, with the one you'll play first on top],
+        [Stack them face down, with the first one on top],
       ),
       ..step(
         3,
@@ -257,10 +272,10 @@
     grid(
       columns: (1fr,) * 6,
       stroke: 0.9pt + ink,
-      ..range(1, 7).map(r => box(width: 100%, height: 42pt, align(
+      ..range(1, 7).map(r => box(width: 100%, height: 40pt, align(
         center + horizon,
         {
-          text(size: 15pt, strong(str(r)))
+          display(18pt, str(r))
           linebreak()
           text(
             size: small,
@@ -275,7 +290,7 @@
 
 // ---------- 2 and 3: setup ----------
 
-#let setup = sheet(2, [Setup])[
+#let setup = sheet(2, [Setup], mark: "tent")[
   #rows(
     (
       [Each player],
@@ -329,7 +344,7 @@
   Rome gets 2 crowns. Your units can start in one neighboring territory too, if it has no city. With two players, take a second castle for one of the cities you were dealt.
 ]
 
-#let aloud = sheet(3, [Read this aloud])[
+#let aloud = sheet(3, [Read this aloud], mark: "trumpet")[
   #rows(
     (
       [Winning],
@@ -386,8 +401,12 @@
           width: w,
           height: band,
           radius: (top: 4pt),
-          fill: ink,
-          align(center + horizon, text(fill: white, strong(bonus))),
+          fill: wash,
+          stroke: 1.1pt + ink,
+          align(center + horizon, {
+            set par(leading: 0.22em)
+            display(10.8pt, bonus)
+          }),
         ))
       }
       // The two orders sit either side of a line broken by "or".
@@ -405,8 +424,8 @@
   })
 }
 
-#let orders = sheet(4, [Order cards])[
-  #lead[Do one of the two orders. If the card has a bonus at the top, you get that too, before or after the order.]
+#let orders = sheet(4, [Order cards], mark: "quill")[
+  #lead[D][o one of the two orders. If the card has a bonus at the top, you get that too, before or after the order.]
   #grid(
     columns: (auto, 1fr, auto, 1fr, auto, 1fr, auto, 1fr, auto),
     order-card(2, [Tax], [Spend], none),
@@ -449,7 +468,7 @@
   column-gutter: gap,
   run(("footman", a)), run(("footman", d), side: "def"),
 )
-#let moves = sheet(5, [Moving])[
+#let moves = sheet(5, [Moving], mark: "cavalry")[
   #rows(
     (
       [Expand],
@@ -562,17 +581,7 @@
   let y(n) = (n - 1) * (tall + step)
   let box-at(n, h, weight, body) = {
     at(x0, y(n), rect(width: bw, height: h, radius: 5pt, stroke: weight + ink))
-    mid(x0, y(n) + tall / 2, circle(
-      radius: 11pt,
-      fill: ink,
-      align(center + horizon, text(
-        size: 14pt,
-        fill: white,
-        top-edge: "cap-height",
-        bottom-edge: "baseline",
-        strong(str(n)),
-      )),
-    ))
+    mid(x0, y(n) + tall / 2, numeral(n, size: 25pt))
     at(x0 + 20pt, y(n), box(width: bw - 30pt, height: h, body))
   }
   let station(n, kind, name, note, need) = box-at(n, tall, 0.9pt, align(
@@ -627,9 +636,10 @@
       width: pill-w,
       height: pill-h,
       radius: pill-h / 2,
-      fill: ink,
+      fill: wash,
+      stroke: 1.6pt + ink,
     ))
-    mid(x0 + pill-w / 2, mid-y, text(fill: white)[*Both sides still there?*])
+    mid(x0 + pill-w / 2, mid-y, [*Both sides still there?*])
     arrow(
       (x0, mid-y),
       (rail, mid-y),
@@ -650,8 +660,8 @@
   })
 }
 
-#let battle = sheet(6, [Battles])[
-  #lead[Both sides roll a rank at the same time. Then each side chooses which units to lose, one for every hit. Red dice are hits.]
+#let battle = sheet(6, [Battles], mark: "swords")[
+  #lead[B][oth sides roll a rank at the same time. Then each side chooses which units to lose, one for every hit. Red dice are hits.]
   #battle-flow
   #v(7pt)
   #rows(
@@ -671,8 +681,8 @@
   )
 ]
 
-#let archers = sheet(7, [Supporting archers])[
-  #lead[Archers can roll in a battle from a territory of yours next to it, or across a dashed sea line.]
+#let archers = sheet(7, [Supporting archers], mark: "archer")[
+  #lead[A][rchers can roll in a battle from a territory of yours next to it, or across a dashed sea line.]
   #strip(
     (
       (39, "yours", [attacker's], run(("footman", 1), ("archer", 3))),
@@ -754,7 +764,7 @@
   (castle(size: 28pt), 12, [Castle]),
   (crown(size: 30pt), 10, [Crown card]),
 )
-#let coins = sheet(8, [Tax and Spend])[
+#let coins = sheet(8, [Tax and Spend], mark: "chest")[
   #rows(
     (
       [Tax],
@@ -799,8 +809,8 @@
   )
 ]
 
-#let bonuses = sheet(9, [City bonuses])[
-  #lead(below: 18pt)[A bonus starts on the turn after you take the city.]
+#let bonuses = sheet(9, [City bonuses], mark: "tower")[
+  #lead(below: 14pt)[A][bonus starts on the turn after you take the city.]
   #let row(city, when, get) = (strong(city), when, get)
   #grid(
     columns: (label-w + gap, 1fr, 4 * icon + 6pt),
@@ -833,7 +843,7 @@
 
 // ---------- 10 and 11: crowns and free cities ----------
 
-#let winning = sheet(10, [Crowns])[
+#let winning = sheet(10, [Crowns], mark: "throne")[
   #grid(
     columns: (1fr, 62pt, 62pt, 58pt),
     align: (
@@ -887,8 +897,8 @@
   )
 ]
 
-#let cities = sheet(11, [Free cities])[
-  #lead[Nobody owns a free city. Its guards follow the card you turned over at the start of the round.]
+#let cities = sheet(11, [Free cities], mark: "griffin")[
+  #lead[N][obody owns a free city. Its guards follow the card you turned over at the start of the round.]
   #rows(
     open: true,
     ([Tax or Spend], [Add 2 footmen to each free city, up to 4 units]),
@@ -938,10 +948,10 @@
 
 // ---------- 12: what changed ----------
 
-#let back = sheet(12, [What we changed])[
+#let back = sheet(12, [What we changed], mark: "scroll")[
   #lead(
     below: 18pt,
-  )[For anyone who has played the official game. Everything else is the same, and nobody has tried these together yet.]
+  )[F][or anyone who has played the official game. Everything else is the same, and nobody has tried these together yet.]
   #let row(what, was, now) = (strong(what), was, now)
   #grid(
     columns: (label-w + gap, 1fr, 1fr),
@@ -992,7 +1002,7 @@
   #text(
     size: 8pt,
     fill: muted,
-  )[Icons: game-icons.net, CC BY 3.0, by Lorc, Cathelineau, Skoll, and HeavenlyDog, changed]
+  )[Icons: game-icons.net, CC BY 3.0, by Lorc, Delapouite, Cathelineau, Skoll, and HeavenlyDog, changed]
   #v(8pt)
 ]
 
