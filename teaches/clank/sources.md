@@ -16,7 +16,7 @@ S1 was read in full, with the Rage Track and setup pages viewed as images.
 - "Your ten cards last about two turns" and "usually arrives on turn three." Ten cards, five a turn, with no extra draws. An early card draw brings the shuffle forward
 - "The dragon's step that frees the first Ghost" counts Rage Track spaces from each starting space to the lowest Ghost slot, in the pictures on S1 p. 2 and p. 4
 - "Ten is a knockout" is the count of spaces on the Health Track, S1 p. 2, and S2 agrees
-- `trigger-cards.typ` and `prototypes/table-view.html` restate the sheet and add no rules
+- `prototypes/table-view.html` restates the sheet and adds no rules. `trigger-cards.typ` was checked against S1 p. 4 to 12 and the token guide on its back page. It also gives the points for a Master Key, a Backpack, a Crown, and a Monkey Idol, which the sheet doesn't
 - "Some card values changed" is from S3
 - The strategy boxes are ours. "The big Artifacts sit deep" is read off the first board side, S1 p. 4: the 5 to 15 are in the upper half of the Depths, and the 20, 25, and 30 are at the bottom
 - "A quick thief with a small Artifact can win by leaving" follows from the end rules. Nobody has tested how often it works
