@@ -94,7 +94,7 @@ Typst habits that cause these faults:
 1. Render again and look at every changed page at full size. Then look at the pages side by side, for differences between them
 1. Look at both outputs, `--input target=ipad` and `--input target=print`. A table that fits one can be squeezed in the other
 1. For a folded booklet, check the page order and which pages face each other
-1. Run `mise run format`, `mise run spell`, and `mise run build`. Without `mise`, run `typstyle`, `typos`, and a compile of every sheet by hand. On an old branch, compile to a scratch folder, because the build moves PDFs it doesn't recognize to the Trash. Run the simulator snapshots if a rule or number moved
+1. Run `mise run format`, `mise run spell`, and `mise run build`. Without `mise`, run `typstyle`, `typos`, and a compile of every sheet by hand. On an old branch, compile to a scratch folder, because the build updates the copies in iCloud Drive. Run the simulator snapshots if a rule or number moved
 1. Compare the rules with the list from pass 1
 1. Send the PDF with a short note: what changed, what you left alone and why, and what nobody has tested. Never call it ready to play when nobody has printed or played it
 

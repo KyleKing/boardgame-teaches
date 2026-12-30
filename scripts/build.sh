@@ -20,6 +20,7 @@ work=out/.work
 fold=template/fold.typ
 typst_version=$(typst --version)
 built=0
+expected=""
 
 compile() { typst compile --root . --font-path template/fonts "$@"; }
 
@@ -58,17 +59,6 @@ pdf_name() {
   [ "$name" = "$game" ] && echo "$game.pdf" || echo "$game-$name.pdf"
 }
 
-# "ipad", "print", or both when the sheet doesn't say.
-outputs_of() {
-  local only
-  only=$(sed -n 's|^// outputs: ||p' "$1")
-  case "$only" in
-    "") echo "ipad print" ;;
-    ipad | print) echo "$only" ;;
-    *) echo "$1: outputs must be ipad or print, not $only" >&2 && return 1 ;;
-  esac
-}
-
 # teaches/ holds games in the collection. archive/ holds games that left it, and
 # its PDFs go in an archive/ folder inside each output, so they keep working.
 build() {
@@ -79,9 +69,13 @@ build() {
     name="$work$sub/$pdf"
     deps="$name.deps"
     stamp="$name.stamp"
-    outputs=$(outputs_of "$f")
+    outputs=$(sed -n 's|^// outputs: ||p' "$f")
+    outputs=${outputs:-ipad print}
     targets=()
-    for target in $outputs; do targets+=("out/$target$sub/$pdf"); done
+    for target in $outputs; do
+      targets+=("out/$target$sub/$pdf")
+      expected+="out/$target$sub/$pdf"$'\n'
+    done
     if ! $all && is_current "$deps" "$stamp" "${targets[@]}"; then continue; fi
     rm -f "$stamp"
     # The version comes from the inputs, and only a compile can list those.
@@ -103,71 +97,44 @@ build() {
   done
 }
 
-# Moves a PDF out of the way. A copy in iCloud Drive that isn't the one this script
-# put there has notes on it from the iPad, so it's kept in annotated/.
-retire() {
-  local pdf=$1 record=$2 name kept old
-  name=$(basename "$pdf" .pdf)
-  # Builds from before there were two outputs left their copies in out/.
-  for old in "out/$name.pdf" "out/archive/$name.pdf"; do
-    [ -f "$record" ] || ! cmp -s "$pdf" "$old" || record=""
-  done
-  if [ -z "$record" ] || { [ -f "$record" ] && [ "$(sha256sum <"$pdf")" = "$(cat "$record")" ]; }; then
-    trash "$pdf"
-  else
-    mkdir -p "$sync/annotated"
-    kept="$sync/annotated/$name $(date '+%F %H%M%S').pdf"
-    mv "$pdf" "$kept"
-    echo "Kept your copy of $name.pdf in annotated/"
-  fi
-}
-
-# Retires every PDF in out/$target that no sheet builds.
+# Moves the PDFs in out/ that no sheet builds to the Trash.
 prune() {
-  local src=$1 dir=$2 target=$3 records=${4:-} f pdf name expected=""
-  for f in "$src"/*/*.typ; do
-    case "$(outputs_of "$f")" in *$target*) expected+="$(pdf_name "$f")"$'\n' ;; esac
-  done
-  for pdf in "$dir"/*.pdf; do
-    name=$(basename "$pdf")
-    grep -qxF "$name" <<<"$expected" && continue
-    retire "$pdf" "${records:+$records/$name.sha}"
-    echo "Removed $pdf, since no sheet builds it"
+  local pdf trash="$HOME/.Trash"
+  mkdir -p "$trash"
+  find out -name '*.pdf' | while read -r pdf; do
+    grep -qxF "$pdf" <<<"$expected" && continue
+    mv "$pdf" "$trash/$(basename "$pdf" .pdf) $(date '+%F %H%M%S') $RANDOM.pdf"
+    echo "Moved $pdf to the Trash, since no sheet builds it"
   done
 }
 
-# Copies, because iCloud does not sync what a symlink points to.
-# The records say what was copied last, which is how retire spots your notes.
-copy_changed() {
-  local out=$1 dest=$2 records=$3 pdf name sum
-  mkdir -p "$dest" "$records"
-  for pdf in "$out"/*.pdf; do
-    name=$(basename "$pdf")
-    sum=$(sha256sum <"$pdf")
-    [ -f "$dest/$name" ] && [ -f "$records/$name.sha" ] && [ "$sum" = "$(cat "$records/$name.sha")" ] && continue
-    [ -f "$dest/$name" ] && retire "$dest/$name" "$records/$name.sha"
-    cp "$pdf" "$dest/"
-    echo "$sum" >"$records/$name.sha"
+# Copies the iPad pages to iCloud Drive. The list of checksums from the last sync
+# says which copies are untouched and safe to replace. A copy with notes on it is
+# renamed, and files this script didn't make are left alone.
+sync_ipad() {
+  local list=$work/synced sum name copy
+  mkdir -p "$sync/archive"
+  while read -r sum name; do
+    copy="$sync/$name"
+    [ -f "$copy" ] && [ "$(sha256sum "$copy" | cut -d ' ' -f 1)" = "$sum" ] || continue
+    cmp -s "$copy" "out/ipad/$name" || rm "$copy"
+  done <"$list"
+  (cd out/ipad && sha256sum *.pdf archive/*.pdf) >"$list.new"
+  while read -r sum name; do
+    copy="$sync/$name"
+    cmp -s "$copy" "out/ipad/$name" && continue
+    [ ! -f "$copy" ] || mv "$copy" "${copy%.pdf} with notes $(date '+%F %H%M').pdf"
+    cp "out/ipad/$name" "$copy"
     echo "Copied $name to iCloud Drive/Downloads/Boardgame-Teaches"
-  done
+  done <"$list.new"
+  mv "$list.new" "$list"
 }
 
 shopt -s nullglob
 build teaches ""
 build archive /archive
-for target in ipad print; do
-  prune teaches "out/$target" "$target"
-  prune archive "out/$target/archive" "$target"
-done
 [ "$built" -gt 0 ] || echo "Every sheet is up to date"
-
-if [ -d "$icloud" ]; then
-  records=$work/icloud
-  prune teaches "$sync" ipad "$records"
-  prune archive "$sync/archive" ipad "$records/archive"
-  copy_changed out/ipad "$sync" "$records"
-  copy_changed out/ipad/archive "$sync/archive" "$records/archive"
-fi
-
-# Left over from before there were two outputs.
-for pdf in out/*.pdf out/archive/*.pdf; do trash "$pdf"; done
+# The first sync compares with builds from before there were two outputs.
+[ -f "$work/synced" ] || (cd out && sha256sum *.pdf archive/*.pdf </dev/null) >"$work/synced"
+prune
+[ ! -d "$icloud" ] || sync_ipad

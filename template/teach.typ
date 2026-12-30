@@ -1,13 +1,14 @@
-// Teach sheet template. Low-ink discipline: hairline rules, no filled bars,
-// grayscale plus at most one accent. Panels are half-letter so a duplex
-// letter sheet imposes to a half-fold booklet. The same source also makes an iPad
-// page, 9 by 6.3 in landscape with two columns. docs/outputs.md has the reasons.
+// The page setup and the parts of a teach. Low-ink discipline: hairline rules, no
+// filled bars, grayscale plus at most one accent.
+//
+// Everything is written once, as one body in one order. In print it runs down
+// half-letter pages, which scripts/build.sh folds into a booklet. On the iPad the
+// same body runs through two landscape columns. docs/outputs.md has the reasons.
 
-// "print" or "ipad". scripts/build.sh sets both of these.
+// "print" or "ipad", set by scripts/build.sh. A sheet should rarely need to ask.
 #let ipad = sys.inputs.at("target", default: "print") == "ipad"
 // The date and commit a sheet was built from, such as "2027-01-02 a1b2c3d".
 #let version = sys.inputs.at("version", default: "draft")
-#let (ipad-w, ipad-h) = (9in, 6.3in)
 // For pages without a footer: set page(foreground: corner-version).
 #let corner-version = place(
   bottom + right,
@@ -53,55 +54,76 @@
 
 #let house-number = _ => "°"
 
-// Tabs along the bottom of an iPad page. Every page marked with `tab` gets one.
+// Home printers leave a quarter inch blank, so print stays 0.38in from the edge.
+#let sheet-page = if ipad {
+  (
+    width: 9in,
+    height: 6.3in,
+    columns: 2,
+    margin: (x: 0.36in, top: 0.3in, bottom: 0.55in),
+  )
+} else {
+  (
+    width: 5.5in,
+    height: 8.5in,
+    margin: (inside: 0.46in, outside: 0.38in, top: 0.39in, bottom: 0.58in),
+  )
+}
+#let column-gap = 24pt
+// How wide one column is, for pictures that need to know.
+#let column-w = if ipad { (9in - 0.72in - column-gap) / 2 } else { 4.66in }
+
+// Starts the second column on the iPad, so a topic stays with its picture. Print
+// ignores it.
+#let next-column = if ipad { colbreak(weak: true) }
+
+// Names a page. Names are the tabs on the iPad, and what `see` points to.
 #let tab(name) = [#metadata(name)<tab>]
-#let tabs(size: 10pt) = context {
+#let see(name) = context {
+  let found = query(<tab>).find(t => t.value == name)
+  if found == none { return [page ?] }
+  link(found.location())[page #found.location().page()]
+}
+#let tabs = context {
   let all = query(<tab>)
-  if all.len() < 2 { return }
-  let here = here().page()
-  let open = all.filter(t => t.location().page() <= here).last(default: none)
-  set text(size: size, fill: accent)
+  let open = all.filter(t => t.location().page() <= here().page()).last()
+  set text(size: 9.5pt)
   grid(
     columns: (1fr,) * all.len(),
     ..all.map(t => link(t.location(), box(
       width: 100%,
-      inset: (y: 5pt),
+      inset: (top: 6pt),
       stroke: (top: if t == open { 2pt + accent } else { hairline }),
-      align(center, if t == open { strong(t.value) } else { t.value }),
+      align(center)[#text(
+          size: 7.5pt,
+          fill: muted,
+        )[#t.location().page()] #if t == open {
+          strong(t.value)
+        } else {
+          t.value
+        }],
     )))
   )
 }
+#let page-footer(title) = context {
+  let number = text(size: 11pt, strong(counter(page).display()))
+  let stamp = text(size: 7.5pt, fill: muted)[#title #h(6pt) #version]
+  if ipad and query(<tab>).len() > 1 { tabs } else if calc.even(
+    here().page(),
+  ) [#number #h(1fr) #stamp] else [#stamp #h(1fr) #number]
+}
+
+// The pages themselves, shared by every teach and booklet.
+#let paper(title: none, size: 9.5pt, body) = {
+  set page(..sheet-page, footer-descent: 8pt, footer: page-footer(title))
+  set columns(gutter: column-gap)
+  set text(font: "Libertinus Serif", size: size)
+  body
+  context [#metadata(counter(page).final().first())<pages>]
+}
 
 #let teach-sheet(title: none, meta: none, legend: false, body) = {
-  let stamp = context {
-    set text(size: if ipad { 8pt } else { 7pt }, fill: muted)
-    title
-    h(1fr)
-    version
-    h(12pt)
-    counter(page).display()
-  }
-  set page(
-    width: 5.5in,
-    height: 8.5in,
-    margin: (x: 0.45in, y: 0.5in),
-    footer: stamp,
-  ) if not ipad
-  set page(
-    width: ipad-w,
-    height: ipad-h,
-    margin: (x: 0.4in, top: 0.35in, bottom: 0.6in),
-    columns: 2,
-    footer-descent: 6pt,
-    footer: {
-      tabs()
-      v(1fr)
-      stamp
-      v(8pt)
-    },
-  ) if ipad
-  set columns(gutter: 0.35in)
-  set text(font: "Libertinus Serif", size: if ipad { 11pt } else { 9.5pt })
+  show: paper.with(title: title, size: if ipad { 11pt } else { 9.5pt })
   show "°": house()
   // Moves a table to the next column whole, so its header is never alone.
   show table: set block(breakable: false) if ipad
@@ -138,9 +160,8 @@
     )
   }
   line(length: 100%, stroke: hairline)
-  tab[Teach]
+  tab("Teach")
   body
-  context [#metadata(counter(page).final().first())<pages>]
 }
 
 // A numbered beat: the spine of the teach. Title is said your own way.

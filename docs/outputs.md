@@ -1,6 +1,6 @@
 # iPad pages and printed booklets
 
-Decided 2026-12-30. Every teach is written once and built twice.
+Decided 2026-12-30. Every teach is written once, as one body in one order, and built twice. In print it runs down each page, and on the iPad the same body runs through two columns.
 
 | Output | What it is                                                | Where it goes                             |
 | ------ | --------------------------------------------------------- | ----------------------------------------- |
@@ -37,6 +37,14 @@ Three kinds of sheet keep their own shape and are built once:
 
 A comment near the top of the sheet says so: `// outputs: ipad` or `// outputs: print`. A sheet without one gets both.
 
+## Keeping the two the same
+
+- `template/teach.typ` has the only page setup, shared by the teaches and the Risk booklets
+- Write a page once. `#next-column` keeps a topic with its picture on the iPad, and print ignores it
+- Point to a page by name, as in `#see("Battles")`, and the number looks after itself
+- Size pictures for the narrower iPad column, so one size works in both
+- If a sheet needs `if ipad`, try changing the content first. The order cards are the only one left
+
 ## Printing a booklet
 
 Letter paper, landscape, both sides, flipped on the short edge, at 100 percent. Stack the sheets and fold them in the middle. `template/fold.typ` puts the pages in order. One or two pages come out side by side on one sheet.
@@ -53,10 +61,12 @@ This lists the commits since then and marks each changed word. Merging a pull re
 
 ## House rules and variants
 
-- A small shield with an H marks a rule that isn't in the rulebook. Type `°` in a teach, or `ours` in the Risk booklet
+- A small shield with an H marks a rule that isn't in the rulebook. Type `°` in a teach, or `#ours` in the Risk booklet
 - The Risk booklet lists what we changed beside the official rule on the last page
 - Variants aren't in the rules. They're listed on the last page, and the cover has a box to tick for each one you're using. The text comes from `short` in `ideas.toml`
 
 ## Notes made on the iPad
 
-The build remembers what it copied. When a sheet changes and the copy in iCloud Drive is different from the one it left there, the build moves that copy to `Boardgame-Teaches/annotated/` before adding the new one.
+The build knows which copies it put in iCloud Drive. If you've written on one and that sheet changes, your copy is renamed, such as `clank with notes 2026-12-30 1830.pdf`, and the new one goes beside it. The build leaves every other file in the folder alone.
+
+That record is in `out/.work`. If you delete `out/`, the next build can't tell which copies have notes, so it keeps any that differ under the "with notes" name.
