@@ -69,7 +69,7 @@ The working principles:
 - `docs/proposals.md` ranks the interactive ideas to try next, and
   `prototypes/teach-lab.html` is a working demo of the first four.
   Its rules are tested with `node prototypes/teach-lab.test.mjs`
-- `docs/scoring-app.md` plans the scoring app, and
+- `docs/scoring-app.md` is the first plan for the scoring app, which now has its own repo, and
   `prototypes/fantasy-realms-score.html` is a draft of its hardest case
 - `scripts/odds.mjs` computes the odds and card counts printed on the Risk:
   Europe and Forest Shuffle sheets

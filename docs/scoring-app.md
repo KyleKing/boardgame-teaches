@@ -1,5 +1,7 @@
 # Scoring app
 
+**Overtaken on 2026-12-31.** The scoring app moved to its own repo and became a native iOS app that reads cards, tiles, and boards on the device. That answers the five decisions at the end. What still holds: no language model scores anything, a person confirms doubtful pieces, and rules are code while facts are data. The Fantasy Realms findings below still apply too.
+
 A plan, not a decision.
 One app that scores any game in the collection.
 It reads cards with the camera where that helps, and plain rules code does all the scoring.

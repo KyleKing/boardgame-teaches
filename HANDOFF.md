@@ -21,7 +21,10 @@ Kyle asked to pick these up then. Each has a `tk` reminder.
 1. **Clank! expansions.** Which ones do you own, if any?
 1. **Visual guides.** Trigger cards on the board, or the iPad table view? `docs/visual-guides.md` has both, and how to compare them
 1. **Template ideas from chapter 7.** Which to build: `point`, `pitch`, `paths`, version stamp, debrief card
-1. **Scoring app.** The five decisions at the end of `docs/scoring-app.md`
+
+## New on 2026-12-31
+
+- The scoring app moved to its own repo. `docs/scoring-app.md` says what still holds
 
 ## New on 2026-12-29
 
