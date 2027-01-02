@@ -23,6 +23,10 @@ Kyle asked to pick these up then. Each has a `tk` reminder.
 1. **Template ideas from chapter 7.** Which to build: `point`, `pitch`, `paths`, version stamp, debrief card
 1. **Scoring app.** The five decisions at the end of `docs/scoring-app.md`
 
+## New on 2027-01-01
+
+- `docs/couples-game-design.md`: a design exploration for a light two-player game for Kyle and Alex, not a teach. Three proposals to prototype (The Seating Chart, The Ballroom, a two-skin tug-of-war chassis), parked ideas, lessons from reviews, and every link from the session. Nothing prototyped. Its open questions are at the end of the file
+
 ## New on 2026-12-29
 
 - `set-a-watch/growth.typ`: a five-round game with Borrowed strength (killed Creatures fight for you once, then return in the finale), Items in place of the Merchant, permanent character paths that also strengthen the enemies, shared Momentum, a choice of Locations, and one table page for setup, rounds, and pausing. Unplayed
